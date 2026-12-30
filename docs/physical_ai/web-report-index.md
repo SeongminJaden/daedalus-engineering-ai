@@ -4631,3 +4631,30 @@ If a Desktop result merges the shells, compare the location and covered
 length of these seams before interpreting a nonmanifold edge count.
 Splitting a collinear edge changes the count without changing contact.
 The test excludes partial overlaps without matching endpoints.
+
+## PCB dual-header registration
+
+For the [inspection board](web-industrial-campaign.md#pcb-reproduction),
+a single rigid test head spans both seven-pin headers. Give each
+0.65 mm square post a hypothetical 0.80 mm square opening. The two
+outermost posts, J1 pin 1 and J2 pin 7, interfere at ±0.15° of yaw.
+The other twelve posts still clear. The GLB, WEB STL and WEB OBJ agree
+on the limiting pair and the signs at every sampled pose.
+
+| Head yaw in the XZ plane | GLB and OBJ minimum (µm) | STL minimum (µm) |
+| ---: | ---: | ---: |
+| −0.15° | −0.717 | −0.717 |
+| −0.14° | 4.327 | 4.327 |
+| 0° | 75.000 | 74.999 |
+| +0.14° | 4.223 | 4.222 |
+| +0.15° | −0.837 | −0.837 |
+
+In GLB axes and millimetres, take the 56 distinct corners above Y = 5.2.
+Rotate them by negative head yaw about (X,Z) = (−2,−0.5). Subtract the
+nominal opening centres at (−23,−18) and (19,17) with X offsets of
+−3 through +3 times 2.54 mm. Subtract the largest absolute coordinate
+residual from 0.4 mm. Independently, the limiting post centre is
+(28.62,17.5) mm from the pivot. Its transverse margin in mm is
+`0.4 − 0.325(cos θ + |sin θ|) − |−28.62 sin θ + 17.5(cos θ − 1)|`.
+This agrees with the sampled margins within 0.001 µm. The calculation
+covers planar entry only. It excludes housing contact and pin compliance.
