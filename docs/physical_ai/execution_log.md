@@ -25625,3 +25625,9 @@ retained 26 transitions through the film. Matching the label width to
 The [unnamed cable check](web-report-index.md#unnamed-cable-sections)
 now measures seven gaps alongside the 36 bore measurements. Verified
 against the source and archived WEB OBJ. No Desktop run.
+
+## 2026-12-30 KST — Fixture cover placement
+
+The [WEB right-hinge OBJ](web-report-index.md#offset-hinge-obj)
+retained the closed cover and base as separate shells. The shared
+contact plane does not identify the hinge axis. No Desktop run.

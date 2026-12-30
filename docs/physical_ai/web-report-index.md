@@ -4327,3 +4327,24 @@ The high-detail GLB and archived WEB OBJ both gave 3.000 mm for each
 gap. Direct intersection by OBJ object name independently gave the
 same result. A local 1 mm shift reduced the last gap to 2 mm.
 This single section cannot establish separation along the entire cable.
+
+## Offset hinge OBJ
+
+30 December 2026, 15:22 KST. WEB Converter → right-hinge → OBJ → Run Free.
+The library preview showed 16 vertices, 24 triangles and two meshes.
+The server did not show a digest. The [local reference](offset-hinge-413-source.glb)
+has SHA-256 `2bd2790e7d389ab2ba3d3b3f2e1d3b3cb45288fd0aae8618f97b60cb43b73c05`.
+The 594-byte ZIP has SHA-256
+`0a64a60c89b8cbfdd775a22487c260e2008d64be5b130bb444517737b56cc704`.
+
+Apply each GLB node's world transform and compare its eight sorted
+corners with the corresponding OBJ object in metres. Maximum displacement
+was below 0.000002 mm for both parts. The cover and base met at Y = −5 mm.
+Both objects use material_2. To avoid pairing by material, split the
+unprocessed Trimesh import by face connectivity before welding any
+coincident corners. This recovered two closed 12-triangle solids.
+
+The [opposite hinge controls](../../scripts/prepare_hinge_datum.py)
+share the same closed geometry. This checks static placement only.
+It cannot determine the pivot or resolve the rotation finding on GLB
+job 413. No issue filed.
