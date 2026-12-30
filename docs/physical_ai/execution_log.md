@@ -25708,3 +25708,9 @@ defect report was warranted.
 [Paired dials](web-report-index.md#dial-texture-rotation) isolated a
 180° reversal in the rotation path. Baked UVs preserved the reading.
 One WEB report was received as New. No optimizer or Desktop job ran.
+
+## 2026-12-30 KST — Conveyor diverter
+
+The [WEB STL converter](web-report-index.md#conveyor-diverter-static-pose)
+retained the 18 mm opening of a joint-driven gate. The baked reference
+and an independent binary read agreed. No animation was requested.

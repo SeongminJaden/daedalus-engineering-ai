@@ -4658,3 +4658,26 @@ residual from 0.4 mm. Independently, the limiting post centre is
 `0.4 − 0.325(cos θ + |sin θ|) − |−28.62 sin θ + 17.5(cos θ − 1)|`.
 This agrees with the sampled margins within 0.001 µm. The calculation
 covers planar entry only. It excludes housing contact and pin compliance.
+
+## Conveyor diverter static pose
+
+On 30 December 2026 KST, WEB Converter → Greneta → STL → Run Free
+displayed a notice that skinning and animation are discarded while
+the current pose is saved. The [fixture](../../scripts/web_diverter.py)
+contains one rigidly weighted gate and a separate baked control.
+There are no animation clips. The joint translates 20 mm along X
+and its inverse bind matrix translates −8 mm. The [source test](../../tests/test_web_diverter.py)
+checks every vertex weight and evaluates the resulting 12 mm shift.
+Khronos glTF Validator returned zero errors and warnings.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| diverter-001.glb | 3,272 | `5e31a6c7225a602e3f106782f255d109b4d49409c33ed5750eb97eeb64613ee1` |
+| diverter-001.stl | 2,484 | `b789bf1d932f1cd262497fa446bd6066be329c11570063b4eb86d3c78a23bdec` |
+
+Split the 48 binary STL facets by Y sign. In both lanes the inner
+faces lie at X = 17 and 35 mm. Direct float32 decoding and Trimesh
+with processing disabled both give an 18 mm opening. A 20 mm parcel
+would interfere by 2 mm in either lane. Skipping the joint would
+instead predict 10 mm of clearance in the first lane. This verifies
+one static joint pose. No manual report was filed.
