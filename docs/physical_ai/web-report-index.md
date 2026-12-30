@@ -2991,7 +2991,10 @@ linear intensity is 0.991102. Decreasing green and increasing red by
 half that value produces a tie. This explains why exact RGB matching
 failed while classification survived. The job contains no printed text.
 The [pallet control](web-industrial-campaign.md#pallet-access-and-film-contrast)
-is separate, synthetic and unsubmitted.
+used a separate synthetic asset. WEB Converter returned its
+[OBJ archive](web-industrial-campaign.md#web-pallet-obj-result) on December 29.
+The [film visibility test](web-industrial-campaign.md#pallet-film-in-scenekit)
+ran locally in SceneKit.
 
 ## WEB 409 report size provenance
 
