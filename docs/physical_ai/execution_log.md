@@ -26387,3 +26387,9 @@ mixed triangle list check pending an importer or exporter change.
 The [archived OBJ normals](web-report-index.md#indexed-normal-checks)
 agreed with the authored directions across five fixtures. No reversed
 face corners or new defect found.
+
+### 2027-01-01 — Desktop comparison timing
+
+[Local checks](app-field-study.md#offline-verification-time) took a
+median 1.826 s for source sections and 0.707 s for two saved frames.
+Run these after shutdown. The Desktop workcell delivery remains pending.

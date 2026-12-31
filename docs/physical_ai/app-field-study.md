@@ -203,6 +203,25 @@ depth](web-report-index.md#camera-registration-at-two-depths). If camera
 settings are unavailable, report marker retention separately and leave
 whole-scene registration unverified.
 
+#### Offline verification time
+
+After saving and verifying the delivery, release the Desktop licence
+and stop compute before running these local comparisons. Three fresh
+processes per command on January 1, 2027 gave the following wall times,
+including interpreter startup and excluding rendering and transfer.
+
+| Local input | Check | Median | Range |
+| --- | --- | ---: | ---: |
+| Workcell 002 source GLB | 36 sections and seven gaps | 1.826 s | 1.658–1.945 s |
+| Threaded Storm and high-detail SceneKit reference frames | ID and corner order | 0.707 s | 0.618–0.936 s |
+
+The geometry check resolved all 36 bores with positive clearance.
+The frame check used the cached OpenCV environment with `uv run --offline`.
+Both reference images returned ID 17 alone with zero paired corner RMS.
+They come from different workcell variants and serve only to time the
+checker. Use matched frames for the Desktop comparison. These timings
+exclude Desktop processing and may change with output topology.
+
 ## Official feature update reviewed 23 December 2026
 
 The [18 December AeroPyle v0.4.1-canary10 and WEB notice](https://greneta.ai/notice/8000000001) says Desktop keeps 3D data local and uses the local GPU, while WEB does not require a local GPU; both use the same engine. It also describes camera-file inputs for 3DGS-to-mesh, automatic view selection when camera data is absent, and a 3DGS Editor save path that does not use WEB credits. These are organizer statements, not independently verified behavior. No eligible APP host approval is recorded, and this repository currently has no source 3DGS capture bundle with camera files, so no APP test or 3DGS editor test is claimed. If source capture and redistribution rights are established, prioritize a camera-present versus camera-absent comparison and preserve the original camera bundle. The no-credit editor path may be evaluated separately in WEB after confirming the exact workflow and asset; it does not authorize an optimizer job or cloud GPU use.
