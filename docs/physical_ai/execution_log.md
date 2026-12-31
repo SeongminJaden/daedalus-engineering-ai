@@ -26467,3 +26467,9 @@ a request for light preservation or an export warning.
 [Seven fixed joints](app-field-study.md#conveyor-joint-frames) had
 coincident endpoint frames in each conveyor USDZ. This was an offline
 comparison of the December 30 deliveries. No new Desktop job ran.
+
+### 2027-01-01 — Wrist camera registration
+
+The [WEB USDZ wrist camera](web-report-index.md#camera-on-a-rotated-wrist)
+matched a root camera at both gripper sections. Both preserved the
+76.8 pixel offset from the image centre. No issue filed.

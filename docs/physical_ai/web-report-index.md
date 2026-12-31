@@ -6915,3 +6915,26 @@ showed New. Support for the extension remains unconfirmed.
 
 GLB SHA-256 `ae8fa8bdea37b3d0e8359565a02362346009265c7ab11229698bd6029edfcfd3`.
 USDZ SHA-256 `b90ef360f6506786e019c6bfd9a401bafb6111789a95163a64524010f8bc4bf6`.
+
+### Camera on a rotated wrist
+
+On January 1, WEB Converter (Greneta, USDZ, Run Free) preserved the
+world pose of a camera mounted on the [toothed gripper](#toothed-gripper-aperture).
+In `wrist-eye-001`, rotate the wrist +90° about Y, then translate it
+by (400, 200, −100) mm. Place HandEye at (12, 30, 200) mm in wrist
+coordinates, looking down local −Z. A root camera at (600, 230, −112)
+mm with the same +90° rotation provides a control. Both use vertical
+field of view 2 atan(0.375), aspect ratio 4:3 and clips at 10 and 2000 mm.
+
+Trimesh sections through the source at wrist Y = 85.13 and 95.13 mm
+gave half gaps of 19.5 and 21.5 mm. At wrist Z = 0, the pinhole model
+predicts 6.4 pixels/mm on a 1280 × 960 image. OpenUSD frustum matrices
+for both exported cameras projected the section endpoints to columns
+438.4 and 688.0 at row 127.168, then 425.6 and 700.8 at row 63.168.
+Ignoring the 12 mm lateral mount offset would shift both midpoints
+by 76.8 pixels without changing either width. These are geometric
+projections. No occlusion or physical calibration was measured.
+Khronos validation and usdchecker passed.
+
+GLB SHA-256 `81161e355365513484d130aaa1b376a03a3e37a412af7f5cf1a039721b38adb0`.
+USDZ SHA-256 `0312c4103641d9ba37d2b442fef39cb3767a6c33e7147639534d64b92fe7b648`.
