@@ -26195,3 +26195,10 @@ run, so independent verification of the organizer's rerun remains open.
 The [metering bank OBJ](web-report-index.md#metering-bank-node-weights)
 preserved both node overrides and the inherited rod position. No further
 run is warranted without a relevant exporter change.
+
+### 2026-12-31 — Archive dependencies
+
+[Dependency checks](web-report-index.md#package-dependencies-across-web-deliveries)
+found no broken file references across 30 WEB USDZ and 22 OBJ packages.
+The missing display remains a separate source coverage failure. No
+additional submission.

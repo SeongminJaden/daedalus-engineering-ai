@@ -5992,3 +5992,27 @@ the saved OBJ vertices with the generated source accessors.
 
 - GLB SHA-256 `434470bdf4873c41e2381d29cdfab0a3a0e1489d4d23bd14dae5f0b978d16504`
 - ZIP SHA-256 `bfafa0613aaf35b96b5897a78db3914466f469c38fab20d257f8e048dedaab33`
+
+## Package dependencies across WEB deliveries
+
+On December 31 we checked 30 distinct WEB USDZ downloads with a
+model.usda root. All 1,043 geometry references and 37 PNG references
+resolved inside their respective packages. The PNG count falls to 26
+when repeated paths within each archive count once. All 1,043 direct
+material bindings named a declared material in the same stage. There
+were 79 material declarations across the 30 stages.
+
+To reproduce the dependency check, collect the asset paths between
+paired @ delimiters in each root layer, normalize leading ./ and compare
+the set with the ZIP member names excluding model.usda. Both set
+differences were empty. Compare the leaf names of direct material
+bindings under /Materials with the Material declarations in that root.
+Each ZIP also passed CRC verification and had unique, uncompressed
+members with data offsets divisible by 64.
+
+A separate check of 22 distinct WEB OBJ ZIPs resolved all 22 material
+library references and 20 texture map references. Each usemtl had a
+matching newmtl. These counts describe dependencies that the exporters
+actually wrote. The [missing bin display](#warehouse-qr-display-omitted-from-usdz)
+illustrates the limit of this test. Its remaining assets all resolve,
+even though one source mesh is absent.
