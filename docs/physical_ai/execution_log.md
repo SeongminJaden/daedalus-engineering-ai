@@ -25998,3 +25998,9 @@ improvement with the synthetic source selected. Receipt confirmed.
 [Storm replay](workcell-packed-material.md#local-storm-comparison-on-bushing38)
 isolated the missing bias on one bushing. The original frame repeated
 exactly. Retain this comparison for the open Converter report.
+
+### 2026-12-31 — WEB survey coordinates
+
+[Rail slot clearances](web-report-index.md#rail-survey-coordinates-in-obj)
+remained positive in the OBJ. The sign reversed only after a local
+float32 cast at the distant station. No issue filed.

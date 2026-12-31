@@ -5481,3 +5481,31 @@ Run `python -m scripts.check_guard_usdz_reuse guard-rack-001.usdz`
 with usdzip, usdchecker and usdcat on PATH. The original download
 has SHA-256 `c5c77bd2a4103f1e7ce7d69d2e502940893e6d730283f87493e214fc71b37e16`.
 One Converter improvement report appeared as New.
+
+## Rail survey coordinates in OBJ
+
+On December 31, WEB Converter (Greneta, OBJ, Run Free) preserved
+three 20 mm inspection slots. The [rail fixture](../../scripts/web_survey_slots.py)
+stores each block in local coordinates with a separate station
+translation. Trimesh decoded all three source gaps as 19.99999955 mm.
+
+| Station X (m) | OBJ decimal gap (mm) | World float32 (mm) | Subtract station before float32 (mm) |
+| ---: | ---: | ---: | ---: |
+| 0 | 20 | 20 | 20 |
+| 64 | 20 | 20.000458 | 20 |
+| 4097 | 20 | 19.53125 | 20 |
+
+The last two columns are local consumer experiments on the same OBJ.
+At 4097 m, the delivered face coordinates are 4096.99 and 4097.01 m.
+Converting them to float32 before subtraction turns 0.1 mm clearance
+for a 19.9 mm gauge into 0.36875 mm interference. Trimesh independently
+read the OBJ with material grouping disabled and reproduced all three
+decimal gaps within 0.000001 mm. No converter defect was observed.
+
+Run `python -m scripts.web_survey_slots survey-slots-001.zip` to
+compare the three paths using the archived face indices.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| survey-slots-001.glb | 2,592 | `5b8b08924dee173e65797b3e7ff0416ecf8e9c5472d53bfcf61e234ab132a57d` |
+| survey-slots-001.zip | 972 | `c06ca47a76146f4394abe8b0b563fafaf2a649d59e60190a0dc7a12c8d009ce3` |
