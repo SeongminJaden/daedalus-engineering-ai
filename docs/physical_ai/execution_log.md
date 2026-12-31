@@ -26381,3 +26381,9 @@ Close this case unless mesh binding changes.
 [WEB OBJ](web-report-index.md#optical-fork-sensor-triangle-lists)
 preserved the receiver and flag clearance in both stations. Close the
 mixed triangle list check pending an importer or exporter change.
+
+### 2027-01-01 — OBJ shading directions
+
+The [archived OBJ normals](web-report-index.md#indexed-normal-checks)
+agreed with the authored directions across five fixtures. No reversed
+face corners or new defect found.

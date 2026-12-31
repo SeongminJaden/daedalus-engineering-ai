@@ -6284,6 +6284,14 @@ with no out-of-range position, UV or normal indices. Only 160 explicit
 vertex normals were present. All were finite and nonzero. Normals generated
 by an importer are outside this count.
 
+On January 1, a separate check compared the 160 OBJ normals in file
+order with the GLB NORMAL arrays. The dock marker, diffuse station,
+dial and flow atlas matched exactly. Their 48 indexed face corners
+had unit dot product with the oriented unit face normal. All 576 heat
+sink corners gave 0.5774. The largest component difference from the
+128 source fin normals was below 0.000050. The oblique shading
+directions were already present in the source.
+
 In 1,048 USDZ geometry layers with explicit normals, 527 of 1,676,187
 vectors differed from unit length by more than 0.001. All 527 were the
 [unused source entries](#weld-flange-001) on the flange back. The
