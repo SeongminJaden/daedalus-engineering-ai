@@ -26369,3 +26369,9 @@ reversed controls confirmed the ordering. No new service run or report.
 The [archived OBJ section](web-report-index.md#machining-bed-probe-footprint)
 confirmed a single connected high spot on each surface. Both projected
 areas stayed within 0.001 mm² of the reference. No service replay.
+
+### 2027-01-01 — Die station identity
+
+[WEB USDZ](web-report-index.md#die-bore-identity-in-usdz) preserved the
+10 mm gauge decision at all four stations despite similar mesh names.
+Close this case unless mesh binding changes.

@@ -6622,3 +6622,25 @@ gives 32.535026 mm². The sparse and dense exports give 32.535805 and
 one closed 46-segment contour per surface. Shoelace areas agreed with
 the clipped sums within 0.000001 mm². Both maps retain the same
 connected obstruction despite small coordinate differences.
+
+### Die bore identity in USDZ
+
+January 1, 2027, WEB Converter, Greneta, Run Free, USDZ. The
+[four-station fixture](../../scripts/web_die_pair.py) assigns distinct
+node names to all stations. The first row uses mesh names `die-1` and
+`die1`, which coincide if punctuation is stripped. The control row
+uses `small` and `large`. Both rows pair 8 and 12 mm nominal bores.
+The GLB passed validation without warnings or errors. The USDZ passed
+usdchecker.
+
+Run `python -m scripts.web_die_pair` with Trimesh and OpenUSD. Place
+the downloaded archive beside the generated GLB for the USDZ pass.
+In each row, the minimum distance from the station axis to the
+128-sided bore minus a 5 mm gauge radius was −1.001205 mm on the
+left and +0.998193 mm on the right in both files. These match the
+polygon apothem minus the gauge radius. Substituting the smaller
+bore for the larger one locally failed the check. No geometry
+substitution was observed in the export. No issue filed.
+
+- GLB SHA-256 `3a6b776b214f5af4048ceb84b34ad6b5e684383ed0aca2c290c0ac4a800fcc1b`
+- USDZ SHA-256 `f2dbcceba936143835bdded751f4838bff2b3f17c3e11866eb9f82f4f3ddf11b`
