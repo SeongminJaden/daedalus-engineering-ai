@@ -26112,3 +26112,9 @@ the complete pattern through the archived film. No new upload.
 The [WEB delivery](web-report-index.md#threaded-workcell-in-usdz)
 retained all 162 parts and the clearance signs at 768 radial samples.
 Direct triangle intersections confirmed the section calculation.
+
+### 2026-12-31 — Threaded assembly camera and replay
+
+The [archived USDZ replay](web-report-index.md#threaded-assembly-camera-and-replay)
+reproduced all 768 gap signs and rejected the OBJ ZIP. The assembled
+view retained ID 17. The mirrored image produced no detection.

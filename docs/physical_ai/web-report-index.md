@@ -5758,3 +5758,23 @@ Independent ray–triangle intersections excluding parallel faces agreed
 with the section results within 10⁻⁹ mm. The local 45° phase control
 has 57 negative samples. This static test cannot establish clearance
 through a full turn. No issue filed.
+
+### Threaded assembly camera and replay
+
+Run the [geometry replay](../../scripts/check_web_threaded_usdz.py) on
+the two registered files. It reads the referenced USDA layers directly.
+The digest check restricts it to this identity-transform assembly.
+
+```sh
+python -m scripts.check_web_threaded_usdz threaded-workcell.glb threaded-workcell.usdz
+```
+
+For the camera check, substitute threaded-workcell.usdz in the
+[oblique registration procedure](#oblique-workcell-registration).
+The GLB marker plane spans X = 1.05 to 1.15 m and Z = −0.67 to −0.57 m
+at Y = 0.7501 m. Storm rendered the full assembly at 1920 × 1080.
+OpenCV 4.11.0 detected only ID 17 with ordered corners (1344, 327),
+(1410, 327), (1422, 369) and (1354, 369) px. Maximum distance from
+the projected source border was 0.816 px or less. A horizontal image
+reflection yielded no detection. This single rendered pose tests
+marker visibility and orientation without a physical camera.
