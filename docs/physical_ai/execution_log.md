@@ -25953,3 +25953,10 @@ The [Editor inventory](web-report-index.md#scaled-fixture-import-in-the-web-edit
 matched the source. The GLB download dialog gave no price. Cancelled
 before export. Defer the hierarchy and bore comparison until pricing
 is confirmed.
+
+### 2026-12-31 — WEB scaled mount in USDZ
+
+[Converter USDZ](web-report-index.md#scaled-fixture-usdz) retained
+the nested transform and bore shape at the sampled sections. The
+export shortened both names. No issue filed. Editor export remains
+unverified.

@@ -5337,3 +5337,25 @@ These checks can detect missing components and unit errors. A shifted
 interior bore can leave every overall dimension unchanged. The radial
 measurements in the linked study apply only to Converter OBJ. No Editor export was
 made.
+
+## Scaled fixture USDZ
+
+On December 31, WEB Converter (Greneta, Run Free, USDZ) exported the
+[same fixture](#scaled-fixture-obj) in its current pose. The 29,202,946-byte
+archive passed ZIP integrity checks. SHA-256 was
+`2eb9a998e77b1bafee9b099359ce0fa6bb7e4d4c3f29671f17d486da3a62aae8`.
+
+The mount and child remained separate transforms under
+`Object/syntheticscaledfixture/bushing37`. The exporter removed hyphens
+from both names. In model.usda, follow the child's reference to
+geometries/Geometry_322.usda. Read points as float32 and multiply
+homogeneous row vectors by the child matrix and then the mount matrix.
+The transposed linear block matched the source rotation–scale–rotation
+product within 1e-14. All 3,376 ordered triangle triples matched.
+Maximum displacement across 1,700 vertices was 0.084 µm.
+
+Using those world points in the [OBJ radial check](../../scripts/check_web_scaled_obj.py)
+gave a maximum absolute bore change of 0.0102 µm across 48 rays.
+Dropping shear in the local control changes the result by up to
+259.807 µm. This comparison covers one static bore. The converter
+explicitly excludes skinning and animation from USDZ.
