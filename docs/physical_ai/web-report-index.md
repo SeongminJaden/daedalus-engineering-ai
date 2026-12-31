@@ -5541,3 +5541,9 @@ compare the three paths using the archived face indices.
 recovered 26 stripe transitions with the film hidden and six with the
 delivered material. The constant BLEND opacity matched the source.
 This result concerns label visibility under one lighting setup.
+
+## PCB polarity in USDZ
+
+[Overhead Storm renders](web-industrial-campaign.md#pcb-markings-in-storm)
+localized the pin-one dot and both capacitor stripes to their expected
+positions. Hiding only those marks changed 2,837 pixels.

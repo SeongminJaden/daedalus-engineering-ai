@@ -124,7 +124,7 @@ infer detector performance from texture equality.
 
 | Sector and scene | Surface and geometry | Measurement and control | State |
 |---|---|---|---|
-| Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry and OBJ artwork verified |
+| Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry, OBJ artwork and [USDZ marking visibility](#pcb-markings-in-storm) verified |
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | [WEB OBJ directional cues verified](web-report-index.md#label-roll-obj-delivery) at one pose. Transparent film deferred |
 | Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed. [USDZ film visibility](#pallet-film-in-storm) affected label contrast in Storm |
 | Guarded inspection | Paired cutout masks over blue backing | Check which windows expose the target at alpha factors 1 and 0.7 | [USDZ scale loss reported](web-report-index.md#inspection-guard-alpha-factor), review in progress |
@@ -182,6 +182,36 @@ coordinates in mm they give u = (X + 40)/80 and v = (25 − Z)/50.
 
 The flip is a local negative control. This test establishes diffuse map
 placement. It does not measure camera readability or specular response.
+
+### PCB markings in Storm
+
+On December 31, WEB Converter (Greneta, Run Free, USDZ) returned
+421,320 bytes for the [inspection board](#pcb-reproduction). The
+archive passed usdchecker and contained 138 geometry references.
+Source SHA-256 was `898c49cf3726b677a35682e6ac6b626ba8c1a8d70807c317b3cc1bd0b821e706`.
+USDZ SHA-256 was `b8ce6b4916bedd5ea3c17a1991cc727de87b9fb70d5f821566ff911fa6dd0932`.
+
+Apply the local transforms to each referenced point array. The pin-one
+dot spans 0.90 mm across X and Z. Each capacitor stripe spans 0.70 mm
+along X and 3 mm along Z. At 24 pixels/mm these dimensions predict
+21.6 × 21.6 and 16.8 × 72 pixel footprints respectively.
+
+Render with usdrecord, Storm, default camera light and sRGB output.
+Use an orthographic camera at (0, 0.2, 0) m rotated −90° about X,
+apertures 0.8 and 0.5, clip range 0.01 to 10 m and width 1920 px.
+In a second session layer hide just the three children listed below
+under /Root/Scenes/Scene/Object. Count a pixel if any RGB channel
+changes by more than one code value.
+
+| Child | Changed pixels | Bounding box in pixels | Centre sample (column, row) | Red, visible / hidden |
+| --- | ---: | --- | --- | --- |
+| U1_pin_1 | 389 | 22 × 22 | 751, 367 | 244 / 111 |
+| C1_negative | 1,224 | 17 × 72 | 1695, 288 | 241 / 154 |
+| C2_negative | 1,224 | 17 × 72 | 1695, 552 | 241 / 165 |
+
+The three footprints account for all 2,837 changed pixels. The marks
+were visible at their expected positions in this view. No classifier
+or physical inspection camera was tested.
 
 ## Pallet access and film contrast
 

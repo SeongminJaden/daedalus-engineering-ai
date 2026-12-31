@@ -26024,3 +26024,9 @@ interference at the two largest tilts. Archived data only.
 [USDZ film](web-report-index.md#pallet-usdz-film) preserved the source
 opacity. A local Storm render distinguished zero opacity from hidden
 geometry. No converter defect established.
+
+### 2026-12-31 — WEB PCB marking visibility
+
+[USDZ inspection](web-report-index.md#pcb-polarity-in-usdz) reproduced
+the pin-one dot and two polarity stripes at 24 pixels/mm. Three source
+tests passed. No issue filed.
