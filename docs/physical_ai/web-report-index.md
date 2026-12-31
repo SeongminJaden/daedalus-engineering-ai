@@ -5854,3 +5854,30 @@ The [triangle distance calculation](../../scripts/measure_chain_clearance.py)
 gave 48.544923 mm in both meshes, rounded. The small difference from
 the cylinder measurement was already present in the faceted source.
 No moving clearance or playback timing was inferred. No issue filed.
+
+## Warehouse QR display omitted from USDZ
+
+31 December 2026, WEB Converter, Greneta, USDZ, Run Free. Chrome
+159.0.8154.113 on macOS 27.3. The [generator](../../scripts/web_bin_display.py)
+places two 58 mm labels at x = −40 and +40 mm. OpenCV decodes both source
+texture references as BIN-17. The left display uses KHR_materials_unlit.
+The printed control uses nonmetallic PBR. Khronos validation returned
+zero errors and warnings. Trimesh found two meshes spanning 138 mm.
+
+The downloaded archive contains one geometry layer. Flattening with
+usdcat yields one mesh under print, spanning x = 11 to 69 mm. The
+surviving PNG decodes as BIN-17. The display is absent even before
+rendering. The comparison isolates geometry loss from a dark texture.
+The internal cause remains unknown.
+
+Run `python -m scripts.web_bin_display` with OpenCV 4.11, trimesh, Pillow
+and NumPy. Place the download beside the generated GLB and repeat with
+usdcat on PATH. Retest after a relevant change or organizer request.
+Require two meshes at the source locations and readable labels.
+
+- GLB SHA-256 `791923eb509caf5d35458e5f62b0cdbda01accd37beffb853baa8e499976ead3`
+- USDZ SHA-256 `35ab652a64fdd2881cd6ba8aa51300b321872d682c61e2c97755b13bc708de6d`
+
+One SaaS Converter report appeared as New with the title “USDZ omits
+the entire KHR_materials_unlit bin display while retaining the printed
+QR control”. The form listed the GLB. Recipient access is unverified.

@@ -26142,3 +26142,9 @@ Two guard tests passed. Only the nominal GLB was converted.
 The [battery fixture](web-report-index.md#rigid-probe-registration-at-the-battery-terminals)
 retained both the nominal interference and the feasible probe shift.
 Three source tests passed. No issue filed.
+
+### 2026-12-31 — Warehouse QR display
+
+The [paired label test](web-report-index.md#warehouse-qr-display-omitted-from-usdz)
+found one of two label meshes missing in the WEB export. The printed
+control remained readable. One manual report appeared as New.
