@@ -5359,3 +5359,33 @@ gave a maximum absolute bore change of 0.0102 µm across 48 rays.
 Dropping shear in the local control changes the result by up to
 259.807 µm. This comparison covers one static bore. The converter
 explicitly excludes skinning and animation from USDZ.
+
+## Fuse addresses in USDZ
+
+The [scaled fixture](#scaled-fixture-usdz) lost hyphens in the exported
+names. To test whether two addresses could collapse into one component,
+the [fuse control](../../scripts/web_fuse_identifiers.py) places two caps
+24 mm apart whose names both reduce to F112. A second row uses
+underscores. Each mesh has a distinct material name.
+
+On December 31, WEB Converter (Greneta, Run Free, USDZ) retained five
+distinct siblings including the blades. Matching each referenced point
+array to its source in vertex order at 0.1 µm absolute tolerance gave
+exactly one match per component.
+
+| GLB node | USDZ child of Object | Cap centre (x, y) in mm |
+| --- | --- | --- |
+| F-1-12 | F112 | −12, 16 |
+| F-11-2 | F112_50 | 12, 16 |
+| F_1_12 | F_1_12 | −12, −16 |
+| F_11_2 | F_11_2 | 12, −16 |
+
+Both usdcat --loadOnly and usdchecker passed. Preserve the address
+mapping when joining parts to a maintenance record. The suffix records
+one export and has no established stability across runs.
+
+Run `python -m scripts.web_fuse_identifiers` to reproduce the input.
+The 5,820-byte GLB passed glTF Validator without errors or warnings.
+Input SHA-256 was `1a26da1acbe3836d10d86509a93f7c6a1372eddc2b2e13eae9e13a4af8c8fbec`.
+The 17,033-byte USDZ had SHA-256
+`81fe3192e4c3e1a62be5a801450aaa9f4bb01798add5464eeebb4410115e7884`.

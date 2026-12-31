@@ -25960,3 +25960,9 @@ is confirmed.
 the nested transform and bore shape at the sampled sections. The
 export shortened both names. No issue filed. Editor export remains
 unverified.
+
+### 2026-12-31 — WEB fuse addresses
+
+[Two fuse addresses](web-report-index.md#fuse-addresses-in-usdz)
+that reduce to F112 remained distinct in USDZ. All five position
+arrays mapped uniquely to source components. No issue filed.
