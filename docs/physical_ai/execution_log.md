@@ -25946,3 +25946,10 @@ the projected gap. Closed without saving. No issue filed.
 [AGV ramp finish isolation](web-report-index.md#agv-ramp-finish-isolation)
 showed a reversible change in wet patch contrast. The second lane
 retained its roughness setting. Closed without saving or exporting.
+
+### 2026-12-31 — Scaled fixture import
+
+The [Editor inventory](web-report-index.md#scaled-fixture-import-in-the-web-editor)
+matched the source. The GLB download dialog gave no price. Cancelled
+before export. Defer the hierarchy and bore comparison until pricing
+is confirmed.

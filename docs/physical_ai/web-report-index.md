@@ -5323,3 +5323,17 @@ Compare each lane against its own initial view since the right lane
 already had a brighter highlight before editing. These observations
 cover the preview only. The [Storm comparison](#ramp-appearance-under-directional-light)
 uses a separate renderer and the archived USDZ.
+
+## Scaled fixture import in the WEB Editor
+
+The Editor listed bushing-3-7 among 147 components on December 31.
+Its 196,468 vertices and 1320 × 826 × 960 mm overall dimensions
+(width, height, depth) agreed with the [source GLB](#scaled-fixture-obj).
+For the reference count, sum the position counts of the mesh instances
+returned by `scene_parts` in [the scene reader](../../scripts/audit_web_scene_raster.py).
+Take the range along each world axis over their combined positions.
+
+These checks can detect missing components and unit errors. A shifted
+interior bore can leave every overall dimension unchanged. The radial
+measurements in the linked study apply only to Converter OBJ. No Editor export was
+made.
