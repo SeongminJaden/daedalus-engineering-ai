@@ -26418,3 +26418,10 @@ indicator to amber only in a local control. Close this comparison.
 [Archive inspection](web-report-index.md#usdz-colour-and-uv-array-lengths)
 found no missing colour or UV arrays in 40 WEB packages. The two Desktop
 archives were excluded. No new service run or report.
+
+### 2027-01-01 — PCB capacitor contacts
+
+The [STL connectivity check](web-report-index.md#pcb-capacitor-contact-and-component-counts)
+traced a two-component count difference to nominal can and lid contact
+at C1 and C2. Local float32 conversion reproduced both shared vertices.
+No service issue filed.

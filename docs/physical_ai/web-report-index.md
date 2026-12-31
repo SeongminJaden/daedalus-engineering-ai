@@ -5517,6 +5517,24 @@ had four. Two triangles duplicated existing faces. A zero boundary count
 alone would miss this failure. Keep artwork separate during welding.
 The extra incidences arose only in the local control.
 
+### PCB capacitor contact and component counts
+
+A January 1 replay of the same STL found 138 edge-connected face
+components but 136 connected components in the vertex graph after
+merging identical coordinates. Both counts include the artwork.
+Only the centres of the C1 and C2 lid interfaces join otherwise
+separate triangle fans. In STL coordinates these points lie at
+(29, 13, 4.84) and (29, 2, 4.84) mm, rounded.
+
+The generator places the can top at 2.44 + 4.8/2 mm and the lid bottom
+at 4.91 − 0.14/2 mm. Both equal 4.84 mm. Applying the GLB transforms
+in double precision leaves a 0.000000116 mm separation between the
+stored centre vertices. Casting the transformed millimetre positions
+to float32 reproduces the shared STL coordinates. The nominal design
+already places these surfaces in contact. Use shared edges to count
+shells and check vertex connectivity separately before attributing
+a part merge to the converter.
+
 ## Shared workcell geometry across three WEB exports
 
 The [high-detail workcell](#high-detail-workcell-obj) provides a fixed
