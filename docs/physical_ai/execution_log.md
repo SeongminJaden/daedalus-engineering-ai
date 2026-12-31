@@ -26339,3 +26339,9 @@ Keep this evidence with the existing index report. No duplicate filed.
 [WEB USDZ](web-report-index.md#gripper-pad-normal-strength) tripled
 the reduced pad's horizontal slope. Both controls matched. Submitted
 one report with a standalone verifier. Await feedback.
+
+### 2027-01-01 — Fixed gripper clearance
+
+[WEB STL](web-report-index.md#toothed-gripper-aperture) preserved all
+six tooth rows and the five intervening gaps. Retain this as a passing
+control for future geometry changes. Desktop remains untested for this case.

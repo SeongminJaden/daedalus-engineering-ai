@@ -6540,3 +6540,23 @@ New with both files and the verifier attached.
 
 - GLB SHA-256 `633feda1f977036279b7286fa8a82ae18e7836a3f372d292fc3117353ed1462f`
 - USDZ SHA-256 `e969afcc992ba65f2444dcaa85403511db5262affeed1b1bf8777233c99b9d9b`
+
+### Toothed gripper aperture
+
+2027-01-01 00:13 KST · WEB Converter / Greneta / STL / Run Free.
+The [synthetic source](app-gripper-refined-manifest-v1.json) passed
+glTF validation without warnings or errors. Interpret the unitless STL
+as millimetres using 1000 × (x, −z, y) from the GLB. Matching each
+ordered triangle to its nearest source triangle in nine coordinates
+gave 11,520 unique matches with maximum Euclidean distance below
+0.000012 mm. Both files contained 15 closed positive-volume shells.
+
+Cross-sections at z = 25.13 + 10k mm for k = 0 through 10 alternated
+between 39 mm across opposing teeth and 43 mm between rows in both
+files (within 0.000002 mm). A centred 38.5 mm part retains 0.5 mm
+total clearance at the teeth. Moving each jaw inward by 0.375 mm
+would yield 0.25 mm interference by calculation. This fixed pose
+does not establish grasp stability. No issue filed.
+
+- GLB SHA-256 `5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6`
+- STL SHA-256 `b0d6e5c5e86345c18e33e739cc89b94704003a6f9151d47c413a5e01e8cd39da`
