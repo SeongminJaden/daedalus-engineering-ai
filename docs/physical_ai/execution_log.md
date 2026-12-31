@@ -26042,3 +26042,10 @@ inward arrows. Submitted the paired synthetic case for exporter review.
 The [OBJ archive](web-report-index.md#heat-sink-obj-control) retained
 both factors needed to recover the two positive fins per bank. This
 narrows the prior USDZ finding. The source fixture test passed.
+
+### 2026-12-31 — Fuse connector geometry
+
+The archived [fuse bank OBJ](web-report-index.md#fuse-bank-material-bindings)
+retained all eight blade contacts and the four pair spacings. No new
+service run was needed. The animated workcell review still showed a
+reduction time without a credit quote. The draft remains unstarted.

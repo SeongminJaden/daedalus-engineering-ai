@@ -5004,6 +5004,16 @@ colours by bounding-box centre, independent of imported node names.
 Resolving the source by name alone with the last entry winning would
 turn the upper left cap blue. No issue was filed.
 
+A December 31 local check compared the archived OBJ with the GLB in
+metres. Merge coincident vertices across normals and UVs, then split
+by face adjacency. Both meshes yielded 12 closed solids. Pair each cap
+with the two blades inside its X span and centred 4.5 mm below its
+lower Y face. Across all four pairs the inner gap was 6.000 mm, pitch
+10.000 mm and blade thickness 0.800 mm. Each blade met its cap with
+zero Y offset. All dimensions agreed with nominal within 0.00001 mm.
+An independent check using face indices confirmed gap and pitch.
+No mating socket or manufacturing tolerance was modelled.
+
 In WEB 3D Editor, Front view showed red on the left and blue on the
 right in both rows. The inspector listed five components, 96 vertices
 and a 42 × 53 × 5 mm XYZ envelope. Selecting the upper caps in turn
