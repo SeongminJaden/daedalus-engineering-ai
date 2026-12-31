@@ -26497,3 +26497,9 @@ survived. Submitted a verified displayName workaround.
 [WEB USDZ](web-report-index.md#rail-gauge-with-quantized-positions)
 preserved the 125 mm slot centre and 50 µm total gauge clearance
 in both integer and float rows. No issue filed.
+
+### 2027-01-01 — Electrical assembly grouping
+
+[WEB USDZ](web-report-index.md#repeated-fuse-modules) retained both
+module groups and matched the separate control for all twelve cap
+colours and positions. No issue filed.

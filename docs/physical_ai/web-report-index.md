@@ -7029,3 +7029,23 @@ This comparison excludes manufacturing tolerances.
 
 GLB SHA-256 `3f7a925c49f3a49b9a56009040ef357fc1de71d78011422dd899f0d0971d7f61`.
 USDZ SHA-256 `2a39ce3e1eabeb6def7caafaf439dda8834b0ef32229f85e6c8dc17283ebbe03`.
+
+### Repeated fuse modules
+
+On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) processed
+`fuse-module-001`. The central [fuse bank](#fuse-bank-material-bindings)
+retained five separate nodes. Two more nodes, West and East, referenced
+one mesh containing the same five primitives at X offsets of −60 and
++60 mm. The GLB passed Khronos validation and the USDZ passed usdchecker.
+
+In OpenUSD, resolve the bound surface shader for each mesh and transform
+its points to world coordinates. Subtract the bank offset from the mean
+X coordinate. All three banks had red caps at −12 mm and blue caps at
++12 mm in both rows (Y = ±16 mm). The duplicate material name in the
+upper row did not merge the colours. Each bank retained four 12-triangle
+caps and a grey 96-triangle blade group. The flattened USDZ kept West
+and East as separate parents, each with five mesh descendants. This
+checks part selection by group and colour assignment before lighting.
+
+GLB SHA-256 `655c844213e4b578c2fe7caac195ad4ff1db1148b275cbfb5f38eb4e2e4306b3`.
+USDZ SHA-256 `76b6eea7cb376274452aba14049c9ae928baafb4b8fa4554869ad47cbf26f4c0`.
