@@ -1,7 +1,7 @@
 """Compare the two WEB dial faces at texel centres with repeat wrapping."""
 from pathlib import Path
 import io
-import sys
+import argparse
 import zipfile
 
 import numpy as np
@@ -16,7 +16,7 @@ def sample(texture, u, v):
     return texture[((1-v)%1*height).astype(int), (u%1*width).astype(int)]
 
 
-def check(source, archive):
+def check(source, archive, *, strict=False):
     doc, data = parse(source.read_bytes())
     view = doc['bufferViews'][doc['images'][doc['textures'][0]['source']]['bufferView']]
     start = view.get('byteOffset', 0)
@@ -50,8 +50,16 @@ def check(source, archive):
             print(name, np.any(face != expected, axis=2).sum(), 'changed RGB pixels')
             faces.append(face)
     np.testing.assert_array_equal(faces[1], expected)
+    if strict:
+        np.testing.assert_array_equal(faces[0], expected)
     return Image.fromarray(np.hstack([expected, *faces]))
 
 
 if __name__ == '__main__':
-    check(Path(sys.argv[1]), Path(sys.argv[2])).save(sys.argv[3])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('archive', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--strict', action='store_true', help='Require both faces to match')
+    args = parser.parse_args()
+    check(args.source, args.archive, strict=args.strict).save(args.output)
