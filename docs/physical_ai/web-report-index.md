@@ -5599,3 +5599,28 @@ Read the two PNGs in index order as RGB arrays a and b. Comparing
 Using `np.hstack([a, a[:, ::-1]])` gives zero. Baking this pair and
 halving U preserves the cue. Submitted a WEB Converter request for
 baking or a warning. The report appeared as New.
+
+## Label roll USDZ delivery
+
+On 31 December 2026 KST, WEB Converter (Greneta, Run Free) converted
+the [same 505,338-triangle GLB](#label-roll-obj-delivery) to a static
+USDZ. The converter warned that only the current pose would survive.
+The archive contains 39,176,085 bytes with SHA-256
+`107718702de65b5b4f738a4883d3530f268caf602100bc6dc9e5cbf7bfeb2839`.
+
+Flatten with `usdcat --flatten`. The stage uses metres and identity
+transforms. Index points by faceVertexIndices for the six label roll
+meshes. Against the source configuration at 1 s, the largest absolute
+coordinate difference in the text dump was 0.50 µm rounded. The spool
+material bound Texture_38_false.png, whose decoded RGB matched the
+source exactly. Mapping vertex st to (s, 1 − t) recovered all 15,360
+corner UVs within 0.000001 per coordinate.
+
+Using the [OBJ camera check](../../scripts/check_web_label_roll_zip.py)
+with these USDZ triangles and UVs produced the same visible probes with
+and without backface culling. The other meshes ended at X = 1.24 m,
+outside the probe rays. Overhead exposed none, oblique exposed only
+background probes 11 and 20, and the slot view exposed 18 through 29.
+Of these, probe 19 sampled RGB (245, 245, 235) and probes 22 and 23
+sampled (190, 65, 210). All 32 sampled identities matched the source
+before lighting. This checks static registration only. No issue filed.

@@ -26049,3 +26049,10 @@ The archived [fuse bank OBJ](web-report-index.md#fuse-bank-material-bindings)
 retained all eight blade contacts and the four pair spacings. No new
 service run was needed. The animated workcell review still showed a
 reduction time without a credit quote. The draft remains unstarted.
+
+### 2026-12-31 — Label spool registration in USDZ
+
+The [static workcell](web-report-index.md#label-roll-usdz-delivery)
+retained all three visible directional cues along the slot. Both
+triangle visibility tests agreed across 96 camera rays. Motion remains
+outside the converter's stated scope.
