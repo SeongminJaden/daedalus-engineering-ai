@@ -21,3 +21,13 @@ def test_static_joint_aperture():
     raw = x['rail'].min() - x['gate'].max()
     baked = x['fixed'].min() - x['reference'].max()
     np.testing.assert_allclose([raw, raw-offset, baked], [30, 18, 18], atol=1e-5)
+
+    # A common pivot cancels when comparing the two lanes. Leaving the
+    # joint offset unscaled is a sensitivity control for the editor preview.
+    for scale in (1., 1.5, 2.):
+        correct = scale * (raw - offset)
+        stalled = scale * raw - offset
+        np.testing.assert_allclose([correct, stalled - correct],
+                                   [scale * baked, (scale - 1) * 12], atol=1e-5)
+        if scale == 2:
+            assert correct < 42 < stalled

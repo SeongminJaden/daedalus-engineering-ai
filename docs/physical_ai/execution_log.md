@@ -26208,3 +26208,10 @@ additional submission.
 The [closed gripper](web-report-index.md#closed-gripper-reflection-in-usdz)
 matched the baked reference after accounting for the reflection when
 flattening. Both pads face the 30 mm opening. No repeat needed.
+
+### 2026-12-31 — Conveyor editor replay criterion
+
+The [local transform-order control](web-report-index.md#conveyor-gate-alignment-during-width-edits)
+predicts opposite outcomes for a 42 mm parcel at double width.
+One source test passed. The existing editor report awaits feedback.
+No new edit, export or submission.

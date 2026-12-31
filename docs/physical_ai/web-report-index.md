@@ -5252,6 +5252,24 @@ The cause and exported dimensions remain unverified. The test ended
 with Undo and Close file. One SaaS / 3D Editor report with the original
 GLB appeared as New.
 
+**Local scale control.** The [source test](../../tests/test_web_diverter.py)
+compares two orders of operation. At width scale s, scaling the posed
+opening gives 18s mm. Scaling the raw geometry while leaving the joint
+shift fixed gives 30s − 12 mm. At double width these predict 36 and
+48 mm. A 42 mm parcel would receive opposite clearance decisions.
+
+The measured offset divided by the lower lane's outer span is about
+55 / (488 − 142) = 0.159. Under uniform image magnification the fixed
+shift control predicts 12 / (2 × 38) = 0.158. The agreement motivates
+a check of transform order. It cannot identify the implementation or
+establish a physical dimension from the preview.
+
+For a post-fix replay, record the centre row of each gate in the initial
+crop. Reuse those rows in all four states. On each row take the first
+gate silhouette pixel from the left and the last rail pixel from the
+right, excluding editor handles. Keep the original frames. The earlier
+observations lack recorded scanlines and remain approximate.
+
 ## Wafer transfer blade tilt
 
 A local calculation on the [archived WEB OBJ](#wafer-stack-001) asks
