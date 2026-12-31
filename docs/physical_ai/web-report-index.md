@@ -6847,3 +6847,24 @@ No physical gloss measurement or defect claim follows.
 
 - GLB SHA-256 `b9a612d0912521c909ec8ee43b248a927bdc9f278035eab6f1097f5b5938bd27`
 - USDZ SHA-256 `185fc8ecb21b1909774ceece32c938897c49f2728b1d7650973c4323c1a7d1ab`
+
+### Shared checker on three inspection targets
+
+On January 1, WEB Converter (Greneta, USDZ, Run Free) preserved three
+independent material scales on a single checker image in `rgb-station-001`.
+To reconstruct the synthetic scene, copy the [inspection stage](inspection-stage-web-348.json)
+target twice, reuse its position and UV accessors, and assign separate
+materials sharing texture 0. Scale all three targets by 0.3125 in X and
+Y for a 20 mm side. Place their centres at X = −22, 0 and 22 mm.
+
+In the flattened USDZ, red, neutral and blue bind materials 42, 43 and
+44 respectively. Their diffuse sRGB texture scales match the GLB linear
+RGB factors (0.8, 0.1, 0.2), (0.4, 0.4, 0.4) and (0.2, 0.1, 0.8).
+Pillow returned identical RGB bytes for both embedded images, with
+8,192 black and 8,192 white texels each. On white, the predicted
+red minus blue values are +0.6, 0 and −0.6. Reusing the neutral
+factor would erase both signs. The archive passed usdchecker. This
+checks material bindings before lighting, without a camera capture.
+
+GLB SHA-256 `4173c109337b784dcfd2c4c87d301127e8e8d0f8708755d66d960a1154c5e957`.
+USDZ SHA-256 `de8e76e1aa39fa41a4fa1678d724d163406c55c62848788b3373c7b0ad6f3dd6`.

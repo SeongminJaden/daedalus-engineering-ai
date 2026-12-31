@@ -26443,3 +26443,9 @@ the panel centres within 0.001 linear red units. No issue filed.
 [All 147 objects](web-report-index.md#scaled-fixture-across-both-deliveries)
 retained triangle order across the GLB and both WEB archives. Maximum
 source displacement stayed below 0.5 µm in each export. No issue filed.
+
+### 2027-01-01 — Inspection target identity
+
+[WEB USDZ](web-report-index.md#shared-checker-on-three-inspection-targets)
+preserved distinct red and blue multipliers and a neutral control on
+one shared checker. No issue filed.
