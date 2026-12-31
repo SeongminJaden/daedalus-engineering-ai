@@ -25992,3 +25992,9 @@ the delivery. No issue filed.
 reduced the local package by 68.6% with identical flattened stage text.
 The WEB conversion retained all openings. Submitted one storage
 improvement with the synthetic source selected. Receipt confirmed.
+
+### 2026-12-31 — Rendered effect of the archived occlusion offset
+
+[Storm replay](workcell-packed-material.md#local-storm-comparison-on-bushing38)
+isolated the missing bias on one bushing. The original frame repeated
+exactly. Retain this comparison for the open Converter report.

@@ -2455,7 +2455,9 @@ at three image sampling densities. No service result is established.
 [The synthetic workcell control](workcell-packed-material.md) distinguishes
 channel swaps from missing occlusion. The [WEB USDZ check](workcell-packed-material.md#web-usdz-occlusion)
 found an occlusion offset of −0.20 across twelve bushings at strength 0.8.
-The packed texture matched exactly. One Converter report with the source
+The packed texture matched exactly. A [local Storm comparison](workcell-packed-material.md#local-storm-comparison-on-bushing38)
+measured a mean increase of 18.48 sRGB codes per channel on one annulus
+after correcting the bias. One Converter report with the source
 GLB appeared in the issue list. Await organizer review.
 
 ### Per-node material review

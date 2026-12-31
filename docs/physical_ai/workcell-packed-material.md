@@ -59,7 +59,7 @@ Ten metalness probes crossed nearest-texel boundaries under UV rounding.
 That count depends on the diagnostic sampler. The uniform occlusion
 offset also follows directly from the shader equations at identical UVs.
 A renderer that consumes this input may darken indirect lighting.
-No rendered brightness or physical camera error was measured.
+The probe calculation precedes rendering. No physical camera was used.
 
 ### Archive check
 
@@ -78,3 +78,35 @@ mean absolute errors and frequencies of rounded error triples. Columns
 are roughness, metalness and occlusion. Of 121,536 probes, 121,526 gave
 (0, 0, −0.2). The remaining ten differed in metalness by −200/255 twice
 and +200/255 eight times. A new export requires a fresh binding review.
+
+
+### Local Storm comparison on bushing38
+
+On December 31, a local render of the December 29 USDZ measured how
+the missing bias affects one inspection view. Keep the downloaded
+archive unchanged. In a session layer define an orthographic camera
+at (0.94, 1.5, −0.69) m with X rotation −90°, horizontal and vertical
+apertures 0.64, and clipping range (0.01, 10). Render with usdrecord,
+Storm, the default camera light and sRGB output at 320 × 320 pixels.
+The view spans 64 mm on each side.
+
+For the second frame, override only float4
+`/Materials/Material_40/Texture_38_occlusion.inputs:bias` to
+`(0.2, 0, 0, 0)`. Compare RGB codes before and after the override.
+Use pixel centres measured from the image centre, with radius at
+least 80 and below 115 pixels (16 to 23 mm).
+
+| Measurement | Result |
+| --- | ---: |
+| Annulus pixels | 21,456 |
+| Mean per channel, delivered | 161.45 |
+| Mean per channel, corrected locally | 179.93 |
+| Pixels increasing in all three channels | 20,875 |
+| Largest channel increase | 28 |
+
+No channel decreased in the annulus. A repeat of the original frame
+matched every RGB pixel. A separate positive control setting only
+`Texture_38_roughness.inputs:scale` to (1, 0, 1, 1) changed 40,211
+pixels across the full image. The measured difference depends on this
+renderer and lighting. It does not establish a change in detection
+accuracy or a fix in the service.
