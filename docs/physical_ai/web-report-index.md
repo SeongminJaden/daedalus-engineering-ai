@@ -4425,6 +4425,19 @@ agree with classification before lighting. The input is an opaque
 synthetic color annotation, with no temperature measurements.
 Submitted the GLB, USDZ and render together. Await a relevant fix.
 
+### USDZ control without vertex colors
+
+Ten matched meshes from five archived WEB exports retained constant
+base colors within 2.39 × 10⁻⁸ per channel. The set comprises fuse-address
+(1), gloss-carousel (3), jaw-tab (2), sight-glass (2) and terminal-access
+(2), all revision 001. Match each GLB node to the USD mesh parent by
+exact name. Exclude vertex colors, base color textures and connected
+diffuse inputs. Resolve the inherited material with OpenUSD 26.11 and
+compare baseColorFactor RGB directly with PreviewSurface diffuseColor.
+The largest difference was on the fuse blades (0.6 versus 0.600000024).
+This narrows the heat sink investigation to how color sources combine.
+It does not establish a cause or measure display brightness.
+
 ### Heat sink OBJ control
 
 On December 31, WEB Converter (Greneta, Run Free) returned an OBJ ZIP
