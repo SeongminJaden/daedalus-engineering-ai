@@ -6103,7 +6103,7 @@ Sample row 120 at columns 80, 240 and 400. No physical sensor was used.
 One SaaS Converter report appeared as New. The form listed the source
 GLB. Recipient access to the attachment remains unverified.
 
-### Optimized GLB dependencies
+## Optimized GLB dependencies
 
 Across 23 distinct WEB downloads deduplicated by SHA-256, 17 declared
 KHR_draco_mesh_compression as used and required. The other six had no
