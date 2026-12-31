@@ -26400,3 +26400,9 @@ Run these after shutdown. The Desktop workcell delivery remains pending.
 flow arrow on the combined transform. A local USD override eliminated
 both mask discrepancies. Submitted one report with four attachments.
 Await review before repeating the conversion.
+
+### 2027-01-01 — Riser report follow-up criteria
+
+[Separate rotation and translation overrides](web-report-index.md#riser-direction-in-usdz)
+showed that correcting direction alone can leave a shifted shaft.
+Added mask agreement to the retest criteria. No repeat conversion or report.

@@ -18,6 +18,9 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Riser signs](#riser-direction-in-usdz) | USDZ reverses flow on the scaled, rotated sign | Require both transformed masks to match the baked sign without overrides. Direction alone misses a shifted shaft. |
+| [Gripper pads](#gripper-pad-normal-strength) | USDZ ignores reduced normal strength | Match the baked pad at ±13.9705° while preserving the full pad at ±36.7355°. |
+| [Harness routing](#indexed-cable-path-crosses-a-block-in-obj) | An indexed OBJ path passes through the block | Recover 170 mm length and 10 mm clearance on the indexed path. Check the sequential control separately. |
 | [Optical barrier](#optical-barrier-emission-strength) | The bright signal matched the dim control | Compare linear emission and rendered red with both controls before any override. |
 | [Bin display](#warehouse-qr-display-omitted-from-usdz) | Only the printed label survived USDZ export | Verify both 58 mm labels at their respective centres and read BIN-17 from each. |
 | [Dock marker](#dock-marker-in-obj) | Ordinary repeat reverses one arrow in OBJ | Check both arrows against the baked inward pair and inspect any fallback warning. |
@@ -6695,6 +6698,17 @@ A session layer set −90° on both and translated Material_38 by
 (0.5, 1) and Material_39 by (0, 1). This restored both masks without
 changing the PNG. Baking coordinates also preserved the direction.
 These are local controls. The service output remains unchanged.
+
+Two additional local renders isolated the shader parameters. Keeping
+the original translations and changing only rotation left 4,448 wrong
+pixels on the combined sign and zero on the middle sign. Changing only
+translation left 896 wrong pixels on each. In the latter case all arrows
+pointed up, so checking direction alone would miss the registration error.
+
+For the combined sign, substituting s = u and t = 1 − v gives the expected
+USD coordinates (0.5 + 0.5t, 1 − s). The delivered transform gives
+(2 − 0.5t, 1 + s). At (0.25, 0.5), repeat wrapping selects (0.75, 0.25)
+instead of (0.75, 0.75). This calculation uses no rendered pixels.
 
 A SaaS Converter report appeared as New with GLB, USDZ, comparison
 image and verifier. Retest after a relevant fix or organizer request.
