@@ -26124,3 +26124,9 @@ view retained ID 17. The mirrored image produced no detection.
 The [WEB STL plate](web-report-index.md#filleted-plate-in-stl) retained
 two through-bores and four corner profiles within 1 µm at mid-height.
 Two tests passed, including the coarse chord control.
+
+### 2026-12-31 — Fuse selection by exported path
+
+Five local visibility overrides on the [archived fuse bank](web-report-index.md#fuse-addresses-in-usdz)
+changed exactly the projected pixels for the requested components.
+No additional service run or report was needed.

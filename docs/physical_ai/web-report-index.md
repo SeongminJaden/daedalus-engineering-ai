@@ -5490,6 +5490,17 @@ Both usdcat --loadOnly and usdchecker passed. Preserve the address
 mapping when joining parts to a maintenance record. The suffix records
 one export and has no established stability across runs.
 
+A local Storm check isolated each cap in a 640 × 800 orthographic
+view from (0, 0, 1) m along −Z. Use apertures 0.64 and 0.80 and the
+default camera light. In separate session layers, set visibility to
+invisible on one child of /Root/Scenes/Scene/Object. Compare RGB with
+the unmodified view. Hiding F112 changed only columns [110, 290) in
+rows [180, 300). Hiding F112_50 changed only columns [350, 530) in
+the same rows. Both underscore controls gave the corresponding masks
+in rows [500, 620). Each change covered exactly 21,600 pixels.
+Hiding blades changed only the eight expected 40 × 90 rectangles.
+This verifies independent visibility by exported path in this archive.
+
 Run `python -m scripts.web_fuse_identifiers` to reproduce the input.
 The 5,820-byte GLB passed glTF Validator without errors or warnings.
 Input SHA-256 was `1a26da1acbe3836d10d86509a93f7c6a1372eddc2b2e13eae9e13a4af8c8fbec`.
