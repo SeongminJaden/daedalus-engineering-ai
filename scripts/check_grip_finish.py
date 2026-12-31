@@ -13,12 +13,15 @@ from PIL import Image
 
 def slopes(blob, gain, bias):
     image = Image.open(io.BytesIO(blob)).convert('RGB')
-    angles = set()
-    for _, (r, g, b) in image.getcolors(256):
+    if image.size != (96, 32):
+        raise ValueError('Review changed normal map resolution before comparison')
+    angles = []
+    pixels = image.get_flattened_data() if hasattr(image, 'get_flattened_data') else image.getdata()
+    for r, _, b in pixels:
         x = gain[0] * r / 255 + bias[0]
         z = gain[2] * b / 255 + bias[2]
-        angles.add(round(math.degrees(math.atan2(x, z)), 4))
-    return sorted(angles)
+        angles.append(round(math.degrees(math.atan2(x, z)), 4))
+    return angles
 
 
 def check():
@@ -49,7 +52,9 @@ def check():
             vectors = [tuple(map(float, re.search(r'inputs:'+key+r' = \((.*?)\)', normal)[1].split(',')))
                        for key in ('scale', 'bias')]
             actual = slopes(archive.read(member), *vectors)
-            print(name, 'GLB', expected, 'USDZ', actual)
+            changed = sum(a != b for a, b in zip(expected, actual))
+            print(name, 'GLB', sorted(set(expected)), 'USDZ', sorted(set(actual)),
+                  'different texels', changed)
             matches.append(expected == actual)
     if len(matches) != 3 or not all(matches):
         raise SystemExit('Horizontal tilt mismatch')

@@ -6530,7 +6530,10 @@ Geometry, friction and physical grip strength are outside the test.
 
 Run `python -m pytest -q tests/test_web_grip_finish.py`. From the
 directory containing both files, run the [verifier](../../scripts/check_grip_finish.py)
-with Pillow and usdcat. The archived output fails. Retest after a fix
+with Pillow and usdcat. The repository replay compares signed tilt at
+each of the 96 × 32 texture positions. All 3,072 differ on the reduced
+pad and none differ on either control. Recheck UV registration and
+texture transforms separately if the layout changes. Retest after a fix
 or request. Require the reduced and baked horizontal tilts to agree
 while preserving the full pad. One SaaS Converter report appeared as
 New with both files and the verifier attached.

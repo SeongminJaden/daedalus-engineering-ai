@@ -25,3 +25,19 @@ def test_grip_normal_strength_matches_baked_horizontal_slopes():
     np.testing.assert_allclose(slopes['reduced'], slopes['baked'])
     np.testing.assert_allclose(slopes['full'], 3 * slopes['baked'])
     assert np.count_nonzero(np.diff(np.sign(slopes['full'][0]))) == 11
+
+
+def test_rib_reversal_preserves_angle_set_but_changes_each_texel():
+    from scripts.check_grip_finish import slopes
+
+    def measure(image):
+        buf = io.BytesIO()
+        image.save(buf, format='PNG')
+        return slopes(buf.getvalue(), (2, 2, 2), (-1, -1, -1))
+
+    pad = Image.new('RGB', (96, 32), (204, 128, 230))
+    pad.paste((51, 128, 230), (48, 0, 96, 32))
+    a = measure(pad)
+    b = measure(pad.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
+    assert set(a) == set(b)
+    assert sum(x != y for x, y in zip(a, b)) == 3072
