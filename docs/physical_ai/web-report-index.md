@@ -5737,3 +5737,24 @@ each file. This geometric control excludes beam width and exposure.
 The [35° camera and light test](web-industrial-campaign.md#oblique-aisle-view)
 recovered all 41 stripe bits through the film in the archived WEB USDZ.
 The frontal loss was specific to the viewing setup. No issue filed.
+
+## Threaded workcell in USDZ
+
+On December 31, WEB Converter (Greneta, Run Free) returned 52,461,521
+bytes for the [nominal threaded assembly](web-threaded-fixture.md#web-obj-delivery).
+USDZ SHA-256 `2a39fdbe3b0969381ce3be7b048feaa0226888dec5e59dfb6c6670290d3f7838`.
+
+Flatten with `usdcat --flatten`. The stage uses metres and identity
+transforms. Read points as float32 and promote to float64 for geometry.
+Removing hyphens from source names paired all 162 components. The
+[centroid and winding check](../../scripts/check_web_threaded_obj.py)
+matched 699,982 triangles. The largest absolute corner coordinate
+change was 0.477 µm rounded.
+
+Across four screw–nut pairs, three axial sections and 64 angles,
+all 768 radial gaps remained positive. The minimum fell from 0.119891
+to 0.119251 mm. The largest paired change was 0.752 µm rounded.
+Independent ray–triangle intersections excluding parallel faces agreed
+with the section results within 10⁻⁹ mm. The local 45° phase control
+has 57 negative samples. This static test cannot establish clearance
+through a full turn. No issue filed.

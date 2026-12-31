@@ -26106,3 +26106,9 @@ GRENETA announced [WEB Optimizer maintenance](web-industrial-campaign.md#next-ac
 from January 1 at 00:00 KST for about three days. A local
 [oblique camera check](web-report-index.md#pallet-aisle-view) recovered
 the complete pattern through the archived film. No new upload.
+
+### 2026-12-31 — Threaded workcell in USDZ
+
+The [WEB delivery](web-report-index.md#threaded-workcell-in-usdz)
+retained all 162 parts and the clearance signs at 768 radial samples.
+Direct triangle intersections confirmed the section calculation.
