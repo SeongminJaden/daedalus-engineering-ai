@@ -5282,3 +5282,27 @@ For example, the threaded export moves tag17 from positions 1–4 to
 249,793–249,796. Its local triangles remain (1, 2, 3) and (1, 3, 4).
 A comparison based on global indices would flag every shared part.
 The result covers static geometry and winding only.
+
+## Mirror X on a stepped gripper
+
+On December 31, the WEB 3D Editor moved the opposite jaw's visible
+surface when Mirror X was enabled. Generate the baked pair with
+`python -m scripts.prepare_mirrored_jaws --output <empty-directory>`.
+Open `baked.glb` in Top view. Box-select the left jaw alone and check
+that six of its twelve vertices are selected. Choose Add part.
+
+Measure between the inner edges of the two **top faces** at the tips,
+excluding the sloped sidewalls. Keep the view fixed.
+
+| Left / Right (mm) | Mirror X | Approximate projected gap (px) |
+| ---: | :---: | ---: |
+| 0 | Off | 254 |
+| +5 | Off | 212 |
+| +5 | On | 170 |
+| 0 | On | 254 |
+
+The source tip gap is 30 mm. Its initial projection predicts about
+42 pixels of travel per 5 mm. The left edge moved that distance first,
+then the right edge moved inward by the same amount. The lower vertices
+were outside the selection. The preview therefore cannot establish
+parallel contact faces or a 20 mm through-gap. No export was made.

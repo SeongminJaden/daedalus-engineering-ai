@@ -25934,3 +25934,9 @@ numeric credit quote and remained unstarted.
 The [Desktop displacement question](app-field-study.md#what-the-draco-displacement-measures)
 appeared as New in App / Report. It concerns the existing surface
 delivery. No GPU session was required.
+
+### 2026-12-31 — WEB symmetric jaw edit
+
+[Mirror X](web-report-index.md#mirror-x-on-a-stepped-gripper) reproduced
+the selected top-face displacement on the opposite jaw. Reset restored
+the projected gap. Closed without saving. No issue filed.
