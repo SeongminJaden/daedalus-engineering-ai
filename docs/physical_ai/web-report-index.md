@@ -5402,6 +5402,27 @@ the OBJ. As an independent check, minimize
 over the 25 design radii r = 0, 6.25, …, 150 mm. The resulting width
 at 0.06° was −6.667 µm. The loss of clearance originates in the design.
 
+### Reusing flat wafers while retaining the bowed part
+
+The archived WEB USDZ contained 25 geometry layers with two distinct
+payloads. In a local copy, group layers by byte equality. Redirect each
+of the 23 redundant references in model.usda to the first identical
+layer, preserving every placement and the unique bowed geometry.
+Repack with usdzip in original entry order, omitting the redirected
+layers. Repacking all layers as a control reproduced the original size.
+
+| Local package | Bytes | Meshes after composition |
+| --- | ---: | ---: |
+| All layers | 36,010,499 | 25 |
+| Two distinct layers | 2,990,018 | 25 |
+
+Both packages passed usdchecker. At the same path, usdcat --flatten
+returned byte-identical stages, including the geometry that closes
+the blade interval at 0.06°. The 91.7% reduction applies to this
+static assembly. Editing one shared flat layer could affect 24 parts.
+This extends the [guard report](#repeated-guard-geometry-in-usdz)
+without a duplicate submission.
+
 ## Material scope across archived OBJ deliveries
 
 A local audit covered 14 WEB Converter ZIPs. Each OBJ named one MTL.

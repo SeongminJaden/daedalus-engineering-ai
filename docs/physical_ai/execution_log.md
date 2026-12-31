@@ -26473,3 +26473,9 @@ comparison of the December 30 deliveries. No new Desktop job ran.
 The [WEB USDZ wrist camera](web-report-index.md#camera-on-a-rotated-wrist)
 matched a root camera at both gripper sections. Both preserved the
 76.8 pixel offset from the image centre. No issue filed.
+
+### 2027-01-01 — Wafer archive reuse
+
+A [local repack](web-report-index.md#reusing-flat-wafers-while-retaining-the-bowed-part)
+reduced the archived WEB USDZ from 36,010,499 to 2,990,018 bytes.
+The flattened stages matched byte for byte. No new service run or report.
