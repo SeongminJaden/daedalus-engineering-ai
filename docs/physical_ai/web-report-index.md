@@ -4049,10 +4049,19 @@ transfer functions. The byte difference alone does not establish a color error.
 To reproduce, extract the image buffer view from the GLB binary chunk
 and count unique RGB tuples after decoding. Delivery SHA-256
 `f414247eaa6b58f8415fde64ed9ca04a45fd71b4906f7d2bf777d34f67de7ebb`.
-A constant material factor could avoid the texture allocation. Verify
-linear color and material bindings before proposing a substitution.
-This is a storage observation on a historical export. Current behavior
-and net savings remain unmeasured.
+A local control replaced the sole base-color texture with a constant
+factor. Divide each JPEG channel by 255 to obtain c. Store
+`((c + 0.055) / 1.055) ** 2.4` at full precision. The rounded
+linear RGB was (0.658375, 0.708376, 0.752942), with alpha 1. The
+control targets the decoded JPEG color.
+
+Remove the image, sampler, texture and final image buffer view. Set
+the buffer length to 22,808 bytes and retain that prefix unchanged.
+Using the same [GLB serializer](../../scripts/prepare_animated_slide.py)
+for both files gave 41,868 and 23,928 bytes, a 42.85% reduction.
+The glTF validator reported no errors or warnings on either file but
+did not inspect the Draco payload. This comparison measures local file
+size. Rendering and current service behavior remain unverified.
 
 ## WEB 350 louver storage
 

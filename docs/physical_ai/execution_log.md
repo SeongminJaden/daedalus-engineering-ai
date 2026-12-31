@@ -25916,3 +25916,9 @@ local loader default misidentified the marker. No new WEB job or issue.
 [Archive replay](app-field-study.md#what-the-draco-displacement-measures)
 separated the largest coordinate change from the 3D point displacement.
 The QA wording needs clarification. No new run or report submission.
+
+## 2026-12-31 KST — WEB 415 constant material control
+
+The [local substitution](web-report-index.md#web-415-uniform-texture-cost)
+removed 17,940 bytes while retaining the compressed geometry bytes.
+No additional service run or report.
