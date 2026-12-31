@@ -26181,3 +26181,11 @@ The [archived conveyor comparison](web-report-index.md#conveyor-contact-height-a
 matched all 24 source and delivered support heights at two orientations.
 The 0.171 mm variation follows from source faceting. Retain the GLB
 dimensions for analytic contact models. No new report.
+
+### 2026-12-31 — Historical WEB platform labels
+
+The [report list](web-report-index.md#historical-platform-labels) now
+assigns the original 346 and 348 reports and the three previously
+inconsistent 400 examples to SaaS. The inquiry remains New. No duplicate
+report was filed. The Jobs list contained only the December 9 sleeve
+run, so independent verification of the organizer's rerun remains open.

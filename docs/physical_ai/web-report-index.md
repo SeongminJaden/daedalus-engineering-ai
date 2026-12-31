@@ -18,6 +18,9 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Bin display](#warehouse-qr-display-omitted-from-usdz) | Only the printed label survived USDZ export | Verify both 58 mm labels at their respective centres and read BIN-17 from each. |
+| [Dock marker](#dock-marker-in-obj) | Ordinary repeat reverses one arrow in OBJ | Check both arrows against the baked inward pair and inspect any fallback warning. |
+| [Guard rack](#repeated-guard-geometry-in-usdz) | 18 identical layers for 18 bars | Compare package size, flattened stage and 16 clear gaps after any sharing change. |
 | [Conveyor gate preview](#conveyor-gate-alignment-during-width-edits) | Doubling width separated the joint-driven and baked gate edges by about 55 px. Undo restored alignment. | Keep both edges aligned in Top view through the 50 to 100 mm edit, Undo and Redo. |
 | [Dial OBJ](#dial-texture-rotation) | The transformed dial disagreed with the reference at 3,072 of 65,536 texel centres. The baked dial matched throughout. | Recover the upper-left needle on both faces and compare sampled colours against the reference. |
 | [615 GLB schema](#empty-materials-array-in-web-615) | The archived download failed validation at the empty materials array. | Validate a fresh export after an exporter change. Check that the unassigned primitive still renders without an explicit material. |
@@ -31,7 +34,7 @@ Report status alone does not establish an independent reproduction of a fix.
 | [615 zero-area faces](#encoder-triangle-area-after-delivery) | QA lists zero, decoded GLB contains two | Confirm measurement stage and degeneracy criterion |
 | [615 summary](#encoder-vertex-count-in-the-summary-and-qa-table) | WEB and PDF show −1 vertex while QA shows 20,254 | Reconcile both summaries with decoded geometry |
 | [409](#web-409-report-size-provenance) | Delivered size is blank and QA differs from the downloaded byte count | Identify the file measured at each stage |
-| [Platform labels](#historical-platform-labels) | Historical WEB reports appear under App | Confirm attribution with the organizer |
+| [Platform labels](#historical-platform-labels) | Historical WEB reports now display SaaS | Await confirmation of underlying attribution |
 | [Converter](#converter-loses-the-input-after-a-preview-error) | A preview failure clears the selected model before Run | Recover the selected GLB without a second import |
 | [Draft 771](#december-28-resolution-checks) | Resolved. On December 28 the empty import step briefly appeared before the saved asset and settings loaded | Allow loading to finish before judging restoration |
 | [3DGS Editor](web-3dgs-editor.md) | The [December 28 retest](#december-28-resolution-checks) failed. Entry recovered on December 30 | Stop at the import screen. No PLY or SPZ test performed |
@@ -2968,6 +2971,12 @@ same table, the December 11 bushing and tray reports and December 18
 grasp-center report refer to one WEB export, job 400, but display different
 platforms. One SaaS / Other report entered review as New. Await confirmation
 of the underlying attribution. No geometry reports were resubmitted.
+
+On December 31 the report list displayed SaaS for the original sleeve
+and inspection reports and for all three job 400 examples above. Only
+the four Desktop reports displayed App. The platform inquiry still
+showed New without a reply. This resolves the visible discrepancy in
+this view. It does not establish how contributions were scored.
 
 ## Chain volume and constrained motion
 

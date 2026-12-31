@@ -31,9 +31,9 @@ starting January 1, 2027 at 00:00 KST. Confirm availability and
 pricing in the workspace before resuming. The notice names only the
 Optimizer tab. Check other tools independently.
 
-1. Await the organizer's reply on the historical WEB platform labels.
-   The SaaS / Other report names jobs 346 and 348 and compares records
-   for job 400. No attribution or score change has been established.
+1. The [platform labels](web-report-index.md#historical-platform-labels)
+   for WEB 346, 348 and 400 now agree. Keep the existing inquiry open
+   for an organizer reply. No scoring change has been confirmed.
 2. The PCB passed the STL and OBJ checks after Chrome restarted. Keep
    the input recovery issue open until a fallback can be tested.
 3. Both workcell OBJ checks are complete. The [high-detail result](web-report-index.md#high-detail-workcell-obj)
