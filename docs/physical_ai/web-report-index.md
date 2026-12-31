@@ -5778,3 +5778,31 @@ OpenCV 4.11.0 detected only ID 17 with ordered corners (1344, 327),
 the projected source border was 0.816 px or less. A horizontal image
 reflection yielded no detection. This single rendered pose tests
 marker visibility and orientation without a physical camera.
+
+## Filleted plate in STL
+
+On December 31, WEB Converter (Greneta, Run Free) converted a synthetic
+100 × 60 × 8 mm plate with four R6 corners and two Ø8 bores at X = ±25 mm.
+The [generator](../../scripts/web_fillet_plate.py) checks the CAD volume
+before tessellation. The GLB passed validation with no errors or warnings.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| GLB | 55,552 | `6214ccc73a03342eca80e5ea3a36d181d2f722d42dc298943bf28840cdcf0db5` |
+| STL | 152,284 | `af16d8e0642a64ae8fd63465724b01f5ff74872e2be76b61c0136afe5fc39ea7` |
+
+Both meshes had 3,044 triangles. Interpret the STL dimensions as mm
+from the known plate size and map (x, y, z) to (x, z, −y). At Z = 0,
+measure radial error against the nominal circles without refitting.
+Check the nearest point on every section segment as well as both ends.
+A 30° R6 chord has zero endpoint error but a 204.45 µm midpoint error.
+
+| Worst absolute error (µm) | GLB | STL |
+| --- | ---: | ---: |
+| Bore profiles | 0.3115 | 0.3121 |
+| Corner profiles | 0.4676 | 0.4677 |
+
+Run `python -m scripts.web_fillet_plate fillet-plate-001.stl`.
+Both profiles remained within the 1 µm screening threshold. The
+submicrometre deviations were already present in the tessellation.
+This comparison covers the central section only. No issue filed.

@@ -26118,3 +26118,9 @@ Direct triangle intersections confirmed the section calculation.
 The [archived USDZ replay](web-report-index.md#threaded-assembly-camera-and-replay)
 reproduced all 768 gap signs and rejected the OBJ ZIP. The assembled
 view retained ID 17. The mirrored image produced no detection.
+
+### 2026-12-31 — Plate profile metrology
+
+The [WEB STL plate](web-report-index.md#filleted-plate-in-stl) retained
+two through-bores and four corner profiles within 1 µm at mid-height.
+Two tests passed, including the coarse chord control.
