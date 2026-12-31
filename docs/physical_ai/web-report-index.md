@@ -6480,3 +6480,27 @@ The converter disclosed a static export. These measurements identify
 the saved pose and do not establish a playback defect. For the
 [coordinated spacing](#coordinated-channel-spacing) experiment, bake
 the initial transforms before using a static mesh.
+
+## Excluded probe samples in OBJ
+
+December 31, 2026 KST, Chrome 159.0.8154.113 on macOS 27.3.
+WEB Converter → Greneta → OBJ → Run Free. The [probe table](../../scripts/web_probe_samples.py)
+tests set membership independently of path order. Run
+`python -m scripts.web_probe_samples`. The GLB passed glTF Validator
+with zero errors and warnings.
+
+Both POINTS rows select X = −50 and +50 mm. The second row stores
+four positions and selects indices 0 and 3. Direct binary decoding and
+Three.js GLTFLoader agreed on the two selected samples in each row.
+Read the OBJ point records against the global one-based vertex list.
+The control uses `p 9 10`. The indexed row uses `p 11 12 13 14` where
+`p 11 14` would preserve the selection. Two samples at X = ±5 mm now
+appear inside the previously empty inspection band |X| < 10 mm.
+The extra vertex declarations alone would have been harmless.
+
+This result is consistent with the [cable connectivity report](#indexed-cable-path-crosses-a-block-in-obj).
+The internal cause is unknown. Retain for follow-up on that report.
+For a static point set, discard unreferenced samples before export.
+
+- GLB SHA-256 `2456499f260ee5ad297218611336e4d63006de82274e86ac65d1477d466b0d11`
+- ZIP SHA-256 `6531c69b6e3386eb95237540193e30d44cf3ddcff4dc38e1e798a2e016ee8aa0`

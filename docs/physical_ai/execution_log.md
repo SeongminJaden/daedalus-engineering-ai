@@ -26327,3 +26327,9 @@ script. Hold for feedback.
 The [WEB OBJ](web-report-index.md#shared-bushing-seams-in-obj)
 preserved all twelve bushing textures in three views each. No seam
 failure or repeat conversion warranted.
+
+### 2026-12-31 — Probe selection
+
+The [WEB OBJ](web-report-index.md#excluded-probe-samples-in-obj)
+activated two excluded inspection points. The direct control passed.
+Keep this evidence with the existing index report. No duplicate filed.
