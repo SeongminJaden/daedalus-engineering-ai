@@ -114,6 +114,11 @@ script. Run from the repository root with the archived files.
 python -m scripts.check_app_draco_motion "$MASTER" "$DELIVERY"
 ```
 
+On 31 December 2026 KST, one App / Report submission requested
+clarification of the metric. The form uploaded the original synthetic
+surface GLB and the issue appeared as New. The measurement stage
+and intended norm await confirmation.
+
 #### Height error at the reference grid
 
 Compare the [384-cell, 2048-pixel reference](app-stress-inputs-001.json)

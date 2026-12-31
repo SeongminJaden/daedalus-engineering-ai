@@ -25922,3 +25922,15 @@ The QA wording needs clarification. No new run or report submission.
 The [local substitution](web-report-index.md#web-415-uniform-texture-cost)
 removed 17,940 bytes while retaining the compressed geometry bytes.
 No additional service run or report.
+
+## 2026-12-31 KST — Pallet preview and Desktop QA feedback
+
+The [WEB editor](web-report-index.md#pallet-visibility-in-the-web-3d-editor)
+showed nine striped panels through the film. Hiding the centre label
+removed only that panel. Restoring it returned the count to nine.
+No save or export. Draft 1017 still displayed reduction time without a
+numeric credit quote and remained unstarted.
+
+The [Desktop displacement question](app-field-study.md#what-the-draco-displacement-measures)
+appeared as New in App / Report. It concerns the existing surface
+delivery. No GPU session was required.

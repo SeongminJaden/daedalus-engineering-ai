@@ -4480,6 +4480,25 @@ The [SceneKit comparison](web-industrial-campaign.md#pallet-film-in-scenekit)
 recovered all 41 stripe samples through the archived WEB OBJ film.
 A local opaque override removed all transitions. No new report.
 
+### Pallet visibility in the WEB 3D Editor
+
+31 December 2026 KST, Chrome on macOS, 1920 × 817 viewport.
+Open the [original pallet GLB](web-industrial-campaign.md#pallet-access-and-film-contrast)
+in the 3D Editor and select Front. Keep the view fixed. Count the
+striped panels in the three rows of cartons after each visibility edit.
+
+| Visible components | Panels visible | Centre panel |
+| --- | ---: | --- |
+| All | 9 | Visible |
+| Hide only `film-0` | 9 | Visible |
+| Restore film and hide only `label-4` | 8 | Absent |
+| Restore all | 9 | Visible |
+
+The eight surrounding panels stayed visible throughout. This checks
+instance visibility through the film in the editor preview. It does
+not establish barcode readability or exported opacity. The file was
+closed without saving or exporting. No issue was filed.
+
 ## Unnamed cable sections
 
 The [merged workcell check](../../scripts/check_merged_workcell.py)
