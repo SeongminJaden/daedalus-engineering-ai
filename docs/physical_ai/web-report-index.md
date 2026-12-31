@@ -4379,6 +4379,26 @@ agree with classification before lighting. The input is an opaque
 synthetic color annotation, with no temperature measurements.
 Submitted the GLB, USDZ and render together. Await a relevant fix.
 
+### Heat sink OBJ control
+
+On December 31, WEB Converter (Greneta, Run Free) returned an OBJ ZIP
+with SHA-256 `05edb962550c99c6a0b9829f9b5870f93962897c7e33701cad9524b246ea5885`.
+Unlike the USDZ result, the MTL retained a distinct scaled material.
+Its Kd was (0.7354, 1, 0.5371). The baked material had unit Kd.
+
+Sort the 128 vertex records by X and group every eight. All eight RGB
+triplets within each fin agreed. Apply `((c + 0.055) / 1.055)^2.4` to
+each vertex and Kd channel separately before multiplying. All samples
+exceeded the sRGB breakpoint. Maximum absolute linear error against
+the source was 0.000096 or less. Only the fourth and fifth fins in
+each bank had red above green. The second scaled fin recovered
+(64.019, 100.011, 20.004) in units of 1/255.
+
+Decoding vertex RGB alone and using Kd as linear produced five positives
+on the scaled side. Omitting Kd produced six. These are local reader
+assumptions. The OBJ archive contains enough information to recover
+the original classes. No additional issue was filed.
+
 ## jaw-tab-001
 
 On 30 December 2026 KST, WEB Converter (Greneta, Run Free) converted

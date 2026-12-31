@@ -26036,3 +26036,9 @@ tests passed. No issue filed.
 [OBJ repeat sampling](web-report-index.md#dock-marker-in-obj) reversed
 the upper right arrow. The baked reference and USDZ retained both
 inward arrows. Submitted the paired synthetic case for exporter review.
+
+### 2026-12-31 — WEB heat sink cross-format control
+
+The [OBJ archive](web-report-index.md#heat-sink-obj-control) retained
+both factors needed to recover the two positive fins per bank. This
+narrows the prior USDZ finding. The source fixture test passed.
