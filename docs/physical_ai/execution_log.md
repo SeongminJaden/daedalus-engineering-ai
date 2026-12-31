@@ -26288,3 +26288,10 @@ pin. No further run planned absent a scene selection change.
 The [archived USDZ and GLB](web-report-index.md#side-view-of-a-bowed-wafer)
 agree on first-hit range. A 120 µm probe shift masks the bow in both.
 No reconversion or issue required.
+
+### 2026-12-31 — Level indicator
+
+The [WEB USDZ](web-report-index.md#sight-glass-on-a-level-indicator)
+gave the transmitting and opaque panes identical preview inputs.
+Only the open lane showed strong stripe contrast. Hold for clarification
+of format support.

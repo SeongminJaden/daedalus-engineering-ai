@@ -6285,3 +6285,36 @@ and subtract the largest interpolated Z inside a triangle from 200.
 Raising both rays by 0.120 mm puts both first hits at the rim, 50 mm
 away. Record probe height when comparing depth maps. This calculation
 assumes an infinitesimal ray and does not model optical return strength.
+
+## Sight glass on a level indicator
+
+31 December 2026, WEB Converter, Greneta, USDZ, Run Free. Chrome
+159.0.8154.113 on macOS 27.3. The [source](../../scripts/web_sight_glass.py)
+places an 8 mm white stripe across a dark backplate. At X = −60 and
+0 mm, two 2 mm panes differ only in transmission factor (1 and 0).
+Both use opaque alpha, zero metallic factor and roughness 0.05. The
+right lane at +60 mm is open. Khronos validation returned zero errors
+and warnings. The USDZ passed usdchecker.
+
+In the flattened export, window and blank bind Material_43 and
+Material_44. Their UsdPreviewSurface inputs are identical, including
+opacity 1 and IOR 1.5. The source transmission distinction is lost.
+Run `usdrecord -w 960 sight-glass-001.usdz front.png` with Storm.
+In the 960 × 700 image, take 5 × 5 median grayscale values (Pillow L)
+at Y = 350 and subtract the mean of the medians at 330 and 370.
+
+| Lane | Pixel X | Stripe | Background | Difference |
+| --- | ---: | ---: | ---: | ---: |
+| Window | 380 | 250 | 236.5 | 13.5 |
+| Blank | 480 | 255 | 237.5 | 17.5 |
+| Open | 580 | 218 | 41 | 177 |
+
+The open control resolves the stripe. The window gives less contrast
+than the blank. This measures the exported preview only. Source radiance
+and physical glass were not measured. Treat as a material portability
+limit pending confirmation of transmission support. Keep the GLB for
+inspection tasks and check the destination shader before training.
+No issue filed or repeat conversion planned.
+
+- GLB SHA-256 `9de8d74fa51c1a878e7be099b39c4a3acd9afa412722be8a685bcc0b55b1ed3a`
+- USDZ SHA-256 `42162bb2f6691027f007f6539947e55c9b6cd6f659be7b11c289bc1724bd0b5b`
