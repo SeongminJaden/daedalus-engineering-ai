@@ -6118,3 +6118,25 @@ declaration and running Image.verify() yielded 25 JPEGs and two PNGs
 without a mismatch. These checks cover declarations and payload
 identification. They cannot detect [decoded count errors](#web-348-draco-point-counts)
 or establish that texture detail survived optimization.
+
+## Machining bed high spot
+
+On 31 December WEB Converter (Greneta, Run Free, OBJ) converted
+[two synthetic height maps](../../scripts/web_bed_profile.py) with
+196,608 triangles in total. GLB validation returned zero errors and
+warnings. Each surface has 49,601 vertices at 1 mm spacing. The left
+surface stores 193 raised positions as sparse replacements over a flat
+base. The right control stores all positions directly.
+
+Applying the GLB replacements and reading the OBJ vertex records both
+gave a 0.120 mm peak at local (37, −21) mm on each surface. Trimesh
+independently recovered 196,608 faces. Across both grids the largest
+height error against the analytic profile was 0.000005 mm rounded.
+Each surface had 37 vertices above a 0.100 mm probe plane. Ignoring
+the sparse entries would give zero on the left. No mismatch was found.
+
+Run `python -m scripts.web_bed_profile bed-profile-001.zip` to check
+both delivered grids. Repeat only after a relevant importer change.
+
+- GLB SHA-256 `3a8089d15f6bae183d3de317d4fef7789f0c5a99bbe0678c2bb1fa0e825a35f0`
+- ZIP SHA-256 `06d23708e60d1eab62da5daf06c7d5b0d1fdb8e83b591951918247c99c94fec2`

@@ -26234,3 +26234,8 @@ No new service operation or physical test.
 [Archive inspection](web-report-index.md#optimized-glb-dependencies)
 checked 151 compressed primitives and 27 embedded images across 23
 distinct WEB outputs. No new declaration mismatch or submission.
+
+### 2026-12-31 — Sparse machining bed profile
+
+The [WEB OBJ](web-report-index.md#machining-bed-high-spot) preserved
+the same 37 probe-plane exceedances on each surface. No issue filed.
