@@ -3483,6 +3483,31 @@ gave zero changed nearest-palette assignments after inverse sRGB decoding
 across 249,792 coloured vertices. Direct linear interpretation changed
 15,016 assignments. This test did not measure detector accuracy.
 
+### Full-depth tilt in the high-detail OBJ
+
+The [archive replay](../../scripts/check_web_obj_tilt.py) uses the
+December 29 ZIP above. For each of 36 bushings, keep the axis pivot
+at the source bounding box centre. Project every triangle onto the
+plane normal to the 19.960 mm pin axis. Compare the closest radial
+distance with the pin radius. The surface witness and a separate
+projected edge calculation agreed within 0.0000001 µm.
+
+| Tilt | Paired poses | Source gap (µm) | OBJ gap (µm) | Largest change (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| 0° | 36 | 19.784 to 19.790 | 19.738 to 19.756 | 0.0462 |
+| 0.05° | 144 | 2.789 to 2.795 | 2.760 to 2.791 | 0.0298 |
+| 0.07° | 144 | −4.021 to −4.012 | −4.045 to −4.016 | 0.0257 |
+| 0.10° | 144 | −14.239 to −14.227 | −14.262 to −14.229 | 0.0258 |
+
+At each nonzero tilt the azimuths were 0°, 90°, 180° and 270°.
+All 468 clearance signs agreed. Both meshes indicate interference
+at 0.07° and 0.10°. At 0.05° the [local 12-bit control](complex-workcell-tilted-gauge.md)
+reversed every sign. This static cylinder model excludes approach
+motion, compliance and unsampled orientations.
+
+Run `python -m scripts.check_web_obj_tilt complex-workcell-002.zip`
+with Trimesh 5.2.2 and the original archive.
+
 ### Unnamed workcell sections
 
 The [merged mesh check](../../scripts/check_merged_workcell.py) derives

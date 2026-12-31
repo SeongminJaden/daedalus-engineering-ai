@@ -26012,3 +26012,9 @@ ID 17 with zero ordered corner displacement between the archived Storm
 and SceneKit reference views. Synthetic controls detected a five-pixel
 shift, wrong ID and missing marker. Sixteen focused tests passed with
 OpenCV 4.11.0. No Desktop output was evaluated.
+
+### 2026-12-31 — High-detail OBJ tilt comparison
+
+[Full-depth pin clearance](web-report-index.md#full-depth-tilt-in-the-high-detail-obj)
+retained the source sign in 468 paired poses. Both meshes indicated
+interference at the two largest tilts. Archived data only.
