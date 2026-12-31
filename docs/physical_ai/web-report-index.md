@@ -5823,6 +5823,25 @@ fell to −0.879886 mm in the source and −0.880357 mm in the delivery.
 The replay below runs both paths. This local motion test cannot establish
 continuous clearance or verify animation transfer. No new conversion.
 
+### Conveyor contact height and primitive metadata
+
+Of 162 meshes in the registered threaded GLB, 109 carry a shape field
+in extras. All 24 rollers declare cylinders of radius 20 mm and length
+400 mm. No USDA layer in the archived WEB export contained the string
+`shape`. Preservation of custom fields was not established as a product
+requirement. Keep the source dimensions when constructing collision
+primitives.
+
+For roller i from 0 through 23, subtract (50i, 780) mm from each XY
+vertex and take the largest dot product with (sin θ, cos θ). At zero
+degrees every roller reached 20.000012 mm. At 7.5° the range was
+19.828903–19.828912 mm. Each paired GLB and USDZ value agreed within
+0.001 µm. The 24-sided profile predicts a drop of
+20(1 − cos(π/24)) = 0.171103 mm. A plane 19.90 mm from the axis at
+this second angle clears the polygon but intersects the ideal cylinder.
+The difference exists in the source. This is an imposed geometric
+contact test without dynamics or physical measurements.
+
 ### Threaded assembly camera and replay
 
 Run the [geometry replay](../../scripts/check_web_threaded_usdz.py) on

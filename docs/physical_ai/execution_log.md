@@ -26174,3 +26174,10 @@ The [section checker](web-report-index.md#unnamed-workcell-sections)
 now rejects a false local clearance under a solid cover. Five tests
 passed, including displaced controls. No service defect or Desktop
 result was inferred from the synthetic obstruction.
+
+### 2026-12-31 — Roller contact representation
+
+The [archived conveyor comparison](web-report-index.md#conveyor-contact-height-and-primitive-metadata)
+matched all 24 source and delivered support heights at two orientations.
+The 0.171 mm variation follows from source faceting. Retain the GLB
+dimensions for analytic contact models. No new report.
