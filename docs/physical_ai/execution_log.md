@@ -26222,3 +26222,9 @@ The [WEB USDZ](web-report-index.md#optical-barrier-emission-strength)
 lost the fourfold multiplier. The pulse matched the dim control in
 Storm. A local shader override restored the intended match with the
 bright control. One manual report appeared as New.
+
+### 2026-12-31 — Pallet support geometry
+
+The [quasi-static comparison](web-report-index.md#pallet-support-under-horizontal-acceleration)
+matched the source and archived OBJ at all 18 support interfaces.
+No new service operation or physical test.

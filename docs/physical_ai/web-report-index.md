@@ -3415,6 +3415,24 @@ The [WEB OBJ export](web-industrial-campaign.md#web-pallet-obj-result)
 preserved fork clearance, label placement and film opacity to four decimal
 places. The stripe test used a local blend model. No manual issue was filed.
 
+### Pallet support under horizontal acceleration
+
+A local quasi-static comparison used the source GLB and archived OBJ
+above. Group cartons i, i+6 and i+12 for i = 0 through 5. The bottom
+carton rests on deck-1. Treat vertical gaps below 0.000001 mm as contact.
+Assume equal carton masses centred in each box, no slip, no film tension
+and no interaction between stacks.
+
+At each interface intersect the two support footprints. Divide the
+horizontal distance from the combined centre of mass above that plane
+to the support edge by the centre's height above the plane. For either
+axis and both signs, the six stacks gave the same ratios in both files
+to six decimal places. From bottom to top the ratios were 0.52, 0.78
+and 1.56. Independently, the 195 mm half-width divided by heights of
+375, 250 and 125 mm gives the same values. The bottom interface reaches
+the edge first in this model. These ratios test exported geometry only.
+They do not set braking limits for a loaded vehicle.
+
 ## Workcell OBJ recovery
 
 29 December 2026, 11:37 KST. After WebGL recovery, Greneta WEB Converter
