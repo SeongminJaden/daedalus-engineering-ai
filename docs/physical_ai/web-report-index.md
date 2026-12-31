@@ -6460,3 +6460,23 @@ scale. For bushing-3-7 the maximum was 0.02472 or less, compared with
 68.33 in the position-only weld control against the unshared reference.
 This checks static texture registration without lighting or occlusion
 by adjacent parts. No issue filed.
+
+### Rest pose and initial roller clearance
+
+The static OBJ places both pins against their rollers. In the GLB
+animation they start 2 mm clear. This distinction matters when using
+the same workcell to initialize a contact simulation.
+
+For pin-00-0 and pin-01-0, compare the 50 OBJ vertices per part in
+file order with the GLB POSITION arrays. The maximum difference per
+coordinate was below 0.05 µm. Both nodes have identity rest transforms.
+The OBJ pins span Z = 0 to 5 mm. Their coaxial rollers end at Z = 0
+and the rail begins at Z = 9 mm. At rest the two axial gaps are
+therefore 0 and 4 mm. In the clip staggered-pin-lift, accessors 150
+and 151 specify +2 mm along Z at all five keys with linear interpolation.
+At time zero both vertical offsets are zero, giving 2 mm on each side.
+
+The converter disclosed a static export. These measurements identify
+the saved pose and do not establish a playback defect. For the
+[coordinated spacing](#coordinated-channel-spacing) experiment, bake
+the initial transforms before using a static mesh.
