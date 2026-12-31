@@ -6269,3 +6269,19 @@ Run `python -m scripts.web_jig_revision jig-revision-001.zip`.
 
 - GLB SHA-256 `b36c88a7c5f80dd91e027fd0e5946032cdf81578b252f64448faed91bb13feca`
 - ZIP SHA-256 `f96ff94ce02f1f8aea19206ed668cfc6b2db9ae9f51c149c2c91b329cc4760ba`
+
+## Side view of a bowed wafer
+
+The [archived USDZ](#wafer-transfer-blade-tilt) preserves a geometric
+cue for detecting bow from outside the stack. In both the GLB and USDZ,
+a ray from (0, 119.500, 200) mm along −Z clears the rim and intersects
+wafer 12 at a range of 88.786 mm. The corresponding ray at 109.500 mm
+passes under flat wafer 11 without a hit. A smooth parabola predicts
+200 − 150√(1 − 0.1125/0.25) = 88.757 mm for the bowed case.
+
+To reproduce, transform indexed vertices to world millimetres, solve
+for barycentric weights at (0, Y) in each nondegenerate XY projection
+and subtract the largest interpolated Z inside a triangle from 200.
+Raising both rays by 0.120 mm puts both first hits at the rim, 50 mm
+away. Record probe height when comparing depth maps. This calculation
+assumes an infinitesimal ray and does not model optical return strength.

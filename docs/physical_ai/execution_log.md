@@ -26282,3 +26282,9 @@ Use full frames for Desktop comparisons. No new service job.
 The [WEB OBJ](web-report-index.md#jig-revision-selection) used the
 60 mm default revision. The 58 mm control would obstruct the second
 pin. No further run planned absent a scene selection change.
+
+### 2026-12-31 — Wafer depth control
+
+The [archived USDZ and GLB](web-report-index.md#side-view-of-a-bowed-wafer)
+agree on first-hit range. A 120 µm probe shift masks the bow in both.
+No reconversion or issue required.
