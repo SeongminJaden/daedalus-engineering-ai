@@ -5430,3 +5430,21 @@ from the [dial rotation](#dial-texture-rotation) issue.
 | --- | ---: | --- |
 | station-diffuse-001.glb | 3,424 | `2d45c6854d1753cfd3564a83c5f730d36fe07a86c2669bed3e3df9e971929f33` |
 | station-diffuse-001.zip | 5,379 | `26000e617f4ca7354d25e7302e420652681184dece4c03511af5e408d6e8a8ae` |
+
+## Mirrored gripper OBJ winding
+
+On December 31, WEB Converter (Greneta, OBJ, Run Free) exported the
+[closed gripper](#mirrored-gripper-stl) as a 684-byte ZIP with SHA-256
+`6338193a2b386f50a2c6757356d27e9e7c431ca73a2b53b2c1394dd0e4772d6d`.
+
+Read the OBJ position indices in face order and convert metres to mm.
+Each half has 20 triangles. Summing the determinant of each triangle's
+three position vectors and dividing by six gives +3719.999928 mm³ per
+jaw. Trimesh with processing and material grouping disabled returned
+two watertight shells with the same signed volumes.
+
+At X = −15 and +15 mm, summing half the cross products of the ordered
+edge vectors gives +120 and −120 mm² along X. Both pads face the gap.
+Reversing the right triangles locally negated the signed volume while
+leaving the 30 mm gap unchanged. A clearance check alone would miss
+that reversal.

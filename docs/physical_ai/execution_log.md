@@ -25978,3 +25978,10 @@ lanes along Y and USDZ along Z. No duplicate Editor report.
 The [station OBJ](web-report-index.md#station-diffuse-uv-selection)
 preserved the selected atlas tile on both plates. Direct decoding and
 Trimesh agreed. No issue filed.
+
+### 2026-12-31 — Mirrored OBJ orientation
+
+[Both jaws](web-report-index.md#mirrored-gripper-obj-winding) retained
+positive signed volumes and opposing contact pads. The optional source
+polygon check lacked Shapely. Direct triangle sums and Trimesh verified
+the delivery. No issue filed.
