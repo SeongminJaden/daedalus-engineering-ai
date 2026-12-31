@@ -5370,6 +5370,14 @@ to PNGs that passed Pillow verification. Together the archives held 38
 files. ZIP integrity checks passed and no member names collided under
 case folding within an archive.
 
+The December 31 follow-up covered 25 distinct WEB OBJ ZIPs by SHA-256.
+All 1,145 usemtl statements resolved within their own libraries, and
+all 64 definitions were used. The separate USDZ packaging check covered
+35 WEB cases, counting the two equivalent thermal fin deliveries once.
+All 1,124 members passed CRC checks, used uncompressed storage and
+started at 64-byte boundaries. No paths collided under case folding
+within a USDZ. These checks cannot establish material fidelity.
+
 The [baseline](#workcell-obj-recovery) and [high-detail](#high-detail-workcell-obj)
 workcells illustrate why an importer must keep libraries separate.
 
