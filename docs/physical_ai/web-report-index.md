@@ -5970,3 +5970,25 @@ storage and registration at cell centres. No camera trial or issue.
 
 - GLB SHA-256 `8238a67d577be4ce4bffb9d7c2b910979b3731c87d00c810c4c069e6dc71348e`
 - USDZ SHA-256 `8218f9a6cb4c85fd4ebf495750a00b5042b59076eb4d4e2039e80801ebf1c54a`
+
+## Metering bank node weights
+
+December 31, WEB Converter, Greneta, OBJ, Run Free. The
+[synthetic metering bank](../../scripts/web_metering_bank.py) uses one
+mesh for three assemblies at X = −30, 0 and 30 mm. A target translates
+the rod by 12 mm along Z. The centre node inherits weight 0.5. End nodes
+override it with 0 and 1. The GLB passed Khronos validation without
+errors or warnings.
+
+The OBJ tips reached 18.999999, 24.999999 and 30.999999 mm, matching
+the source within 0.00001 mm. Independently splitting the Trimesh
+import by face adjacency recovered six bodies with three housing tops
+at 15 mm. Only the right rod crosses a plane at 28 mm. Removing the
+two node overrides locally places all tips at 25 mm and misses that
+crossing. This check covers a static configuration. No issue filed.
+
+Run `python -m scripts.web_metering_bank metering-bank-001.zip` to compare
+the saved OBJ vertices with the generated source accessors.
+
+- GLB SHA-256 `434470bdf4873c41e2381d29cdfab0a3a0e1489d4d23bd14dae5f0b978d16504`
+- ZIP SHA-256 `bfafa0613aaf35b96b5897a78db3914466f469c38fab20d257f8e048dedaab33`

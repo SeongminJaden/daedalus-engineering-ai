@@ -26189,3 +26189,9 @@ assigns the original 346 and 348 reports and the three previously
 inconsistent 400 examples to SaaS. The inquiry remains New. No duplicate
 report was filed. The Jobs list contained only the December 9 sleeve
 run, so independent verification of the organizer's rerun remains open.
+
+### 2026-12-31 — Shared pump geometry
+
+The [metering bank OBJ](web-report-index.md#metering-bank-node-weights)
+preserved both node overrides and the inherited rod position. No further
+run is warranted without a relevant exporter change.
