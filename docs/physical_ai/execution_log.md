@@ -26270,3 +26270,9 @@ No further run planned without a material exporter change.
 The [WEB STL](web-report-index.md#spiral-feed-track-winding) preserved
 the facing direction of all strip and list triangles. No follow-up
 needed unless triangulation changes.
+
+### 2026-12-31 — Workcell preview resolution
+
+[Three archived workcell views](web-report-index.md#high-detail-obj-marker-detection)
+lost ID 17 at the tested preview widths of 640 pixels and below.
+Use full frames for Desktop comparisons. No new service job.

@@ -4643,6 +4643,16 @@ by one raised the smallest residual to 43.439 px. The same pixel
 coordinates occurred in the separate Storm reference. This confirms
 one pose under constant lighting. The Desktop output remains untested.
 
+For the Desktop comparison retain the full frame. A local preview
+check loaded this SceneKit image and the Storm renders of the threaded
+and ORM workcells as grayscale with OpenCV 4.11.0. Resize each full
+frame directly with INTER_AREA and run the [36h11 detector](../../scripts/prepare_fiducial_target.py).
+All three returned ID 17 alone at 1920 × 1080, 1280 × 720 and 960 × 540.
+None returned a marker at 640 × 360, 480 × 270 or 320 × 180. A missed
+detection on a reduced preview can therefore occur with the original
+asset unchanged. This comparison does not establish a universal minimum
+resolution or measure native rendering at the smaller sizes.
+
 ## Ramp appearance under directional light
 
 Render the [archived ramp](#yard-ramp-001) in Storm at 1020 × 600
