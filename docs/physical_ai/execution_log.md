@@ -26345,3 +26345,9 @@ one report with a standalone verifier. Await feedback.
 [WEB STL](web-report-index.md#toothed-gripper-aperture) preserved all
 six tooth rows and the five intervening gaps. Retain this as a passing
 control for future geometry changes. Desktop remains untested for this case.
+
+### 2027-01-01 — Gripper normal map registration
+
+Checked [36 rib centres](web-report-index.md#rib-registration-on-the-archived-pads)
+on the archived USDZ. The signs exclude a half-period shift at the
+sampled locations. Keep this with the existing normal strength report.

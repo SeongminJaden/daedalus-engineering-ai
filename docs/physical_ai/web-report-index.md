@@ -6541,6 +6541,16 @@ New with both files and the verifier attached.
 - GLB SHA-256 `633feda1f977036279b7286fa8a82ae18e7836a3f372d292fc3117353ed1462f`
 - USDZ SHA-256 `e969afcc992ba65f2444dcaa85403511db5262affeed1b1bf8777233c99b9d9b`
 
+#### Rib registration on the archived pads
+
+The three USD normal samplers read vertex `st` through identity
+transforms. At local y = 0, sample x = −22 + 4k mm for k = 0 through
+11. Each 48 mm pad maps these centres to u = (x + 24) / 48.
+All 36 signs agreed with the GLB, alternating positive and negative
+from the left. A 4 mm shift to the next stripe reversed every adjacent
+pair. The reduced pad therefore has the correct rib directions at these
+locations but the wrong magnitude (36.7355° versus 13.9705°).
+
 ### Toothed gripper aperture
 
 2027-01-01 00:13 KST · WEB Converter / Greneta / STL / Run Free.
