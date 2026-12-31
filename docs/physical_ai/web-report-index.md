@@ -6673,3 +6673,33 @@ with the downloaded ZIP alongside it to check the four bodies.
 
 - GLB SHA-256 `083262ae7472e156dcee4a1ba0e312a52775ab1c5d1f82992d2e5ef994625ded`
 - ZIP SHA-256 `6333f189755624b5555d606277e3deade2dc2d36cd877dc79df70b055637d48b`
+
+## Riser direction in USDZ
+
+On January 1, 2027 KST, WEB Converter (Greneta, Run Free, USDZ)
+reversed a pipe marking in a [three-sign comparison](../../scripts/web_riser.py).
+All three GLB signs sample (1 − 0.5v, u) from a shared atlas.
+The middle sign bakes the scale into its UVs and the right sign bakes
+both scale and rotation. GLB validation and usdchecker passed.
+
+| Sign | Storm arrow | Pixels differing from baked sign | After local correction |
+| --- | --- | ---: | ---: |
+| Combined scale and rotation | Down | 4,728 | 0 |
+| Rotation only | Up | 896 | 0 |
+| Baked | Up | 0 | 0 |
+
+The [replay](../../scripts/check_web_riser.py) compares red greater
+than blue in three 128 × 256 regions of a 480 × 320 orthographic frame.
+Both USD Transform2d shaders used +90° and translation (2, 1).
+A session layer set −90° on both and translated Material_38 by
+(0.5, 1) and Material_39 by (0, 1). This restored both masks without
+changing the PNG. Baking coordinates also preserved the direction.
+These are local controls. The service output remains unchanged.
+
+A SaaS Converter report appeared as New with GLB, USDZ, comparison
+image and verifier. Retest after a relevant fix or organizer request.
+Run the verifier in a clean folder with the original USDZ, NumPy,
+Pillow and Apple usdrecord. The top row shows the delivered stage.
+
+- GLB SHA-256 `c43a32e05061549a2066c3db269ccbe28b666bee26f5d76b631bbd16341e4bdd`
+- USDZ SHA-256 `17c04355a26dfcb25a958c0b4c327b2caa7a71c9c5763226a1de1bf45f061da6`

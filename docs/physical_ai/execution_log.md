@@ -26393,3 +26393,10 @@ face corners or new defect found.
 [Local checks](app-field-study.md#offline-verification-time) took a
 median 1.826 s for source sections and 0.707 s for two saved frames.
 Run these after shutdown. The Desktop workcell delivery remains pending.
+
+### 2027-01-01 — Riser sign reversal
+
+[WEB USDZ](web-report-index.md#riser-direction-in-usdz) reversed the
+flow arrow on the combined transform. A local USD override eliminated
+both mask discrepancies. Submitted one report with four attachments.
+Await review before repeating the conversion.
