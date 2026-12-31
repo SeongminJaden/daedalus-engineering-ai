@@ -6190,3 +6190,26 @@ position and normal array lengths matched in each layer. For each of
 with each indexed normal in local coordinates. No triangle gave three
 strictly negative values. This test cannot rule out an individual bad
 corner, excessive smoothing or a degenerate face.
+
+## Dielectric inspection carousel
+
+December 31, WEB Converter, Greneta, USDZ, Run Free. Three opaque
+[inspection coupons](../../scripts/web_dielectric_carousel.py) share
+roughness 0.12, zero metallic factor and the same base colour. The GLB
+uses KHR_materials_ior on the low and high coupons. The middle reference
+omits the extension. Source validation returned zero errors and warnings.
+The USDZ passed usdchecker.
+
+Follow each material binding in the flattened stage. Material_38 and
+Material_40 retained explicit indices of 1.33 and 2.0. Material_39 left
+the index implicit. All three retained the same roughness and zero
+metallic factor. The source indices 1.33, 1.5 and 2.0 yield ideal
+normal-incidence power reflectances of 2.006%, 4.000% and 11.111% in
+air using ((n − 1)/(n + 1))². These are analytic values. The test
+did not measure rendered brightness or transmission through glass.
+
+Run `python -m scripts.web_dielectric_carousel gloss-carousel-001.usdz`
+with usdcat on PATH. No issue filed.
+
+- GLB SHA-256 `778709ed13e17d110ac8cc61980884d3b83b9785c14ab2a9f611b07cbaf23419`
+- USDZ SHA-256 `307ea3fb8433a074405202be1826a08297528afee2fd1f47f83043f44089d29b`

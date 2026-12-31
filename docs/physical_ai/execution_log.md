@@ -26258,3 +26258,9 @@ alone did not justify a report. Draft 1017 still lacked a credit quote.
 The [indexed normal audit](web-report-index.md#indexed-normal-checks)
 traced the only zero-length USDZ normals to unused source vertices.
 No new conversion or issue report.
+
+### 2026-12-31 — Dielectric inspection carousel
+
+[WEB USDZ](web-report-index.md#dielectric-inspection-carousel) retained
+both explicit refractive indices and left the reference implicit.
+No further run planned without a material exporter change.
