@@ -5306,3 +5306,20 @@ The source tip gap is 30 mm. Its initial projection predicts about
 then the right edge moved inward by the same amount. The lower vertices
 were outside the selection. The preview therefore cannot establish
 parallel contact faces or a 20 mm through-gap. No export was made.
+
+## AGV ramp finish isolation
+
+On December 31, we opened the [two-lane ramp](#yard-ramp-001) source GLB
+in the WEB 3D Editor. In Top view, select `scaled` and open Finishes.
+The editor showed roughness 0.5 on `scaled` and 1 on `baked`. Both
+metalness values were zero. Decoding the source green channels and
+applying those factors gives each lane 148,145 texels at 24/255 and
+376,143 at 104/255.
+
+Changing only `scaled` to 1 reduced the visible wet patch contrast
+on the left. The right highlight appeared unchanged and reselecting
+`baked` still showed 1. Undo restored 0.5 and the original appearance.
+Compare each lane against its own initial view since the right lane
+already had a brighter highlight before editing. These observations
+cover the preview only. The [Storm comparison](#ramp-appearance-under-directional-light)
+uses a separate renderer and the archived USDZ.

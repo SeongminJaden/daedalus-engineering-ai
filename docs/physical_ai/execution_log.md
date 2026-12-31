@@ -25940,3 +25940,9 @@ delivery. No GPU session was required.
 [Mirror X](web-report-index.md#mirror-x-on-a-stepped-gripper) reproduced
 the selected top-face displacement on the opposite jaw. Reset restored
 the projected gap. Closed without saving. No issue filed.
+
+### 2026-12-31 — WEB ramp material edit
+
+[AGV ramp finish isolation](web-report-index.md#agv-ramp-finish-isolation)
+showed a reversible change in wet patch contrast. The second lane
+retained its roughness setting. Closed without saving or exporting.
