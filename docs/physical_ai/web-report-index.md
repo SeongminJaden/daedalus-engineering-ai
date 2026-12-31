@@ -6644,3 +6644,24 @@ substitution was observed in the export. No issue filed.
 
 - GLB SHA-256 `3a6b776b214f5af4048ceb84b34ad6b5e684383ed0aca2c290c0ac4a800fcc1b`
 - USDZ SHA-256 `f2dbcceba936143835bdded751f4838bff2b3f17c3e11866eb9f82f4f3ddf11b`
+
+### Optical fork sensor triangle lists
+
+January 1, 2027. WEB Converter, Greneta, OBJ, Run Free. The
+[synthetic fixture](../../scripts/web_fork_sensor.py) places an indexed
+red emitter and an unindexed blue receiver in one GLB mesh. A second
+station uses indexed triangles throughout. Source validation returned
+zero errors and warnings.
+
+The receiver in the mixed station used OBJ indices 9 through 44 in
+sequence. Its twelve faces retained their source winding. Trimesh
+matched all 48 triangles and both diffuse colours by station and side.
+Merging coincident vertices produced four closed bodies of 3,456 mm³
+each. The opposing faces at x = ±5 mm leave 0.5 mm total clearance
+for a centred 9.5 mm flag at either station. No issue filed.
+
+Run `python -m scripts.web_fork_sensor` to build the GLB and repeat
+with the downloaded ZIP alongside it to check the four bodies.
+
+- GLB SHA-256 `083262ae7472e156dcee4a1ba0e312a52775ab1c5d1f82992d2e5ef994625ded`
+- ZIP SHA-256 `6333f189755624b5555d606277e3deade2dc2d36cd877dc79df70b055637d48b`

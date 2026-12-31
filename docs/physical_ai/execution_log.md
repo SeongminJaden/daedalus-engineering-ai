@@ -26375,3 +26375,9 @@ areas stayed within 0.001 mm² of the reference. No service replay.
 [WEB USDZ](web-report-index.md#die-bore-identity-in-usdz) preserved the
 10 mm gauge decision at all four stations despite similar mesh names.
 Close this case unless mesh binding changes.
+
+### 2027-01-01 — Optical fork sensor
+
+[WEB OBJ](web-report-index.md#optical-fork-sensor-triangle-lists)
+preserved the receiver and flag clearance in both stations. Close the
+mixed triangle list check pending an importer or exporter change.
