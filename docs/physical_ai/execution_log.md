@@ -26321,3 +26321,9 @@ The [WEB OBJ](web-report-index.md#indexed-cable-path-crosses-a-block-in-obj)
 routed one cable through a solid block. The sequential control cleared
 it. Submitted one Converter report with both files and the verification
 script. Hold for feedback.
+
+### 2026-12-31 — Shared textured workcell
+
+The [WEB OBJ](web-report-index.md#shared-bushing-seams-in-obj)
+preserved all twelve bushing textures in three views each. No seam
+failure or repeat conversion warranted.

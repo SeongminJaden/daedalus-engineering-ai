@@ -1689,7 +1689,7 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_instance_scene
 
 ### Single-file instanced workcell export
 
-The [exporter](../../scripts/prepare_web_instanced_workcell.py) rebuilds the synthetic instanced candidate and checks its pinned scene evidence and SHA-256 before writing one new file. The verified local GLB is 2,532,896 bytes, SHA-256 `7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843`. No service submission was made. Check the authenticated job list, quote and live balance before any manual upload.
+The [exporter](../../scripts/prepare_web_instanced_workcell.py) rebuilds the synthetic instanced candidate and checks its pinned scene evidence and SHA-256 before writing one new file. The verified local GLB is 2,532,896 bytes, SHA-256 `7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843`. The [WEB OBJ comparison](#shared-bushing-seams-in-obj) used this file.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_instanced_workcell --output artifacts/beta/web-instanced-textured-workcell-001.glb
@@ -6437,3 +6437,26 @@ names. The archived OBJ fails. Correcting only its line indices passes.
 
 - GLB SHA-256 `c4447a6878f00e6522fd3ee54b4903b9156ce5d04b2bc061496661cf2ccd8364`
 - ZIP SHA-256 `b31b7e9f3dcb48eb5ab244da75875bbff5da720ff3a6daa05e3339ae799cc511`
+
+## Shared bushing seams in OBJ
+
+December 31, WEB Converter → Greneta → OBJ → Run Free. The converter
+specified a static pose. The [input](#single-file-instanced-workcell-export)
+passed glTF Validator without errors or warnings. The downloaded ZIP
+had SHA-256 `0407f662e8d44daba8fd3b8e6fdb4669aced84d3eb307a444c9b9474aff6fe4a`.
+
+All twelve objects using synthetic-angular-fiducials retained 3,376
+triangles each. Match by name and face order, apply the source node
+translation and read the OBJ position and texture indices separately.
+After replacing OBJ V by 1 − V, maximum absolute coordinate differences
+were below 0.05 µm in space and 0.00000051 in UV. The MTL diffuse PNG
+matched the source RGB array exactly.
+
+Render each bushing separately with the [three control views](#visual-control-for-instanced-texture-seams)
+at 192 × 192, using the shared GLB geometry as the frame for both images.
+All 36 coverage masks agreed. Over 699,060 foreground samples the largest
+per-pixel mean absolute RGB difference was 0.05048 levels on a 0–255
+scale. For bushing-3-7 the maximum was 0.02472 or less, compared with
+68.33 in the position-only weld control against the unshared reference.
+This checks static texture registration without lighting or occlusion
+by adjacent parts. No issue filed.
