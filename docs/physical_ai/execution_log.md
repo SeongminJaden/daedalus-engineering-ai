@@ -26333,3 +26333,9 @@ failure or repeat conversion warranted.
 The [WEB OBJ](web-report-index.md#excluded-probe-samples-in-obj)
 activated two excluded inspection points. The direct control passed.
 Keep this evidence with the existing index report. No duplicate filed.
+
+### 2026-12-31 — Gripper pad shading
+
+[WEB USDZ](web-report-index.md#gripper-pad-normal-strength) tripled
+the reduced pad's horizontal slope. Both controls matched. Submitted
+one report with a standalone verifier. Await feedback.

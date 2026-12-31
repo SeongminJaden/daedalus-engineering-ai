@@ -6506,3 +6506,34 @@ For a static point set, discard unreferenced samples before export.
 
 - GLB SHA-256 `2456499f260ee5ad297218611336e4d63006de82274e86ac65d1477d466b0d11`
 - ZIP SHA-256 `6531c69b6e3386eb95237540193e30d44cf3ddcff4dc38e1e798a2e016ee8aa0`
+
+## Gripper pad normal strength
+
+31 December 2026 KST, Chrome 159.0.8154.113 on macOS 27.3. WEB
+Converter → Greneta → USDZ → Run Free. The [three pads](../../scripts/web_grip_finish.py)
+have explicit tangents and six periods of alternating horizontal
+slope. glTF Validator returned zero errors and warnings. The archive
+passed usdchecker.
+
+| Pad | GLB absolute XZ tilt | USDZ absolute XZ tilt |
+| --- | ---: | ---: |
+| Full | 36.7355° | 36.7355° |
+| One-third normal scale | 13.9705° | 36.7355° |
+| Reduced slope baked into RGB | 13.9705° | 13.9705° |
+
+Both Material_32 and Material_33 use Texture_37 with RGB gain 2
+and bias −1. For (204, 128, 230), the ratio X/Z on the reduced pad
+changes from 51/205 to 153/205. The baked control uses (153, 128, 230)
+and preserves 51/205. Taking atan2(X, Z) isolates horizontal relief
+from the earlier vertical weld response. This measures shading inputs.
+Geometry, friction and physical grip strength are outside the test.
+
+Run `python -m pytest -q tests/test_web_grip_finish.py`. From the
+directory containing both files, run the [verifier](../../scripts/check_grip_finish.py)
+with Pillow and usdcat. The archived output fails. Retest after a fix
+or request. Require the reduced and baked horizontal tilts to agree
+while preserving the full pad. One SaaS Converter report appeared as
+New with both files and the verifier attached.
+
+- GLB SHA-256 `633feda1f977036279b7286fa8a82ae18e7836a3f372d292fc3117353ed1462f`
+- USDZ SHA-256 `e969afcc992ba65f2444dcaa85403511db5262affeed1b1bf8777233c99b9d9b`
