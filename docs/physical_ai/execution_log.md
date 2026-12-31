@@ -26004,3 +26004,11 @@ exactly. Retain this comparison for the open Converter report.
 [Rail slot clearances](web-report-index.md#rail-survey-coordinates-in-obj)
 remained positive in the OBJ. The sign reversed only after a local
 float32 cast at the distant station. No issue filed.
+
+### 2026-12-31 — Paired camera preflight
+
+The [frame checker](app-field-study.md#paired-camera-check) recovered
+ID 17 with zero ordered corner displacement between the archived Storm
+and SceneKit reference views. Synthetic controls detected a five-pixel
+shift, wrong ID and missing marker. Sixteen focused tests passed with
+OpenCV 4.11.0. No Desktop output was evaluated.

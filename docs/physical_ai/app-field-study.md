@@ -173,6 +173,23 @@ source and output separately. Stop at the first sign reversal,
 merged cable pair or missing marker and isolate the affected part.
 If the export merges parts, use the [unnamed section check](web-report-index.md#unnamed-workcell-sections) on a registered GLB. Keep unresolved sections separate from measured interference. Check the [tray seam baseline](web-report-index.md#tray-seams-before-desktop-compression) before attributing four-face edges to compression. This Desktop comparison is pending.
 
+#### Paired camera check
+
+Render the source and delivery with the [same oblique camera](web-report-index.md#high-detail-obj-marker-detection),
+lighting and renderer. Keep both grayscale inputs at 1920 × 1080.
+The [frame checker](../../scripts/check_workcell_frames.py) uses the
+existing identity and ordered corner metrics. Run it from the repository
+root with the beta environment and OpenCV overlay.
+
+```sh
+uv run --python .venv/bin/python --with opencv-python-headless==4.11.0.86 python -m scripts.check_workcell_frames source.png delivery.png
+```
+
+Only a unique source detection of ID 17 qualifies for comparison.
+A missing dependency or unreadable frame leaves the test unverified.
+A valid frame with no detection counts as a miss when the source qualifies.
+Check the reported outcome and corner displacement before accepting a pose.
+
 ## Official feature update reviewed 23 December 2026
 
 The [18 December AeroPyle v0.4.1-canary10 and WEB notice](https://greneta.ai/notice/8000000001) says Desktop keeps 3D data local and uses the local GPU, while WEB does not require a local GPU; both use the same engine. It also describes camera-file inputs for 3DGS-to-mesh, automatic view selection when camera data is absent, and a 3DGS Editor save path that does not use WEB credits. These are organizer statements, not independently verified behavior. No eligible APP host approval is recorded, and this repository currently has no source 3DGS capture bundle with camera files, so no APP test or 3DGS editor test is claimed. If source capture and redistribution rights are established, prioritize a camera-present versus camera-absent comparison and preserve the original camera bundle. The no-credit editor path may be evaluated separately in WEB after confirming the exact workflow and asset; it does not authorize an optimizer job or cloud GPU use.
