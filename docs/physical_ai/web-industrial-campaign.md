@@ -126,7 +126,7 @@ infer detector performance from texture equality.
 |---|---|---|---|
 | Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry and OBJ artwork verified |
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | [WEB OBJ directional cues verified](web-report-index.md#label-roll-obj-delivery) at one pose. Transparent film deferred |
-| Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed |
+| Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed. [USDZ film visibility](#pallet-film-in-storm) affected label contrast in Storm |
 | Guarded inspection | Paired cutout masks over blue backing | Check which windows expose the target at alpha factors 1 and 0.7 | [USDZ scale loss reported](web-report-index.md#inspection-guard-alpha-factor), review in progress |
 | Gripper tooling | One shared jaw mesh with a reflected instance | Compare oriented contact surfaces against baked jaws | [STL winding](web-report-index.md#mirrored-gripper-stl) and [USDZ parent reflection](web-report-index.md#jaw-tab-001) verified |
 | Process plant | Enamel elbow, flanges and flow arrows | Check inspection head clearance and arrow direction | [OBJ clearance](web-report-index.md#process-elbow-001) and [atlas mapping](web-report-index.md#flow-atlas-001) verified |
@@ -239,6 +239,36 @@ SceneKit put the dissolve value in the material's transparent contents
 while the transparency multiplier stayed at 1. The film reduced contrast
 without changing the sampled code in this view. The opaque control lost
 the entire pattern. This is a local reader check under constant lighting.
+
+### Pallet film in Storm
+
+On December 31, WEB Converter (Greneta, Run Free, USDZ) returned
+65,263 bytes for the [pallet source](#pallet-access-and-film-contrast).
+SHA-256 was `674849694973e663fd46cd5ad37ab4f88afd6a5bae8caf30ccfc0d5f12790e33`.
+The archive passed usdchecker. The film0 mesh bound Material_78 with
+opacity 36/255, roughness 0.16 and no opacity cutoff. This untextured
+BLEND material retained its source opacity.
+
+Render the [same centre label](#pallet-film-in-scenekit) using usdrecord
+with Storm, the default camera light and sRGB output. Use an orthographic
+camera at (0, 0.517, 1.3923) m facing −Z, apertures 1.6 and 0.6, clip
+range 0.01 to 10 m and width 512 px. Use the same row 80 red threshold
+and 41 sample columns as in the OBJ check.
+
+| Local session setting | Red range | Transitions | Incorrect bits |
+| --- | --- | ---: | ---: |
+| Delivered | 116–255 | 6 | 18 |
+| Material_78 PreviewSurface opacity 0 | 86–255 | 10 | 14 |
+| Material_78 PreviewSurface opacity 1 | 210–255 | 0 | 22 |
+| Hide /Root/Scenes/Scene/Object/film0 | 66–255 | 26 | 0 |
+
+Hiding the film recovered every stripe. Setting opacity to zero still
+left a visible contribution. For a sensitivity check, overriding only
+the film mesh normals to constant +Z at delivered opacity raised the
+minimum red value to 240 and erased every transition. This control
+changes shading across the box. It does not model a physical film.
+Different lighting and material models preclude attributing the
+SceneKit and Storm difference to the file formats alone.
 
 ### Pallet label sampling distance
 

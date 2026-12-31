@@ -26018,3 +26018,9 @@ OpenCV 4.11.0. No Desktop output was evaluated.
 [Full-depth pin clearance](web-report-index.md#full-depth-tilt-in-the-high-detail-obj)
 retained the source sign in 468 paired poses. Both meshes indicated
 interference at the two largest tilts. Archived data only.
+
+### 2026-12-31 — WEB pallet film and label contrast
+
+[USDZ film](web-report-index.md#pallet-usdz-film) preserved the source
+opacity. A local Storm render distinguished zero opacity from hidden
+geometry. No converter defect established.

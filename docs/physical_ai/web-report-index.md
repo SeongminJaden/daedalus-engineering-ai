@@ -5534,3 +5534,10 @@ compare the three paths using the archived face indices.
 | --- | ---: | --- |
 | survey-slots-001.glb | 2,592 | `5b8b08924dee173e65797b3e7ff0416ecf8e9c5472d53bfcf61e234ab132a57d` |
 | survey-slots-001.zip | 972 | `c06ca47a76146f4394abe8b0b563fafaf2a649d59e60190a0dc7a12c8d009ce3` |
+
+## Pallet USDZ film
+
+[Storm camera controls](web-industrial-campaign.md#pallet-film-in-storm)
+recovered 26 stripe transitions with the film hidden and six with the
+delivered material. The constant BLEND opacity matched the source.
+This result concerns label visibility under one lighting setup.
