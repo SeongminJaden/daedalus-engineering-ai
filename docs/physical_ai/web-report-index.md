@@ -18,6 +18,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Optical barrier](#optical-barrier-emission-strength) | The bright signal matched the dim control | Compare linear emission and rendered red with both controls before any override. |
 | [Bin display](#warehouse-qr-display-omitted-from-usdz) | Only the printed label survived USDZ export | Verify both 58 mm labels at their respective centres and read BIN-17 from each. |
 | [Dock marker](#dock-marker-in-obj) | Ordinary repeat reverses one arrow in OBJ | Check both arrows against the baked inward pair and inspect any fallback warning. |
 | [Guard rack](#repeated-guard-geometry-in-usdz) | 18 identical layers for 18 bars | Compare package size, flattened stage and 16 clear gaps after any sharing change. |
@@ -6052,3 +6053,34 @@ gave +3719.999944 mm³ per jaw, matching the baked GLB control.
 The contact faces at X = ±15 mm have inward area vectors of magnitude
 120 mm² to six significant figures. The stored transform accounts for
 the sign change. No exporter issue was filed.
+
+## Optical barrier emission strength
+
+On December 31, WEB Converter (Greneta, Run Free, USDZ) converted a
+[three-lamp barrier](../../scripts/web_beacon_strength.py) in Chrome
+159.0.8154.113 on macOS 27.3. GLB validation returned zero errors and
+warnings. The USDZ passed usdchecker.
+
+| Lamp | GLB red × strength | USDZ emission red | Storm red | Local correction |
+| --- | ---: | ---: | ---: | ---: |
+| Pulse | 0.2 × 4 | 0.2 | 126 | 232 |
+| Bright control | 0.8 × 1 | 0.8 | 232 | 232 |
+| Dim control | 0.2 × 1 | 0.2 | 126 | 126 |
+
+The pulse uses KHR_materials_emissive_strength. The exported constant
+retained only the factor. In the flattened stage, follow the three
+material bindings to PreviewSurface inputs:emissiveColor. Changing only
+Material_38 to (0.8, 0, 0) in a local session layer restored the match
+with the bright control. Baking 0.8 into the source factor is feasible
+for this example. The exporter implementation remains unverified.
+
+Run `python -m scripts.web_beacon_strength` to generate the GLB. Place the
+registered download beside it and repeat with usdrecord on PATH. The
+orthographic camera covers 120 × 60 mm from +Z at 480 × 240 pixels.
+Sample row 120 at columns 80, 240 and 400. No physical sensor was used.
+
+- GLB SHA-256 `946f548281cc9d315e2a5dc292d1874f6748dca5833711ccce7363d3af6c172b`
+- USDZ SHA-256 `f0c6790fead715f4d0e95a7b2ee8d154d95ed054afa49ccddbba886804c221d9`
+
+One SaaS Converter report appeared as New. The form listed the source
+GLB. Recipient access to the attachment remains unverified.

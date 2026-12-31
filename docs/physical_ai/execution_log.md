@@ -26215,3 +26215,10 @@ The [local transform-order control](web-report-index.md#conveyor-gate-alignment-
 predicts opposite outcomes for a 42 mm parcel at double width.
 One source test passed. The existing editor report awaits feedback.
 No new edit, export or submission.
+
+### 2026-12-31 — Optical barrier emission
+
+The [WEB USDZ](web-report-index.md#optical-barrier-emission-strength)
+lost the fourfold multiplier. The pulse matched the dim control in
+Storm. A local shader override restored the intended match with the
+bright control. One manual report appeared as New.
