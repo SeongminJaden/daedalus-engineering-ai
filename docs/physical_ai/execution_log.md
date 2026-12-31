@@ -25985,3 +25985,10 @@ Trimesh agreed. No issue filed.
 positive signed volumes and opposing contact pads. The optional source
 polygon check lacked Shapely. Direct triangle sums and Trimesh verified
 the delivery. No issue filed.
+
+### 2026-12-31 — WEB guard assembly storage
+
+[USDZ geometry reuse](web-report-index.md#repeated-guard-geometry-in-usdz)
+reduced the local package by 68.6% with identical flattened stage text.
+The WEB conversion retained all openings. Submitted one storage
+improvement with the synthetic source selected. Receipt confirmed.

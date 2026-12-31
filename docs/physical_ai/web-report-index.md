@@ -5448,3 +5448,34 @@ edge vectors gives +120 and −120 mm² along X. Both pads face the gap.
 Reversing the right triangles locally negated the signed volume while
 leaving the 30 mm gap unchanged. A clearance check alone would miss
 that reversal.
+
+## Repeated guard geometry in USDZ
+
+On December 31, WEB Converter (Greneta, Run Free, USDZ) preserved
+[all 18 bars](#gpu-instanced-guard-panels). Applying the child and
+parent transforms to the referenced points gave 16 gaps within
+0.000005 mm of 40 mm. The file passed usdchecker.
+
+The exporter wrote 18 identical 1,130-byte geometry layers. A
+[local replay](../../scripts/check_guard_usdz_reuse.py) kept all 18
+transforms and bindings, redirected 17 references to the first layer
+and omitted the duplicate layers. Both packages passed usdchecker.
+Running usdcat with --flatten at the same path produced identical
+text for both.
+
+| Package | Bytes |
+| --- | ---: |
+| WEB download | 32,644 |
+| Local usdzip control retaining all layers | 32,644 |
+| Local usdzip with one shared layer | 10,238 |
+
+The 22,406-byte saving (68.6%) includes packaging overhead. Sharing
+may couple future edits to the referenced geometry. The comparison
+covers static storage only. The [scaled fixture](#scaled-fixture-usdz)
+also had 147 geometry layers with 136 unique payloads. Its repeated
+payload totalled 2,517,625 bytes before any repacking.
+
+Run `python -m scripts.check_guard_usdz_reuse guard-rack-001.usdz`
+with usdzip, usdchecker and usdcat on PATH. The original download
+has SHA-256 `c5c77bd2a4103f1e7ce7d69d2e502940893e6d730283f87493e214fc71b37e16`.
+One Converter improvement report appeared as New.
