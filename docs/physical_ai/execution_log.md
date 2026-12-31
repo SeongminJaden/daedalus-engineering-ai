@@ -26485,3 +26485,9 @@ The flattened stages matched byte for byte. No new service run or report.
 [WEB USDZ](web-report-index.md#packed-finish-maps-on-curved-panels)
 preserved separate metallic and roughness scales on a shared texture.
 All 16,384 channel samples matched the baked control. No issue filed.
+
+### 2027-01-01 — Gripper component names
+
+[WEB USDZ](web-report-index.md#korean-gripper-labels-in-usdz) kept
+both 30 mm openings and both English labels. Neither Korean name
+survived. Submitted a verified displayName workaround.

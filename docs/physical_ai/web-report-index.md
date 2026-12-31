@@ -6979,3 +6979,26 @@ The GLB passed Khronos validation and the USDZ passed usdchecker.
 
 GLB SHA-256 `847683fa3f19588ebcd87149c7025f6f617d1642477a4472eae0713a1018f367`.
 USDZ SHA-256 `238530f573f7afc32a86243ad30e83d9902ca34e5da51d56b7c2ce4057408c7b`.
+
+### Korean gripper labels in USDZ
+
+On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) processed
+`jaw-labels-001`. Duplicate both nodes of the [mirrored gripper](#mirrored-gripper-stl)
+at Y = 80 mm using the original shared mesh. Name the copies 왼쪽집게
+and 오른쪽집게 in order of increasing X. The original pair at Y = 0
+retains the names left and right. Both files passed format validation.
+
+Match the four transforms by their origins at X = ±25 mm. The inner
+pads stayed at X = ±15 mm in both rows. Both English names survived.
+The Korean pair became Object_52 and Object_53 in this archive.
+Neither original string appeared in the unpacked layers and both
+display names were empty. Exact lookup by source name therefore
+matched two of two English parts and zero of two Korean parts.
+
+Setting displayName on the two transforms in an OpenUSD session layer
+restored both labels without changing either world matrix. Submitted
+the GLB, USDZ and verifier requesting display names or an explicit
+mapping. The report appeared as New.
+
+GLB SHA-256 `ef6bb760214dbf3b0a22b8da5b359cd2ddfd23f61c1661529decc63c2fa8e18e`.
+USDZ SHA-256 `67f52cb0a3e06bd45b865b43cc20574f7e78200e540dc03b73982d7e6b1cd1ab`.
