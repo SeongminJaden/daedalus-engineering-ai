@@ -26455,3 +26455,9 @@ one shared checker. No issue filed.
 [WEB USDZ](web-report-index.md#sorter-camera-projection) preserved the
 perspective and orthographic cameras. Local probes at a second depth
 confirmed the expected difference in projected width. No issue filed.
+
+### 2027-01-01 — Die inspection lighting
+
+[WEB USDZ](web-report-index.md#die-inspection-spotlight) retained
+the camera and omitted the spotlight selecting one die. Submitted
+a request for light preservation or an export warning.

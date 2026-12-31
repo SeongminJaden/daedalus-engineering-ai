@@ -6891,3 +6891,27 @@ at 1024 pixels. This checks calibration geometry before rasterization.
 
 GLB SHA-256 `6b12baca982c3de6ad69af254c059b52e7d1cf78e5481c0b0aa47755b9909d7c`.
 USDZ SHA-256 `03f916ff094ddf6e68cc96159ceb3c3cac563fea0c34416a850a7859ad910244`.
+
+### Die inspection spotlight
+
+On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) exported
+[the four dies](#die-bore-identity-in-usdz) and an orthographic camera.
+The source of `die-light-001` adds one white 10 cd KHR_lights_punctual
+spot at (0, 0, 110) mm facing −Z. Its inner and outer half angles are
+atan(0.16) and atan(0.20). At Z = 10 mm the radii are 16 and 20 mm.
+One die extends to 15 mm. Its nearest neighbour starts at 25 mm.
+
+OpenUSD world transforms place all 256 upper vertices of station_0
+inside the inner cone and all 768 others outside the outer cone.
+The exported InspectionSpot retains its transform. Traversing the
+stage found four meshes, one camera and zero prims with UsdLux.LightAPI.
+The source passed Khronos validation and the result passed usdchecker.
+Neither check establishes preservation of lighting. No viewer brightness
+was measured. Keep the source light parameters for downstream use.
+
+Submitted the source, archive and Python verification script with a
+request to preserve the light or warn about omissions. The WEB list
+showed New. Support for the extension remains unconfirmed.
+
+GLB SHA-256 `ae8fa8bdea37b3d0e8359565a02362346009265c7ab11229698bd6029edfcfd3`.
+USDZ SHA-256 `b90ef360f6506786e019c6bfd9a401bafb6111789a95163a64524010f8bc4bf6`.
