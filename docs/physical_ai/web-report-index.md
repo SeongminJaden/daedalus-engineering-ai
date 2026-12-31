@@ -18,6 +18,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Stencil](#stencil-vertex-opacity) | A texture-free vertex mask becomes opaque | Recover the left 160 columns on all three strips without an override. |
 | [Riser signs](#riser-direction-in-usdz) | USDZ reverses flow on the scaled, rotated sign | Require both transformed masks to match the baked sign without overrides. Direction alone misses a shifted shaft. |
 | [Gripper pads](#gripper-pad-normal-strength) | USDZ ignores reduced normal strength | Match the baked pad at ±13.9705° while preserving the full pad at ±36.7355°. |
 | [Harness routing](#indexed-cable-path-crosses-a-block-in-obj) | An indexed OBJ path passes through the block | Recover 170 mm length and 10 mm clearance on the indexed path. Check the sequential control separately. |
@@ -6767,3 +6768,33 @@ reader to `st` in a temporary session layer changed its centre to
 remained green. No issue filed.
 
 USDZ SHA-256 `c8ef140a8e12abd22160b1354d607daa9834f192245d341199c7a7ce88fa86c0`.
+
+## Stencil vertex opacity
+
+January 1, 2027 KST. WEB Converter, Greneta, Run Free, USDZ.
+The [source](../../scripts/web_stencil.py) places three signs over
+blue backing. The top strip has no texture. Its white vertex colours
+carry normalized alpha bytes 0, 255, 255 and 0. Material alpha is one.
+Linear interpolation reaches the MASK cutoff of 0.5 at 40 mm.
+The middle strip uses texture alpha and the bottom has a geometric
+opening. The GLB and USDZ passed their format validators.
+
+In Apple Storm, a 100 mm orthographic field spans 400 pixels.
+Classify blue where B exceeds R by more than 30. At rows 80, 200 and
+320 the archive exposed 0, 160 and 160 of 320 columns respectively.
+Excluding two pixels on each edge, the top disagreed with the source
+at 14,536 of 29,072 pixels. Both controls agreed throughout.
+
+Material_41 reads RGB from displayColor but sets opacity to one with
+no threshold. The [verifier](../../scripts/check_web_stencil.py)
+restores vertex displayOpacity through a float primvar reader and
+sets the threshold to 0.5 in a temporary layer. All three rows then
+agree. Run the verifier beside both files in a clean folder with
+NumPy, Pillow and Apple usdrecord. The comparison shows the delivered
+stage on the left and the local correction on the right.
+
+One SaaS report appeared as New with both models, comparison and
+verifier attached. Retest only after a relevant change or request.
+
+- GLB SHA-256 `b145b7b181ef528b3d66b3e92b8d90117789a5c9e8957f102f424492e2754af5`
+- USDZ SHA-256 `ccd44d950487c717e835331f3221aacd7b2d8d0ffef13871e31d5ef74f652920`

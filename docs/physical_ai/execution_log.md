@@ -26425,3 +26425,9 @@ The [STL connectivity check](web-report-index.md#pcb-capacitor-contact-and-compo
 traced a two-component count difference to nominal can and lid contact
 at C1 and C2. Local float32 conversion reproduced both shared vertices.
 No service issue filed.
+
+### 2027-01-01 — Stencil vertex opacity
+
+[WEB USDZ](web-report-index.md#stencil-vertex-opacity) obscured the
+full 40 mm opening on the vertex mask. Texture and geometry controls
+passed. Submitted the archive and local correction for review.
