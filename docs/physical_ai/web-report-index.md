@@ -4345,6 +4345,15 @@ Trimesh both gave 11.999998 mm for each aperture. Both retained the
 interference with a virtual 16 mm block. This verifies the static pose
 only. No issue filed.
 
+**USDZ default pose.** On December 31, WEB Converter (Greneta, Run Free)
+returned 6,300 bytes, SHA-256
+`3d6537884ab5646af2653d2305f7007b7d6f02c79b4fc0d2be9a6b634b53bdb3`.
+The flattened stage used metres and identity transforms. Both pairs
+measured 11.999998 mm between opposing faces. Splitting each indexed
+mesh into two connected components and subtracting their inner X bounds
+confirmed the gaps. Both reject the 16 mm gauge. The zero-weight pose
+would admit it. This checks the static geometry only.
+
 **WEB 3D Editor width control.** Open the original GLB in Front view.
 Change whole-model width from 84 to 126 mm and press Tab, leaving
 height and depth at 30 and 12 mm. At the vertical midpoint, the visible

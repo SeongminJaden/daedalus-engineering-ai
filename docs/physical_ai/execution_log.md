@@ -26093,3 +26093,9 @@ passed. The separate optimizer issue remains open.
 The [USDZ station frames](web-report-index.md#rail-survey-coordinates-in-usdz)
 preserved the 19.9 mm gauge decision even at 4,097 m. Interference
 appeared only in the local float32 world-coordinate control.
+
+### 2026-12-31 — Gripper default pose in USDZ
+
+The [weighted jaws and baked control](web-report-index.md#jaw-pose-001)
+both retained the 12 mm opening within 0.01 mm. The source test passed.
+No issue filed.
