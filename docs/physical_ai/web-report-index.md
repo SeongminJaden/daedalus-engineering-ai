@@ -6162,3 +6162,15 @@ in the image plane. All four ideal marker corners move less than
 0.13 px each. The change was introduced locally. It demonstrates a
 limit of marker-only registration and provides no evidence of an
 export error.
+
+### Texture coordinate bindings
+
+Across the same 23 GLBs, all 146 texture bindings on 180 primitives
+resolved to declared UV sets. For each material slot, use texCoord
+or its default of zero and look up TEXCOORD_n on that primitive.
+Twenty-one primitives carried UVs unused by their current
+materials. In the five uncompressed examples with unused UVs (louver,
+both hinges, mirrored jaws and gripper), the 17 sets contained 660
+float32 pairs. Each file had at least 24 distinct pairs. These are
+nonconstant coordinates that could support later texturing.
+No missing binding or removable padding was established.

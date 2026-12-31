@@ -26246,3 +26246,9 @@ With the [archived workcell](web-report-index.md#camera-registration-at-two-dept
 fixed, a camera change shifted the bench edge six pixels while retaining
 the marker within 0.5 px corner RMS. Updated the pending Desktop replay
 procedure. No service action.
+
+### 2026-12-31 — Texture binding coverage
+
+[Material inspection](web-report-index.md#texture-coordinate-bindings)
+found no missing UV sets in the optimized GLBs. Unused coordinates
+alone did not justify a report. Draft 1017 still lacked a credit quote.
