@@ -4438,6 +4438,19 @@ The largest difference was on the fuse blades (0.6 versus 0.600000024).
 This narrows the heat sink investigation to how color sources combine.
 It does not establish a cause or measure display brightness.
 
+A separate WEB Converter run on December 31 (Greneta, USDZ, Run Free)
+tested a texture multiplied by a constant. The [inspection stage](inspection-stage-web-348.json)
+source has no vertex colors on the target. The 128 × 128 checker uses
+a linear RGB multiplier of 0.4. Compare the decoded GLB image with
+`textures/Texture_36_false.png` in RGB order. All 49,152 channel values
+agreed. Reversing the rows changed every value. In the flattened stage,
+inspectiontarget binds Material_36. Its diffuse texture specifies sRGB
+and scale (0.4, 0.4, 0.4, 1), preserving linear black and white levels
+of 0 and 0.4 before lighting. The USDZ passed usdchecker. This result
+covers conversion only. The earlier optimizer result remains separate.
+
+USDZ SHA-256 `3a9350a127c99d412779bc508ee11398b2cb81a2b78dc32690c5bd3e7774923d`.
+
 ### Heat sink OBJ control
 
 On December 31, WEB Converter (Greneta, Run Free) returned an OBJ ZIP

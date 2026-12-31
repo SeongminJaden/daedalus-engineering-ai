@@ -26295,3 +26295,9 @@ The [WEB USDZ](web-report-index.md#sight-glass-on-a-level-indicator)
 gave the transmitting and opaque panes identical preview inputs.
 Only the open lane showed strong stripe contrast. Hold for clarification
 of format support.
+
+### 2026-12-31 — Textured inspection target
+
+The [WEB USDZ](web-report-index.md#usdz-control-without-vertex-colors)
+retained the checker and the 0.4 multiplier. The existing heat sink
+report remains specific to vertex colors. No additional report.
