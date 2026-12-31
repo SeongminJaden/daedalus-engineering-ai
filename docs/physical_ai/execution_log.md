@@ -26167,3 +26167,10 @@ conversion or evidence of a service defect.
 The [sorter label](web-report-index.md#sorter-lane-label-storage) retained
 the 16-bit routing word and matched the float UV control in WEB USDZ.
 Stop here unless a change affects interleaved attributes.
+
+### 2026-12-31 — Enclosed probe regression
+
+The [section checker](web-report-index.md#unnamed-workcell-sections)
+now rejects a false local clearance under a solid cover. Five tests
+passed, including displaced controls. No service defect or Desktop
+result was inferred from the synthetic obstruction.

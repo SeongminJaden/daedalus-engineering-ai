@@ -3527,6 +3527,15 @@ python -m scripts.check_merged_workcell docs/physical_ai/complex-workcell-002.gl
 python -m scripts.check_merged_workcell complex-workcell-002.zip
 ```
 
+A synthetic 100 × 100 × 4 mm solid plate enclosing the probe exposed
+a false clearance of +16.99 µm in the local checker. Its perimeter lay
+outside the search window. The checker now flags a large closed contour
+surrounding the axis as unresolved, even if no edge crosses the probe.
+An enclosing hollow wall can also trigger this conservative result.
+Open contours do not establish containment. Replaying the archived WEB
+OBJ still resolved all 36 axes under both centre conventions and all
+seven cable gaps. This check cannot certify a collision-free insertion.
+
 ## Worn plate 001
 
 Local synthetic source. Run `python -m scripts.web_worn_plate` and

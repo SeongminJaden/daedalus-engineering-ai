@@ -20,7 +20,17 @@ def _crosses_probe_window(points, center):
         return False
     lo = np.minimum(delta[:-1], delta[1:])
     hi = np.maximum(delta[:-1], delta[1:])
-    return np.any(((lo <= .009980) & (hi >= -.009980)).all(axis=1))
+    if np.any(((lo <= .009980) & (hi >= -.009980)).all(axis=1)):
+        return True
+    # A closed plate can surround the entire window without crossing it.
+    # Count positive-X ray hits, using half-open edges at shared vertices.
+    if not np.array_equal(points[0], points[-1]):
+        return False
+    a, b = delta[:-1], delta[1:]
+    crosses = (a[:, 1] > 0) != (b[:, 1] > 0)
+    a, b = a[crosses], b[crosses]
+    x = a[:, 0] - a[:, 1] * (b[:, 0] - a[:, 0]) / (b[:, 1] - a[:, 1])
+    return np.count_nonzero(x > 0) % 2 == 1
 
 
 def section(mesh, centers):
