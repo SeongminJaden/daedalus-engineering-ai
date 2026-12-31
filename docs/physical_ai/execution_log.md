@@ -26491,3 +26491,9 @@ All 16,384 channel samples matched the baked control. No issue filed.
 [WEB USDZ](web-report-index.md#korean-gripper-labels-in-usdz) kept
 both 30 mm openings and both English labels. Neither Korean name
 survived. Submitted a verified displayName workaround.
+
+### 2027-01-01 — Rail gauge registration
+
+[WEB USDZ](web-report-index.md#rail-gauge-with-quantized-positions)
+preserved the 125 mm slot centre and 50 µm total gauge clearance
+in both integer and float rows. No issue filed.

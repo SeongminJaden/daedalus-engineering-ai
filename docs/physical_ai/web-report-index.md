@@ -7002,3 +7002,30 @@ mapping. The report appeared as New.
 
 GLB SHA-256 `ef6bb760214dbf3b0a22b8da5b359cd2ddfd23f61c1661529decc63c2fa8e18e`.
 USDZ SHA-256 `67f52cb0a3e06bd45b865b43cc20574f7e78200e540dc03b73982d7e6b1cd1ab`.
+
+### Rail gauge with quantized positions
+
+On January 1, WEB Converter (Greneta, USDZ, Run Free) preserved
+the fit of a 20 mm gauge between two 10 × 40 × 60 mm blocks in
+`rail-gauge-001`. The nominal slot centre was X = 125 mm. The GLB
+passed Khronos validation and the USDZ passed usdchecker.
+
+At Y = 0, KHR_mesh_quantization stores signed normalized 16-bit
+positions with an eight-byte stride. Block centres are at ±15,025
+integer units along X. Divide by 32,767, apply uniform scale 0.032767
+and add 0.125 m to X. The other row at Y = 80 mm stores world
+positions as float32. For each row subtract the largest left X from
+the smallest right X after applying all transforms.
+
+| Row | Decoded GLB gap (mm) | OpenUSD world gap (mm) |
+| --- | ---: | ---: |
+| Signed integer | 20.050000 | 20.050003 |
+| Float control | 20.049997 | 20.049997 |
+
+Both rows retained 50 µm total clearance to the nearest micrometre.
+The exported slot centres were within 0.000004 mm of nominal. The
+centre check catches a missing translation even when the gap agrees.
+This comparison excludes manufacturing tolerances.
+
+GLB SHA-256 `3f7a925c49f3a49b9a56009040ef357fc1de71d78011422dd899f0d0971d7f61`.
+USDZ SHA-256 `2a39ce3e1eabeb6def7caafaf439dda8834b0ef32229f85e6c8dc17283ebbe03`.
