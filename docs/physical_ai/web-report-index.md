@@ -5632,3 +5632,29 @@ background probes 11 and 20, and the slot view exposed 18 through 29.
 Of these, probe 19 sampled RGB (245, 245, 235) and probes 22 and 23
 sampled (190, 65, 210). All 32 sampled identities matched the source
 before lighting. This checks static registration only. No issue filed.
+
+## Process elbow USDZ
+
+On December 31, WEB Converter (Greneta, Run Free) returned 1,882,134
+bytes for [process-elbow-001](#process-elbow-001). USDZ SHA-256
+`afdd871c166da398bca9cb3034f10fc580e01cf87d7d7728f3b29dc29d1f2247`.
+
+Flatten the stage with `usdcat --flatten` and follow each component's
+material binding to the Preview Surface. Compare diffuse RGB, metallic
+and roughness with the corresponding GLB primitive's material. All five
+bindings agreed within 0.0000001 per channel.
+
+| Surface | Triangles | Metallic | Roughness |
+| --- | ---: | ---: | ---: |
+| Enamel pipe | 25,728 | 0.30 | 0.38 |
+| Two steel flanges | 4,608 | 0.86 | 0.30 |
+| Two weld beads | 1,536 | 0.74 | 0.52 |
+
+The [OBJ materials](web-industrial-campaign.md#what-the-archived-obj-files-can-establish)
+lacked this finish distinction. The USDZ check covers parameter values
+only. Rendered highlights depend on lighting and the reader.
+
+All transforms were identity. Index the points in millimetres by
+faceVertexIndices and repeat the [129-station path test](../../scripts/check_process_elbow.py).
+The minimum wall distance lies between 19.4282 and 19.9822 mm, retaining
+both the 19 mm pass and 21 mm interference controls. No issue filed.

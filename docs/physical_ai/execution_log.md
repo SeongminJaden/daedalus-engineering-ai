@@ -26063,3 +26063,9 @@ The [blade tilt check](web-report-index.md#wafer-transfer-blade-tilt)
 recovered the source clearance transition at 0.058039°. The flat pair
 retained positive clearance at 0.06°. The source test passed. No issue
 filed.
+
+### 2026-12-31 — Process pipe inspection
+
+[WEB USDZ](web-report-index.md#process-elbow-usdz) preserved the three
+surface finishes across five components and both inspection sphere
+clearance decisions. Four source and clearance tests passed.
