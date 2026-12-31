@@ -26431,3 +26431,9 @@ No service issue filed.
 [WEB USDZ](web-report-index.md#stencil-vertex-opacity) obscured the
 full 40 mm opening on the vertex mask. Texture and geometry controls
 passed. Submitted the archive and local correction for review.
+
+### 2027-01-01 — Paint inspection
+
+[WEB USDZ](web-report-index.md#automotive-clearcoat-panels) retained
+both clearcoat roughness values. Removing the coating locally brought
+the panel centres within 0.001 linear red units. No issue filed.

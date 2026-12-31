@@ -6798,3 +6798,33 @@ verifier attached. Retest only after a relevant change or request.
 
 - GLB SHA-256 `b145b7b181ef528b3d66b3e92b8d90117789a5c9e8957f102f424492e2754af5`
 - USDZ SHA-256 `ccd44d950487c717e835331f3221aacd7b2d8d0ffef13871e31d5ef74f652920`
+
+## Automotive clearcoat panels
+
+January 1, 2027 KST. WEB Converter, Greneta, Run Free, USDZ.
+Three [synthetic paint panels](../../scripts/web_coat_panels.py)
+share a 70 mm curvature radius, 512 triangles each, the same authored
+normals and base roughness 0.8. The bare reference omits clearcoat.
+The two coated panels use KHR_materials_clearcoat at unit strength.
+The GLB passed validation and the archive passed usdchecker.
+Material_39 and Material_40 retained clearcoat roughness 0.12 and 0.55.
+
+Apple Storm rendered a 240 × 80 mm orthographic field from (0, 0, 1) m
+along −Z with the default camera light. Record a 1200 × 400 EXR using
+`usdrecord --color disabled`. Average linear red over rows 195–204
+and the two columns straddling each panel centre, starting at 199,
+599 and 999 respectively.
+
+| Panel | Delivered | Local clearcoat set to zero |
+| --- | ---: | ---: |
+| Bare | 0.1066 | 0.1066 |
+| Polished | 273.9500 | 0.1072 |
+| Satin | 0.2045 | 0.1066 |
+
+The local session layer changed only the two coated materials.
+The centre highlights remained distinguishable in the delivered
+scene. These intensities depend on the renderer and camera light.
+No physical gloss measurement or defect claim follows.
+
+- GLB SHA-256 `b9a612d0912521c909ec8ee43b248a927bdc9f278035eab6f1097f5b5938bd27`
+- USDZ SHA-256 `185fc8ecb21b1909774ceece32c938897c49f2728b1d7650973c4323c1a7d1ab`
