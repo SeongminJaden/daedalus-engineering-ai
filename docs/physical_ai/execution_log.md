@@ -26357,3 +26357,9 @@ sampled locations. Keep this with the existing normal strength report.
 [WEB USDZ](web-report-index.md#usdz-jig-revision-selection) exposed only
 the current 60 mm assembly. Both 10 mm pins retained positive clearance.
 Close this case pending a change to scene selection.
+
+### 2027-01-01 — Optical inspection replay
+
+[Storm highlight measurements](web-report-index.md#dielectric-carousel-highlight-response)
+distinguished all three coupons in the archived WEB export. Equal and
+reversed controls confirmed the ordering. No new service run or report.

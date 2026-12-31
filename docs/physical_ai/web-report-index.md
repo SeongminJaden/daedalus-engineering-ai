@@ -6587,3 +6587,23 @@ with the OBJ control. This checks the default assembly only. No issue filed.
 
 - GLB SHA-256 `b36c88a7c5f80dd91e027fd0e5946032cdf81578b252f64448faed91bb13feca`
 - USDZ SHA-256 `7c5dab2e271b8b0ba2017ac5d45181b2d0529918b861d9dac86103ce38a71113`
+
+### Dielectric carousel highlight response
+
+Local replay of the [archived carousel](#dielectric-inspection-carousel)
+on January 1, 2027. Apple usdrecord (Storm) used the default camera
+light, an orthographic camera at (0, 0, 1) looking down −Z and a
+160 mm square field. The 8-bit preview clipped highlights. Instead,
+record 800 × 800 EXR with `--color disabled`. Average the blue channel
+in 10 × 10 patches starting at (645, 395), (270, 178) and (270, 612)
+from the top left. Only the session layer changed between renders.
+
+| IOR in material order 38, 39, 40 | Low position | Reference | High position |
+| --- | ---: | ---: | ---: |
+| Delivered (1.33, implicit, 2.0) | 1.679 | 3.331 | 9.116 |
+| Equal (1.5 throughout) | 3.270 | 3.331 | 3.331 |
+| Reversed (2.0, 1.5, 1.33) | 8.945 | 3.331 | 1.710 |
+
+The brightest patch followed the higher index when the assignments
+swapped. Equal indices reduced the spread to under 2% of the reference.
+The values describe simulated image intensity.
