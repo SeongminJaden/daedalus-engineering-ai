@@ -5212,14 +5212,22 @@ blade. The model excludes the cassette, compliance and positioning error.
 For each referenced triangle vertex in world millimetres, compute
 q = y − x tan θ. The feasible interval for h, including contact, is
 [max(q on wafer 11) + 4.4 / cos θ, min(q on wafer 12) − 4.4 / cos θ].
-Linear extrema on triangles occur at vertices. Both files gave 24,576
+Linear extrema on triangles occur at vertices. Each file gave 24,576
 triangles per wafer when grouped by nearest 10 mm centre height.
 
-| Tilt | GLB interval width (µm) | WEB OBJ interval width (µm) |
-| --- | ---: | ---: |
-| 0° | 175.000 | 175.000 |
-| 0.05° | 26.997 | 27.002 |
-| ±0.06° | −6.667 | −6.664 |
+On December 31, WEB Converter (Greneta, Run Free) exported the same
+[wafer stack](#wafer-stack-001) to a 36,010,499-byte USDZ, SHA-256
+`5bd7da6234718a373108116391ed3d2bdb3d16ed27a217452469e9277be7aeee`.
+The flattened stage used metres and Y up. Apply the 25 wafer transforms
+to their indexed points before evaluating the interval. As a control,
+flat wafers 10 and 11 still admitted 110.836 µm of height adjustment
+at 0.06°. With the bowed wafer, the USDZ interval closed at ±0.058039°.
+
+| Tilt | GLB width (µm) | WEB OBJ width (µm) | WEB USDZ width (µm) |
+| --- | ---: | ---: | ---: |
+| 0° | 175.000 | 175.000 | 175.000 |
+| 0.05° | 26.997 | 27.002 | 26.997 |
+| ±0.06° | −6.667 | −6.664 | −6.667 |
 
 At zero tilt the blade centre must lie between 114.7875 and 114.9625 mm.
 At 0.06° no vertical adjustment clears both surfaces. Solving for zero
