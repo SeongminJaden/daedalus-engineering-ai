@@ -5570,6 +5570,24 @@ Dropping shear in the local control changes the result by up to
 259.807 µm. This comparison covers one static bore. The converter
 explicitly excludes skinning and animation from USDZ.
 
+### Broad-phase overlap at bushing 37
+
+A 4 mm cube centred at (870, 766, −660) mm overlaps the world-aligned
+box of bushing 37 but clears that bushing by at least 6.190 mm along Z.
+The cube starts at −662 mm. The transformed mesh ends at −668.190 mm,
+whereas the aligned box reaches −651.827 mm. This is a conservative
+broad-phase result. Test triangles before rejecting a tool pose. This
+example covers the bushing alone.
+
+In OpenUSD 26.11, compare `BBoxCache.ComputeWorldBound` followed by
+`ComputeAlignedRange` with componentwise extrema of the points after
+`XformCache.GetLocalToWorldTransform`. Use default time, default and
+render purposes, and convert stage units to metres. Across 1,062 meshes
+in 35 archived WEB USDZ cases, no point exceeded the computed bounds
+by more than 1 µm. Only this mesh had a margin above 1 mm. None
+authored a mesh extent. The margin arises when bounding the transformed
+local box and provides no evidence of a conversion defect.
+
 ## Fuse addresses in USDZ
 
 The [scaled fixture](#scaled-fixture-usdz) lost hyphens in the exported
