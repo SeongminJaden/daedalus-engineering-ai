@@ -26479,3 +26479,9 @@ matched a root camera at both gripper sections. Both preserved the
 A [local repack](web-report-index.md#reusing-flat-wafers-while-retaining-the-bowed-part)
 reduced the archived WEB USDZ from 36,010,499 to 2,990,018 bytes.
 The flattened stages matched byte for byte. No new service run or report.
+
+### 2027-01-01 — Packed surface finish
+
+[WEB USDZ](web-report-index.md#packed-finish-maps-on-curved-panels)
+preserved separate metallic and roughness scales on a shared texture.
+All 16,384 channel samples matched the baked control. No issue filed.

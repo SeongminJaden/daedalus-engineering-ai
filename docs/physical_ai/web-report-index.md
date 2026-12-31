@@ -6959,3 +6959,23 @@ Khronos validation and usdchecker passed.
 
 GLB SHA-256 `81161e355365513484d130aaa1b376a03a3e37a412af7f5cf1a039721b38adb0`.
 USDZ SHA-256 `0312c4103641d9ba37d2b442fef39cb3767a6c33e7147639534d64b92fe7b648`.
+
+### Packed finish maps on curved panels
+
+On January 1, WEB Converter (Greneta, USDZ, Run Free) processed
+`finish-map-001`. The three [curved panels](../../scripts/web_coat_panels.py)
+used no clearcoat. Two shared a 128 × 64 PNG with green and blue
+values (200, 60) and (40, 220) on opposite halves. The first panel
+applied roughness 0.4 and metallic 0.8. The third kept unit factors.
+The middle panel stored the products directly in a second PNG.
+
+The exported material 39 reads roughness from green and metallic
+from blue with separate raw texture scales. Applying those scales
+to Texture_38 matched all 16,384 channel values of Texture_37 on
+material 36. Unit factors on material 40 differed at every channel
+sample. Swapping the two factors locally gave a maximum normalized
+error of 88/255. The comparison covers shader inputs before lighting.
+The GLB passed Khronos validation and the USDZ passed usdchecker.
+
+GLB SHA-256 `847683fa3f19588ebcd87149c7025f6f617d1642477a4472eae0713a1018f367`.
+USDZ SHA-256 `238530f573f7afc32a86243ad30e83d9902ca34e5da51d56b7c2ce4057408c7b`.
