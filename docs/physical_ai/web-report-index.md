@@ -4974,6 +4974,24 @@ residual from 0.4 mm. Independently, the limiting post centre is
 This agrees with the sampled margins within 0.001 µm. The calculation
 covers planar entry only. It excludes housing contact and pin compliance.
 
+### PCB engagement at the housing stop
+
+For a rigid head spanning both headers, tilt about X reduces the
+engagement of the far row when the near housing stops the head. Assume
+a flat stop spanning both housing tops, unrestricted pin openings and
+no contact elsewhere. A hypothetical 2.5 mm minimum insertion depth
+is attainable at ±0.80° but falls short at ±0.81° in both the GLB and
+the archived WEB STL.
+
+In GLB axes (mm), project the 56 tip corners above Y = 5.2 and eight
+housing corners at Y = 2.45 onto (0, cos θ, −sin θ). Subtract the
+largest housing projection from the smallest tip projection. The
+result is 3.020 mm at zero tilt, 2.504152 mm at 0.80° and 2.497701 mm
+at 0.81°. The nominal prediction, 3.02 cos θ − 36.925 |sin θ|, agrees
+within 0.001 µm. The lever arm spans 35 mm between rows plus the
+1.6 mm housing and 0.325 mm post half-widths. This upper bound on
+engagement excludes sleeve interference and electrical contact.
+
 ## Conveyor diverter static pose
 
 On 30 December 2026 KST, WEB Converter → Greneta → STL → Run Free
