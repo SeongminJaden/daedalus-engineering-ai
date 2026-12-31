@@ -6174,3 +6174,19 @@ both hinges, mirrored jaws and gripper), the 17 sets contained 660
 float32 pairs. Each file had at least 24 distinct pairs. These are
 nonconstant coordinates that could support later texturing.
 No missing binding or removable padding was established.
+
+## Indexed normal checks
+
+On December 31, 24 saved WEB OBJ archives contained 3,617,214 faces
+with no out-of-range position, UV or normal indices. Only 160 explicit
+vertex normals were present. All were finite and nonzero. Normals generated
+by an importer are outside this count.
+
+In 1,048 USDZ geometry layers with explicit normals, 527 of 1,676,187
+vectors differed from unit length by more than 0.001. All 527 were the
+[unused source entries](#weld-flange-001) on the flange back. The
+position and normal array lengths matched in each layer. For each of
+3,323,186 triangles, take the ordered edge cross product and dot it
+with each indexed normal in local coordinates. No triangle gave three
+strictly negative values. This test cannot rule out an individual bad
+corner, excessive smoothing or a degenerate face.

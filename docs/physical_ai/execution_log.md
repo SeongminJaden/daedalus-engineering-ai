@@ -26252,3 +26252,9 @@ procedure. No service action.
 [Material inspection](web-report-index.md#texture-coordinate-bindings)
 found no missing UV sets in the optimized GLBs. Unused coordinates
 alone did not justify a report. Draft 1017 still lacked a credit quote.
+
+### 2026-12-31 — Archived normal and index checks
+
+The [indexed normal audit](web-report-index.md#indexed-normal-checks)
+traced the only zero-length USDZ normals to unused source vertices.
+No new conversion or issue report.
