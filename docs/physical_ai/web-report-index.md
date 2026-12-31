@@ -6868,3 +6868,26 @@ checks material bindings before lighting, without a camera capture.
 
 GLB SHA-256 `4173c109337b784dcfd2c4c87d301127e8e8d0f8708755d66d960a1154c5e957`.
 USDZ SHA-256 `de8e76e1aa39fa41a4fa1678d724d163406c55c62848788b3373c7b0ad6f3dd6`.
+
+### Sorter camera projection
+
+On January 1, WEB Converter (Greneta, USDZ, Run Free) preserved both
+camera models in `lane-cameras-001`. Add two scene roots to the
+[sorter labels](#sorter-lane-label-storage) at (0, 0, 0.3) m looking
+along −Z, with clipping distances 0.01 and 1 m. PerspectiveHead uses
+a 4:3 aspect ratio and vertical field of view 2 atan(0.25). OrthoHead
+uses half-extents of 100 and 75 mm. The GLB passed Khronos validation
+without warnings or errors. The USDZ passed usdchecker.
+
+At 1280 × 960, both source models cover 200 × 150 mm on the label
+plane. Each routing bit spans 64 pixels. OpenUSD's camera frustum
+view and projection matrices mapped the four outer label corners
+(X = ±80 mm, Y = ±60 mm) to X = 128 and 1152, Y = 96 and 864
+in continuous pixel coordinates. Matching only this plane could
+miss a projection swap. With local probes 50 mm closer to the heads,
+the perspective width increased from 1024 to 1228.8 pixels as
+predicted by the 300/250 distance ratio. Orthographic width stayed
+at 1024 pixels. This checks calibration geometry before rasterization.
+
+GLB SHA-256 `6b12baca982c3de6ad69af254c059b52e7d1cf78e5481c0b0aa47755b9909d7c`.
+USDZ SHA-256 `03f916ff094ddf6e68cc96159ceb3c3cac563fea0c34416a850a7859ad910244`.

@@ -26449,3 +26449,9 @@ source displacement stayed below 0.5 µm in each export. No issue filed.
 [WEB USDZ](web-report-index.md#shared-checker-on-three-inspection-targets)
 preserved distinct red and blue multipliers and a neutral control on
 one shared checker. No issue filed.
+
+### 2027-01-01 — Sorter camera calibration
+
+[WEB USDZ](web-report-index.md#sorter-camera-projection) preserved the
+perspective and orthographic cameras. Local probes at a second depth
+confirmed the expected difference in projected width. No issue filed.
