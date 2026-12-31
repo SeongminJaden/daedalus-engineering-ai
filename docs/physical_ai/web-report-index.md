@@ -4868,6 +4868,27 @@ would interfere by 2 mm in either lane. Skipping the joint would
 instead predict 10 mm of clearance in the first lane. This verifies
 one static joint pose. No manual report was filed.
 
+### USDZ current pose
+
+On December 31, WEB Converter (Greneta, Run Free, USDZ) saved both
+lanes with an 18 mm opening. The 8,201-byte archive passed usdchecker.
+SHA-256 was `66e51aa90e6576741d250027abd4e90837b09d19069ae9322280904dc046561d`.
+
+Read the four geometry references in model.usda and compare their
+float32 point arrays with `usdcat --flatten diverter-001.usdz`. All
+four matched exactly. The mesh transforms and their ancestors were
+identity. The translated slider was a sibling of the gate, so adding
+its translation again would misplace the gate.
+
+| Delivery | Lane separation axis | Gate X range (mm) | Rail X range (mm) |
+| --- | --- | ---: | ---: |
+| STL | Y, 24 facets per side | 7–17 | 35–45 |
+| USDZ | Z, centres at ±40 mm | 7–17 | 35–45 |
+
+Both static conversions preserve the 2 mm interference. Neither
+conversion included the [Editor width change](#conveyor-gate-alignment-during-width-edits),
+which remains a separate open report.
+
 ## USDZ package integrity across industrial scenes
 
 An offline check covered one archived WEB delivery per fixture for the

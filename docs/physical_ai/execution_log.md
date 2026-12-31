@@ -25966,3 +25966,9 @@ unverified.
 [Two fuse addresses](web-report-index.md#fuse-addresses-in-usdz)
 that reduce to F112 remained distinct in USDZ. All five position
 arrays mapped uniquely to source components. No issue filed.
+
+### 2026-12-31 — WEB conveyor pose in USDZ
+
+[Both gate openings](web-report-index.md#usdz-current-pose) matched
+the baked reference in the unedited export. The archived STL separates
+lanes along Y and USDZ along Z. No duplicate Editor report.
