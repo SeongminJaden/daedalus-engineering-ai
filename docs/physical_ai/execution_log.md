@@ -26154,3 +26154,10 @@ control remained readable. One manual report appeared as New.
 [Local replay](web-report-index.md#sampled-screw-travel-in-the-archived-usdz)
 preserved all 1,920 sampled signs across helical advance and a rotation-only
 control on the first pair. No service action or new report.
+
+### 2026-12-31 — PCB sampling phase
+
+[Archived render analysis](web-report-index.md#pcb-polarity-in-usdz)
+found a one-third change in peak C2 stripe contrast across grid offsets
+at 2 px/mm. The reference and hidden frames were unchanged. No new
+conversion or evidence of a service defect.

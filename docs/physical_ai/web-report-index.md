@@ -5642,6 +5642,23 @@ This result concerns label visibility under one lighting setup.
 localized the pin-one dot and both capacitor stripes to their expected
 positions. Hiding only those marks changed 2,837 pixels.
 
+We also measured sensitivity to pixel alignment in the saved Storm
+frames. Subtract the hidden red channel from the visible one in signed
+sRGB code values. Take 120 × 120 crops centred at (751, 367),
+(1696, 288) and (1696, 552), using half-open bounds ±60. Average each
+complete n × n block on a nonoverlapping grid. Record the highest
+mean per crop and repeat for every integer grid offset in both axes.
+
+| Simulated sampling | Grid offsets | Pin one | C1 stripe | C2 stripe |
+| --- | ---: | ---: | ---: | ---: |
+| 2 px/mm, n = 12 | 144 | 89.3–132.7 | 67.4–103.1 | 57.0–85.7 |
+| 4 px/mm, n = 6 | 36 | 132.8–133.0 | 100.8–106.4 | 82.9–90.6 |
+
+C2 had the weakest peak difference at both scales. At 2 px/mm the
+worst alignment reduced its peak by one third relative to the best.
+This measures digital averaging after rendering. It does not estimate
+optical blur or a camera's probability of reading polarity.
+
 ## Dock marker in OBJ
 
 On December 31, 2026 KST, WEB Converter (Greneta, Run Free) converted
