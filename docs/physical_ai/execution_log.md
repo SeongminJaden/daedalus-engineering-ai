@@ -26030,3 +26030,9 @@ geometry. No converter defect established.
 [USDZ inspection](web-report-index.md#pcb-polarity-in-usdz) reproduced
 the pin-one dot and two polarity stripes at 24 pixels/mm. Three source
 tests passed. No issue filed.
+
+### 2026-12-31 — WEB docking sign direction
+
+[OBJ repeat sampling](web-report-index.md#dock-marker-in-obj) reversed
+the upper right arrow. The baked reference and USDZ retained both
+inward arrows. Submitted the paired synthetic case for exporter review.

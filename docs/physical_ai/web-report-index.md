@@ -5547,3 +5547,25 @@ This result concerns label visibility under one lighting setup.
 [Overhead Storm renders](web-industrial-campaign.md#pcb-markings-in-storm)
 localized the pin-one dot and both capacitor stripes to their expected
 positions. Hiding only those marks changed 2,837 pixels.
+
+## Dock marker in OBJ
+
+On December 31, 2026 KST, WEB Converter (Greneta, Run Free) converted
+[dock-marker-001](#dock-marker-001) to OBJ. The GLB passed validation
+with zero errors and warnings. SHA-256 digests follow.
+
+- GLB `c1af751b05c55b7031ae42853b6bd20a2aff8f2f5067f0a951ffac47ad5e40af`
+- ZIP `0181c34da772fe6a5ad6194208484b98595a325fae710f555ad0ce94b49332d0`
+
+The upper sign spans U = 0 to 2 with one arrow in its diffuse map.
+The MTL gives a plain map_Kd. Ordinary repeat points both arrows right.
+The lower sign spans U = 0 to 1 with both inward arrows baked in.
+Trimesh 5.2.2 uv_to_color returned red values of 25, 245, 25, 245 above
+and 25, 245, 245, 25 below at 20%, 30%, 70% and 80% of each U span
+with V = 0.72. Other readers may sample differently.
+
+Read the two PNGs in index order as RGB arrays a and b. Comparing
+`np.hstack([a, a])` with b gives 5,186 differing texels out of 65,536.
+Using `np.hstack([a, a[:, ::-1]])` gives zero. Baking this pair and
+halving U preserves the cue. Submitted a WEB Converter request for
+baking or a warning. The report appeared as New.
