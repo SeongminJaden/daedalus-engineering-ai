@@ -26314,3 +26314,10 @@ with two placements of opposite handedness. Its SHA-256 is
 Both the instanced and baked local controls give 7,440 mm³ to the
 nearest mm³, matching 2 × 12 × (6 × 30 + 13 × 10). Compare against
 this total only if the transfer is authorized.
+
+### 2026-12-31 — Indexed cable path
+
+The [WEB OBJ](web-report-index.md#indexed-cable-path-crosses-a-block-in-obj)
+routed one cable through a solid block. The sequential control cleared
+it. Submitted one Converter report with both files and the verification
+script. Hold for feedback.

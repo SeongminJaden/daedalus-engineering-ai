@@ -6405,3 +6405,32 @@ No issue filed or repeat conversion planned.
 
 - GLB SHA-256 `9de8d74fa51c1a878e7be099b39c4a3acd9afa412722be8a685bcc0b55b1ed3a`
 - USDZ SHA-256 `42162bb2f6691027f007f6539947e55c9b6cd6f659be7b11c289bc1724bd0b5b`
+
+## Indexed cable path crosses a block in OBJ
+
+31 December 2026 KST, Chrome 159.0.8154.113 on macOS 27.3. WEB
+Converter → Greneta → OBJ → Run Free. The [synthetic harness](../../scripts/web_harness_paths.py)
+contains two LINE_STRIP paths at Z = ±30 mm and two solid keep-outs.
+The GLB passed glTF Validator with zero errors and warnings.
+
+| Path | GLB length (mm) | OBJ length (mm) | Second segment midpoint in OBJ (mm) |
+| --- | ---: | ---: | --- |
+| Sequential | 170 | 170 | (−30, 12.5, −30) |
+| Indexed | 170 | 254.0512 | (0, 0, 30) |
+
+The indexed path originally clears the block by 10 mm. Its OBJ second
+segment crosses 40 mm of solid interior. The OBJ retains the six points
+but connects 23, 24, 25, 26, 27, 28. Applying the source index accessor
+gives 23, 24, 26, 27, 25, 28. The exported length independently equals
+30 + 60 + 65 + 60 + √(30² + 25²) mm. These are centreline calculations
+without jacket thickness or bend constraints.
+
+Run `python -m scripts.web_harness_paths` and place the downloaded ZIP
+next to the GLB. From that directory run the [standard library verifier](../../scripts/check_harness_paths.py).
+Until corrected, expand positions in traversal order as in the control.
+One SaaS Converter report appeared as New with the GLB, ZIP and verifier
+attached. Retest on a fix or request. Require both ordered paths to
+match their corresponding sources.
+
+- GLB SHA-256 `c4447a6878f00e6522fd3ee54b4903b9156ce5d04b2bc061496661cf2ccd8364`
+- ZIP SHA-256 `b31b7e9f3dcb48eb5ab244da75875bbff5da720ff3a6daa05e3339ae799cc511`
