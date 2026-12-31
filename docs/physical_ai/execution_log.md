@@ -25972,3 +25972,9 @@ arrays mapped uniquely to source components. No issue filed.
 [Both gate openings](web-report-index.md#usdz-current-pose) matched
 the baked reference in the unedited export. The archived STL separates
 lanes along Y and USDZ along Z. No duplicate Editor report.
+
+### 2026-12-31 — WEB diffuse texture coordinates
+
+The [station OBJ](web-report-index.md#station-diffuse-uv-selection)
+preserved the selected atlas tile on both plates. Direct decoding and
+Trimesh agreed. No issue filed.

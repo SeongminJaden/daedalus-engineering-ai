@@ -45,7 +45,8 @@ def samples(raw, force_zero=False):
     result = {}
     for mesh in doc["meshes"]:
         prim, = mesh["primitives"]
-        binding = doc["materials"][prim["material"]]["emissiveTexture"]
+        material = doc["materials"][prim["material"]]
+        binding = material.get("emissiveTexture") or material["pbrMetallicRoughness"]["baseColorTexture"]
         channel = 0 if force_zero else binding.get("texCoord", 0)
         uv = doc["accessors"][prim["attributes"][f"TEXCOORD_{channel}"]]
         coords = np.frombuffer(payload(uv), "<f4").reshape(4, 2)

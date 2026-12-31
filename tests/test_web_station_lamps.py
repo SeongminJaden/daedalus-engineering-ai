@@ -11,3 +11,14 @@ def test_emission_coordinates():
     green = (0, 255, 0)
     assert samples(raw) == {"station": green, "reference": green}
     assert samples(raw, force_zero=True) == {"station": (255, 154, 0), "reference": green}
+
+
+def test_diffuse_coordinates():
+    from scripts.web_station_diffuse import source
+
+    raw = source()
+    doc, _ = parse(raw)
+    assert all("emissiveTexture" not in m for m in doc["materials"])
+    green = (0, 255, 0)
+    assert samples(raw) == {"station": green, "reference": green}
+    assert samples(raw, force_zero=True) == {"station": (255, 154, 0), "reference": green}

@@ -5410,3 +5410,23 @@ The 5,820-byte GLB passed glTF Validator without errors or warnings.
 Input SHA-256 was `1a26da1acbe3836d10d86509a93f7c6a1372eddc2b2e13eae9e13a4af8c8fbec`.
 The 17,033-byte USDZ had SHA-256
 `81fe3192e4c3e1a62be5a801450aaa9f4bb01798add5464eeebb4410115e7884`.
+
+## Station diffuse UV selection
+
+On December 31, WEB Converter (Greneta, Run Free, OBJ ZIP) preserved
+the green state of both [station indicators](#station-lamps-001).
+The [diffuse fixture](../../scripts/web_station_diffuse.py) moves the
+atlas from emission to base color with a white multiplier. The left
+plate selects TEXCOORD_1 and the right selects TEXCOORD_0. Forcing
+the first set locally turns only the left indicator amber.
+
+Both OBJ face pairs referenced U from 0.5 to 1 and V from 0 to 1.
+Each map_Kd image retained green at (192, 64) and amber at (64, 64).
+Trimesh independently loaded both materials with mean UV (0.75, 0.5)
+and green at the selected center. This isolates channel selection
+from the [dial rotation](#dial-texture-rotation) issue.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| station-diffuse-001.glb | 3,424 | `2d45c6854d1753cfd3564a83c5f730d36fe07a86c2669bed3e3df9e971929f33` |
+| station-diffuse-001.zip | 5,379 | `26000e617f4ca7354d25e7302e420652681184dece4c03511af5e408d6e8a8ae` |
