@@ -26264,3 +26264,9 @@ No new conversion or issue report.
 [WEB USDZ](web-report-index.md#dielectric-inspection-carousel) retained
 both explicit refractive indices and left the reference implicit.
 No further run planned without a material exporter change.
+
+### 2026-12-31 — Spiral feed track
+
+The [WEB STL](web-report-index.md#spiral-feed-track-winding) preserved
+the facing direction of all strip and list triangles. No follow-up
+needed unless triangulation changes.

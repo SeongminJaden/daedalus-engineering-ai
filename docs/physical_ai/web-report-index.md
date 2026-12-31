@@ -6213,3 +6213,25 @@ with usdcat on PATH. No issue filed.
 
 - GLB SHA-256 `778709ed13e17d110ac8cc61980884d3b83b9785c14ab2a9f611b07cbaf23419`
 - USDZ SHA-256 `307ea3fb8433a074405202be1826a08297528afee2fd1f47f83043f44089d29b`
+
+## Spiral feed track winding
+
+On December 31 WEB Converter (Greneta, Run Free, STL) converted two
+[synthetic feed tracks](../../scripts/web_spiral_feed.py) sharing a
+position accessor. The left uses a non-indexed triangle strip, the right
+an explicit triangle list. The GLB passed validation without warnings
+or errors. Ignoring strip parity would reverse every second contact face.
+
+The STL coordinates followed (x, −z, y) with numbers scaled by 1,000.
+After undoing that mapping, each two-turn track retained 2,048 facets
+and 80 mm of rise. All projected areas were positive. Their sum per
+track was 28,273.624 mm², counting both turns. Direct binary inspection
+also found all 4,096 stored normals facing negative STL Y. Matching
+centroids and testing cyclic corner permutations gave a maximum
+coordinate difference below 0.000008 mm. No issue filed.
+
+Replay with `python -m scripts.web_spiral_feed spiral-feed-001.stl`.
+This checks open contact surfaces, not solid volume or part transport.
+
+- GLB SHA-256 `e65880be90a8953e384c0c479ae031a073f90169ac6ec2155cab3329a266326e`
+- STL SHA-256 `507ccd4b1bc9352c5328d10147b84c4f0e58bc045e24a7279192a83384dec719`
