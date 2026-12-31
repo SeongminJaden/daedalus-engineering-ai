@@ -5584,6 +5584,18 @@ compare the three paths using the archived face indices.
 | survey-slots-001.glb | 2,592 | `5b8b08924dee173e65797b3e7ff0416ecf8e9c5472d53bfcf61e234ab132a57d` |
 | survey-slots-001.zip | 972 | `c06ca47a76146f4394abe8b0b563fafaf2a649d59e60190a0dc7a12c8d009ce3` |
 
+### Rail survey coordinates in USDZ
+
+On December 31, WEB Converter (Greneta, Run Free) returned 11,402 bytes,
+SHA-256 `acbbaccc901f645b81bdaa1597b0f4ad655c4062ce51152ad973ce8b965d1635`.
+The flattened USD stage kept each block's local point3f coordinates
+and a separate matrix4d translation in metres. Applying each matrix in
+double precision to the indexed vertices recovered all three station
+centres exactly and a 19.99999955 mm gap at each. A 19.9 mm gauge
+clears all three. Casting world coordinates to float32 before measuring
+reproduced the 19.53125 mm far gap locally. Retaining the station frame
+through subtraction avoids that loss. No issue filed.
+
 ## Pallet USDZ film
 
 [Storm camera controls](web-industrial-campaign.md#pallet-film-in-storm)

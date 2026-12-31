@@ -26087,3 +26087,9 @@ under fixed orientation. No issue filed.
 The [static USDZ](web-report-index.md#encoder-disk-usdz-control)
 preserved the index pulse and 2,048 counts per revolution. Five tests
 passed. The separate optimizer issue remains open.
+
+### 2026-12-31 — Rail survey transforms
+
+The [USDZ station frames](web-report-index.md#rail-survey-coordinates-in-usdz)
+preserved the 19.9 mm gauge decision even at 4,097 m. Interference
+appeared only in the local float32 world-coordinate control.
