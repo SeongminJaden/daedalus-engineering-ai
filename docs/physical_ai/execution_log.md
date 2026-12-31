@@ -26228,3 +26228,9 @@ bright control. One manual report appeared as New.
 The [quasi-static comparison](web-report-index.md#pallet-support-under-horizontal-acceleration)
 matched the source and archived OBJ at all 18 support interfaces.
 No new service operation or physical test.
+
+### 2026-12-31 — GLB dependency declarations
+
+[Archive inspection](web-report-index.md#optimized-glb-dependencies)
+checked 151 compressed primitives and 27 embedded images across 23
+distinct WEB outputs. No new declaration mismatch or submission.

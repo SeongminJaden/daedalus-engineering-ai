@@ -6102,3 +6102,19 @@ Sample row 120 at columns 80, 240 and 400. No physical sensor was used.
 
 One SaaS Converter report appeared as New. The form listed the source
 GLB. Recipient access to the attachment remains unverified.
+
+### Optimized GLB dependencies
+
+Across 23 distinct WEB downloads deduplicated by SHA-256, 17 declared
+KHR_draco_mesh_compression as used and required. The other six had no
+extension declarations. For each of 151 compressed primitives, the
+Draco attribute keys matched the primitive semantics, the attribute IDs
+were distinct within that primitive and the referenced buffer view
+began with the five bytes DRACO.
+
+Every embedded image was referenced by a texture. Reading each image
+buffer view with Pillow, comparing the detected MIME type to the GLB
+declaration and running Image.verify() yielded 25 JPEGs and two PNGs
+without a mismatch. These checks cover declarations and payload
+identification. They cannot detect [decoded count errors](#web-348-draco-point-counts)
+or establish that texture detail survived optimization.
