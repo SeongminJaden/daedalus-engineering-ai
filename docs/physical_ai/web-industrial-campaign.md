@@ -26,6 +26,11 @@ scene placement, material behavior and task measurements separately.
 
 ## Next actions
 
+GRENETA announced around three days of WEB Optimizer maintenance
+starting January 1, 2027 at 00:00 KST. Confirm availability and
+pricing in the workspace before resuming. The notice names only the
+Optimizer tab. Check other tools independently.
+
 1. Await the organizer's reply on the historical WEB platform labels.
    The SaaS / Other report names jobs 346 and 348 and compares records
    for job 400. No attribution or score change has been established.
@@ -299,6 +304,20 @@ minimum red value to 240 and erased every transition. This control
 changes shading across the box. It does not model a physical film.
 Different lighting and material models preclude attributing the
 SceneKit and Storm difference to the file formats alone.
+
+### Oblique aisle view
+
+Rotate the orthographic camera 35° about Y around the label centre.
+Place it at (sin 35°, 0.517, 0.3923 + cos 35°) m with the default
+camera light. On row 80 sample columns floor(256 + (10j − 200) cos 35°)
+for j = 0 through 40. With the film hidden, all 41 bits matched the
+source. With the delivered film visible, all 41 still matched. Sampled
+red ranged from 23 to 234 without film and 77 to 230 with film.
+The frontal view with film had 18 errors under the same threshold.
+
+The light moved with the camera. This comparison cannot separate
+view angle from lighting or distinguish individual cartons, which
+share the same pattern.
 
 ### Pallet label sampling distance
 

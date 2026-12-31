@@ -26099,3 +26099,10 @@ appeared only in the local float32 world-coordinate control.
 The [weighted jaws and baked control](web-report-index.md#jaw-pose-001)
 both retained the 12 mm opening within 0.01 mm. The source test passed.
 No issue filed.
+
+### 2026-12-31 — Optimizer maintenance and pallet visibility
+
+GRENETA announced [WEB Optimizer maintenance](web-industrial-campaign.md#next-actions)
+from January 1 at 00:00 KST for about three days. A local
+[oblique camera check](web-report-index.md#pallet-aisle-view) recovered
+the complete pattern through the archived film. No new upload.

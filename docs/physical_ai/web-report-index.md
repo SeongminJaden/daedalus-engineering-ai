@@ -5731,3 +5731,9 @@ interval test](../../scripts/encoder_apertures.py) recovered 512 openings.
 The largest corresponding edge shift along the track was 0.00543 µm.
 All 64 phase offsets at 32 samples per period gave 2,048 counts in
 each file. This geometric control excludes beam width and exposure.
+
+## Pallet aisle view
+
+The [35° camera and light test](web-industrial-campaign.md#oblique-aisle-view)
+recovered all 41 stripe bits through the film in the archived WEB USDZ.
+The frontal loss was specific to the viewing setup. No issue filed.
