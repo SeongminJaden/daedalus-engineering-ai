@@ -5987,8 +5987,11 @@ The internal cause remains unknown.
 
 Run `python -m scripts.web_bin_display` with OpenCV 4.11, trimesh, Pillow
 and NumPy. Place the download beside the generated GLB and repeat with
-usdcat on PATH. Retest after a relevant change or organizer request.
-Require two meshes at the source locations and readable labels.
+usd-core 26.11. The archived result fails at −40 mm. The replay checks
+world bounds within 0.01 mm and follows each bound material to a direct
+diffuse or emissive RGB texture. An unused PNG cannot satisfy this check.
+Inspect other shader graphs separately. After a relevant fix or organizer
+request, also verify both labels decode in a front view to catch UV errors.
 
 - GLB SHA-256 `791923eb509caf5d35458e5f62b0cdbda01accd37beffb853baa8e499976ead3`
 - USDZ SHA-256 `35ab652a64fdd2881cd6ba8aa51300b321872d682c61e2c97755b13bc708de6d`

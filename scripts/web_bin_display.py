@@ -38,6 +38,46 @@ def decode(png):
     return cv2.QRCodeDetector().detectAndDecode(pixels)[0]
 
 
+def check_labels(stage):
+    """Check this fixture's positions and directly connected preview textures."""
+    from pxr import Ar, UsdGeom, UsdShade
+
+    scale = 1000 * UsdGeom.GetStageMetersPerUnit(stage)
+    transforms = UsdGeom.XformCache()
+    missing = {-40, 40}
+    for prim in stage.Traverse():
+        if not prim.IsA(UsdGeom.Mesh):
+            continue
+        transform = transforms.GetLocalToWorldTransform(prim)
+        points = UsdGeom.Mesh(prim).GetPointsAttr().Get()
+        world = np.array([transform.Transform(p) for p in points]) * scale
+        bounds = np.array([world.min(axis=0), world.max(axis=0)])
+        x = round(bounds[:, 0].mean())
+        np.testing.assert_allclose(bounds, [[x-29, -29, 0], [x+29, 29, 0]], atol=0.01)
+        if x not in missing:
+            raise ValueError(f"Unexpected or duplicate label at {x} mm")
+        material, _ = UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()
+        if not material:
+            raise ValueError(f"No material at {x} mm")
+        shader, *_ = material.ComputeSurfaceSource()
+        for channel in ("diffuseColor", "emissiveColor"):
+            color = shader.GetInput(channel)
+            source = color.GetConnectedSource() if color else None
+            if not source or source[1] != "rgb":
+                continue
+            file = source[0].GetInput("file")
+            if file and file.Get() and file.Get().resolvedPath:
+                asset = Ar.GetResolver().OpenAsset(Ar.ResolvedPath(file.Get().resolvedPath))
+                if asset and decode(asset.GetBuffer()) == "BIN-17":
+                    print(x, "mm", channel, "BIN-17")
+                    missing.remove(x)
+                    break
+        else:
+            raise ValueError(f"No readable direct QR binding at {x} mm")
+    if missing:
+        raise ValueError(f"Missing label centres (mm): {sorted(missing)}")
+
+
 if __name__ == "__main__":
     raw = build()
     doc, data = parse(raw)
@@ -60,14 +100,6 @@ if __name__ == "__main__":
     # Inspect only this fixture's saved conversion using the local USD tools.
     archive = path.with_suffix(".usdz")
     if archive.exists():
-        import subprocess
-        from zipfile import ZipFile
+        from pxr import Usd
 
-        stage = subprocess.check_output(["usdcat", "--flatten", archive], text=True)
-        print("Meshes:", stage.count('def Mesh "'))
-        for name in modes:
-            print(name, f'def Xform "{name}"' in stage)
-        with ZipFile(archive) as package:
-            for member in package.namelist():
-                if member.endswith(".png"):
-                    print(member, decode(package.read(member)))
+        check_labels(Usd.Stage.Open(str(archive)))
