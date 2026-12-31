@@ -3618,6 +3618,14 @@ bound PreviewSurface uses sRGB diffuse and raw green roughness and blue
 metallic channels. Steel, paint and oxidation returned the expected pairs.
 Maximum absolute UV difference was below 0.00000007.
 
+A check for collapsed UVs isolated the sidewalls. In both the GLB
+and USDZ, 268 of 536 triangles had zero UV area. Compute the determinant
+of the two UV edge vectors and compare with the geometric face normal.
+Every zero determinant occurred on a face with zero Y normal component.
+All top and bottom faces had nonzero UV area. The OBJ also had 268
+zero determinants. The source projection explains the sidewall count
+and leaves the planar top available for the shading comparison.
+
 The GLB provides POSITION and TEXCOORD_0. The [glTF mesh specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#meshes)
 defines flat normals in the absence of NORMAL. The USDZ instead provides
 interpolated normals. On the planar top, 113 of 134 vertices deviated
