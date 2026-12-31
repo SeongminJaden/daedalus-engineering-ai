@@ -5658,3 +5658,19 @@ All transforms were identity. Index the points in millimetres by
 faceVertexIndices and repeat the [129-station path test](../../scripts/check_process_elbow.py).
 The minimum wall distance lies between 19.4282 and 19.9822 mm, retaining
 both the 19 mm pass and 21 mm interference controls. No issue filed.
+
+## Flow atlas in USDZ
+
+The December 31 WEB conversion (Greneta, Run Free) of
+[flow-atlas-001](#flow-atlas-001) returned 7,831 bytes, SHA-256
+`94cc9a0b4e7b9a3eb185c3173704fec041bc38321173d3363bcd94a238b85a79`.
+
+Both plates referenced the same PNG, identical in RGB to the GLB atlas.
+In the flattened stage, Material_35 maps U to 0.5 U + 0.5. Material_36
+leaves the baked range [0.5, 1] unchanged. Interpolating the resulting
+coordinates at all 128 × 64 texel centres gave zero differences from
+the right arrow and 1,046 differences from the left arrow per plate.
+As a sparse check, row 17 at columns 40 and 87 gave blue then gold
+on both plates, using zero-based indices from the upper left. The
+opposite tile reverses those colours. This checks scale and translation
+at zero rotation. It leaves the separate OBJ dial rotation issue open.

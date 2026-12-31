@@ -26069,3 +26069,9 @@ filed.
 [WEB USDZ](web-report-index.md#process-elbow-usdz) preserved the three
 surface finishes across five components and both inspection sphere
 clearance decisions. Four source and clearance tests passed.
+
+### 2026-12-31 — Flow indicator atlas
+
+The [USDZ texture transform](web-report-index.md#flow-atlas-in-usdz)
+and baked UV control selected the same right-facing arrow. The source
+test passed. No additional report filed.
