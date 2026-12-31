@@ -188,7 +188,12 @@ uv run --python .venv/bin/python --with opencv-python-headless==4.11.0.86 python
 Only a unique source detection of ID 17 qualifies for comparison.
 A missing dependency or unreadable frame leaves the test unverified.
 A valid frame with no detection counts as a miss when the source qualifies.
-Check the reported outcome and corner displacement before accepting a pose.
+Record both camera transforms, focal lengths, apertures and image sizes.
+Compare them before attributing image differences to the asset. A retained
+ID and subpixel corner error alone can hide [camera drift at another
+depth](web-report-index.md#camera-registration-at-two-depths). If camera
+settings are unavailable, report marker retention separately and leave
+whole-scene registration unverified.
 
 ## Official feature update reviewed 23 December 2026
 

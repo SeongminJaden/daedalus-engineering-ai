@@ -6140,3 +6140,25 @@ both delivered grids. Repeat only after a relevant importer change.
 
 - GLB SHA-256 `3a8089d15f6bae183d3de317d4fef7789f0c5a99bbe0678c2bb1fa0e825a35f0`
 - ZIP SHA-256 `06d23708e60d1eab62da5daf06c7d5b0d1fdb8e83b591951918247c99c94fec2`
+
+## Camera registration at two depths
+
+A local negative control held the [threaded workcell USDZ](#threaded-assembly-camera-and-replay)
+fixed and changed the [oblique camera](#oblique-workcell-registration).
+Increase focal length from 35 to 35.7 mm and move the camera to
+(0.60, 2.181199, 1.131199) m. Keep orientation and apertures fixed.
+The 2% focal increase compensates for the retreat at the marker centre.
+
+Render both views with Storm at 1920 × 1080. The [frame checker](../../scripts/check_workcell_frames.py)
+with OpenCV 4.11.0 retained ID 17 with a centre shift of (0.25, 0) px
+and corner RMS of 0.5 px. On row 890 of the PNGs, the first alpha
+above 128 in columns 180 through 259 moved from 216 to 222. Rows 884
+and 894 also shifted six pixels. This measures the edge at a fixed
+row, rather than the motion of one vertex.
+
+As an independent check, project the near bench corner at
+(−0.08, 0.705, 0.12) m using both cameras. Its displacement is 4.59 px
+in the image plane. All four ideal marker corners move less than
+0.13 px each. The change was introduced locally. It demonstrates a
+limit of marker-only registration and provides no evidence of an
+export error.

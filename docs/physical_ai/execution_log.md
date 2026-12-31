@@ -26239,3 +26239,10 @@ distinct WEB outputs. No new declaration mismatch or submission.
 
 The [WEB OBJ](web-report-index.md#machining-bed-high-spot) preserved
 the same 37 probe-plane exceedances on each surface. No issue filed.
+
+### 2026-12-31 — Camera calibration control
+
+With the [archived workcell](web-report-index.md#camera-registration-at-two-depths)
+fixed, a camera change shifted the bench edge six pixels while retaining
+the marker within 0.5 px corner RMS. Updated the pending Desktop replay
+procedure. No service action.
