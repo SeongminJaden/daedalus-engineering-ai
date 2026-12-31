@@ -5210,6 +5210,15 @@ The panel listed 10 components and 80 vertices, consistent with counting
 eight vertices per node across one instanced node and nine ordinary nodes.
 The two views confirm bar presence. They do not measure individual gaps.
 
+**OBJ, 31 December.** WEB Converter (Greneta, Run Free) expanded
+the instanced row into objects instanced_0 through instanced_8 alongside
+control-0 through control-8. Trimesh recovered 18 watertight components
+and 216 triangles. Group vertices by the sign of Z and pair sorted
+distinct X values within each row. All 16 gaps measured 40 mm within
+0.001 mm after converting metres to millimetres. The 45 mm probe
+remains blocked in both rows. ZIP SHA-256
+`ac2843b97fb7d1c62e3b355f06b32e439aa3098a32b7f64c72966c536c15d104`.
+
 ## Chain travel after static conversion
 
 The [archived STL](#interlocked-chain-stl) permits 4.400061 mm of
