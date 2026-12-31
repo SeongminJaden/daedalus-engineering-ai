@@ -5685,3 +5685,28 @@ As a sparse check, row 17 at columns 40 and 87 gave blue then gold
 on both plates, using zero-based indices from the upper left. The
 opposite tile reverses those colours. This checks scale and translation
 at zero rotation. It leaves the separate OBJ dial rotation issue open.
+
+## Encoder disk USDZ control
+
+On December 31, WEB Converter (Greneta, Run Free) converted the
+[original disk](encoder-disk-001.glb) directly to USDZ. This path
+bypasses the optimizer used in job 615.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| GLB | 1,794,876 | `c49f3a9f4b1aa7d60e963edde97d3b2c3739543d3d7b0c75bce943d8ebdeb447` |
+| USDZ | 6,162,094 | `acb5da95c3b478f2d1808bb1b15cc443125ec6ee45b4bf7037a5e1f16d72497f` |
+
+Flatten with `usdcat --flatten`. The single mesh uses metres, identity
+transforms and no subdivision. Index the points by faceVertexIndices
+without welding. Both meshes enclosed a volume with 100,356 triangles
+and Euler characteristic −1,026.
+
+The [ray test](../../scripts/check_encoder_disk.py) at 16,384 samples
+per revolution gave 512 pulses at radius 27.5 mm and one index pulse
+at 22 mm in each file. A quarter-period delay gave 2,048 forward counts
+without reverse or invalid transitions. Independently, the [angular
+interval test](../../scripts/encoder_apertures.py) recovered 512 openings.
+The largest corresponding edge shift along the track was 0.00543 µm.
+All 64 phase offsets at 32 samples per period gave 2,048 counts in
+each file. This geometric control excludes beam width and exposure.

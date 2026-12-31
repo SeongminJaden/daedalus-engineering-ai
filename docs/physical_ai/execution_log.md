@@ -26081,3 +26081,9 @@ test passed. No additional report filed.
 The [USDZ pull check](web-report-index.md#chain-travel-after-static-conversion)
 retained eleven linked neighbours and the source travel of 4.400027 mm
 under fixed orientation. No issue filed.
+
+### 2026-12-31 — Optical disk conversion control
+
+The [static USDZ](web-report-index.md#encoder-disk-usdz-control)
+preserved the index pulse and 2,048 counts per revolution. Five tests
+passed. The separate optimizer issue remains open.
