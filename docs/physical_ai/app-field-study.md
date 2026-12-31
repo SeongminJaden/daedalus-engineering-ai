@@ -50,6 +50,25 @@ mesh's largest X from the next mesh's smallest X gives seven gaps of
 These are bounds on the input meshes. Testing passage of a 10 mm gauge
 requires the generated collision hulls and runtime contact offsets.
 
+#### Conveyor joint frames
+
+On January 1, we compared the two archived USDZ files from Desktop
+job `JOB-20261230-035132-000`. In each file, select `rigid_groups`
+in the Physics variant set on /World. The seven fixed joints connect
+conveyor_0005 to each other roller once. All targets resolve to rigid
+bodies. Both local joint frames use zero translation and identity
+rotation, which alone would leave a mismatch if body origins differed.
+
+For each endpoint, multiply its local joint matrix by the body’s
+local-to-world matrix using OpenUSD row vectors at default time.
+Across both packages the maximum absolute difference between paired
+matrix entries was zero. The assembly starts with coincident joint
+frames. Independent roller rotation would require different constraints.
+No physics solver was run for this check.
+
+High-poly USDZ SHA-256
+`6474b2a491a185f2127bf10b6b262aa3505b73255ac18c4abced57470d5004cf`.
+
 #### Conveyor mass accounting
 
 Archived Desktop USDZ SHA-256

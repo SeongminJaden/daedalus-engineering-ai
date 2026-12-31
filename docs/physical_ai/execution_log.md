@@ -26461,3 +26461,9 @@ confirmed the expected difference in projected width. No issue filed.
 [WEB USDZ](web-report-index.md#die-inspection-spotlight) retained
 the camera and omitted the spotlight selecting one die. Submitted
 a request for light preservation or an export warning.
+
+### 2027-01-01 — Archived Desktop joint frames
+
+[Seven fixed joints](app-field-study.md#conveyor-joint-frames) had
+coincident endpoint frames in each conveyor USDZ. This was an offline
+comparison of the December 30 deliveries. No new Desktop job ran.
