@@ -26412,3 +26412,9 @@ Added mask agreement to the retest criteria. No repeat conversion or report.
 [WEB USDZ](web-report-index.md#station-diffuse-uv-selection-in-usdz)
 preserved both green indicators. The wrong UV set changed the left
 indicator to amber only in a local control. Close this comparison.
+
+### 2027-01-01 — USDZ material inputs
+
+[Archive inspection](web-report-index.md#usdz-colour-and-uv-array-lengths)
+found no missing colour or UV arrays in 40 WEB packages. The two Desktop
+archives were excluded. No new service run or report.

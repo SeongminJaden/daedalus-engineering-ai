@@ -6280,6 +6280,21 @@ float32 pairs. Each file had at least 24 distinct pairs. These are
 nonconstant coordinates that could support later texturing.
 No missing binding or removable padding was established.
 
+## USDZ colour and UV array lengths
+
+On January 1, 2027, OpenUSD traversal including instance proxies
+covered 1,076 mesh occurrences in 40 distinct WEB packages with a
+`model.usda` root. Deduplicate by SHA-256 and exclude Desktop outputs.
+At default time, all 723 displayColor, 67 st and two st1 arrays used
+vertex interpolation without indices. Each contained one finite value
+per point. This sample does not exercise indexed colour or UV arrays.
+
+For each occurrence, resolve its bound material and read each child
+shader's `inputs:varname`. All 821 references resolved to primvars
+with values, including 96 st and two st1 reads. Multiple texture slots
+can share one array. A valid reference alone cannot establish correct
+sampling, as the [riser signs](#riser-direction-in-usdz) demonstrate.
+
 ## Indexed normal checks
 
 On December 31, 24 saved WEB OBJ archives contained 3,617,214 faces
