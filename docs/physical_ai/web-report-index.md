@@ -5077,6 +5077,19 @@ Both endpoints give contact. Moving 0.001 mm outside either endpoint
 produces 0.0009997 mm interference. This ideal rigid fit excludes
 tilt, housing collisions and electrical contact quality.
 
+On December 31, WEB Converter (Greneta, Run Free) returned 239,557
+bytes for the same GLB in USDZ. SHA-256
+`8769742440702d0fcefa0a786cc26a0fbe2b0e2810dd0851d2c8968571663500`.
+Identify the lugs by world position. The left lug at X = −15 mm is
+named lug15 and the right at +14.65 mm is lug15_51 in this archive.
+
+After applying the four stage translations in metres, intersecting
+the bore half-planes gave a shared shift interval of −0.249096 to
+−0.100904 mm. Direct section distances confirmed contact at each
+endpoint and interference 1 µm beyond each end. The unshifted right
+lug retained 0.100873 mm interference. At −0.175 mm both lugs cleared
+by 0.074074 mm. The source and USDZ thus agree on both probe settings.
+
 ## GPU-instanced guard panels
 
 30 December 2026 KST. WEB Converter → Greneta → STL → Run Free.

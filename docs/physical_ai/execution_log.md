@@ -26136,3 +26136,9 @@ No additional service run or report was needed.
 The [static USDZ assembly](web-report-index.md#guarded-indexer-in-usdz)
 preserved the parent and child placement and initial guard clearance.
 Two guard tests passed. Only the nominal GLB was converted.
+
+### 2026-12-31 — Terminal probe alignment in USDZ
+
+The [battery fixture](web-report-index.md#rigid-probe-registration-at-the-battery-terminals)
+retained both the nominal interference and the feasible probe shift.
+Three source tests passed. No issue filed.
