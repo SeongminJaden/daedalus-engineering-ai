@@ -5783,6 +5783,20 @@ with the section results within 10⁻⁹ mm. The local 45° phase control
 has 57 negative samples. This static test cannot establish clearance
 through a full turn. No issue filed.
 
+### Sampled screw travel in the archived USDZ
+
+On 31 December we imposed five poses on the first screw of each static
+assembly, from zero to one turn in quarter turns. At 1.5 mm axial travel
+per turn, all 960 radial samples retained positive clearance. The minimum
+was 0.119771 mm in the GLB and 0.119329 mm in the USDZ. The largest
+paired change was 0.620 µm.
+
+With axial travel suppressed, both assemblies gave 0, 75, 90, 72 and 0
+negative gaps in pose order. All 960 control signs agreed. The minimum
+fell to −0.879886 mm in the source and −0.880357 mm in the delivery.
+The replay below runs both paths. This local motion test cannot establish
+continuous clearance or verify animation transfer. No new conversion.
+
 ### Threaded assembly camera and replay
 
 Run the [geometry replay](../../scripts/check_web_threaded_usdz.py) on

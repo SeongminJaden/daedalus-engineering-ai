@@ -26148,3 +26148,9 @@ Three source tests passed. No issue filed.
 The [paired label test](web-report-index.md#warehouse-qr-display-omitted-from-usdz)
 found one of two label meshes missing in the WEB export. The printed
 control remained readable. One manual report appeared as New.
+
+### 2026-12-31 — Sampled travel of a workcell fastener
+
+[Local replay](web-report-index.md#sampled-screw-travel-in-the-archived-usdz)
+preserved all 1,920 sampled signs across helical advance and a rotation-only
+control on the first pair. No service action or new report.
