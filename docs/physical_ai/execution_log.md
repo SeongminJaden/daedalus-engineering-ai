@@ -26276,3 +26276,9 @@ needed unless triangulation changes.
 [Three archived workcell views](web-report-index.md#high-detail-obj-marker-detection)
 lost ID 17 at the tested preview widths of 640 pixels and below.
 Use full frames for Desktop comparisons. No new service job.
+
+### 2026-12-31 — Default jig selection
+
+The [WEB OBJ](web-report-index.md#jig-revision-selection) used the
+60 mm default revision. The 58 mm control would obstruct the second
+pin. No further run planned absent a scene selection change.

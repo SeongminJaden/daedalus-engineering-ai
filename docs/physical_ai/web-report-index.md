@@ -6245,3 +6245,24 @@ This checks open contact surfaces, not solid volume or part transport.
 
 - GLB SHA-256 `e65880be90a8953e384c0c479ae031a073f90169ac6ec2155cab3329a266326e`
 - STL SHA-256 `507ccd4b1bc9352c5328d10147b84c4f0e58bc045e24a7279192a83384dec719`
+
+## Jig revision selection
+
+On December 31 WEB Converter (Greneta, Run Free, OBJ) processed a
+[two-scene jig](../../scripts/web_jig_revision.py). Both revisions share
+a datum bushing at zero. The first scene specifies a 58 mm pitch.
+The default scene at index 1 specifies 60 mm. GLB validation returned
+zero errors and warnings.
+
+The archive contained two watertight components with 1,024 faces each.
+Both bounding-box centres and independent Trimesh volume centroids
+gave 60 mm spacing. For a 10 mm pin the least inward distance from
+the nominal axis to a bore edge, minus the pin radius, was +0.098464 mm.
+Moving the pin 2 mm relative to its bore to simulate the other revision
+gave −1.900934 mm. The default scene therefore retained the fit decision.
+No issue filed. This checks the default selection only.
+
+Run `python -m scripts.web_jig_revision jig-revision-001.zip`.
+
+- GLB SHA-256 `b36c88a7c5f80dd91e027fd0e5946032cdf81578b252f64448faed91bb13feca`
+- ZIP SHA-256 `f96ff94ce02f1f8aea19206ed668cfc6b2db9ae9f51c149c2c91b329cc4760ba`
