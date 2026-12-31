@@ -26161,3 +26161,9 @@ control on the first pair. No service action or new report.
 found a one-third change in peak C2 stripe contrast across grid offsets
 at 2 px/mm. The reference and hidden frames were unchanged. No new
 conversion or evidence of a service defect.
+
+### 2026-12-31 — Packed sorter label
+
+The [sorter label](web-report-index.md#sorter-lane-label-storage) retained
+the 16-bit routing word and matched the float UV control in WEB USDZ.
+Stop here unless a change affects interleaved attributes.

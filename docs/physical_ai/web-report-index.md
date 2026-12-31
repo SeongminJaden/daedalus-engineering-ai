@@ -5912,3 +5912,24 @@ Require two meshes at the source locations and readable labels.
 One SaaS Converter report appeared as New with the title “USDZ omits
 the entire KHR_materials_unlit bin display while retaining the printed
 QR control”. The form listed the GLB. Recipient access is unverified.
+
+## Sorter lane label storage
+
+On 31 December 2026, WEB Converter (Greneta, Run Free, USDZ) processed
+[sort-lane-001](../../scripts/web_sort_lane.py). Two 160 × 40 mm panels
+carry the same synthetic 16-bit routing word. The upper panel interleaves
+float32 positions with normalized uint16 UVs at byte offset 12 in each
+16-byte record. The lower control stores float32 UVs separately. The GLB
+passed Khronos validation without errors or warnings.
+
+Reading the packed UVs with a stride of 16 and dividing by 65535
+recovered the four control coordinates exactly. In the flattened USDZ,
+both st arrays were (0,0), (1,0), (1,1), (0,1) after the V convention
+change. Both materials referenced the same PNG with unit UV scale
+and zero translation. Threshold red above 128 on row 32 at columns
+8 + 16k for k from 0 through 15, most significant bit first. Both
+source bindings and the delivered image decoded to D328. This checks
+storage and registration at cell centres. No camera trial or issue.
+
+- GLB SHA-256 `8238a67d577be4ce4bffb9d7c2b910979b3731c87d00c810c4c069e6dc71348e`
+- USDZ SHA-256 `8218f9a6cb4c85fd4ebf495750a00b5042b59076eb4d4e2039e80801ebf1c54a`
