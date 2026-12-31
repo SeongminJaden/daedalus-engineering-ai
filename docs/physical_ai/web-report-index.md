@@ -6607,3 +6607,18 @@ from the top left. Only the session layer changed between renders.
 The brightest patch followed the higher index when the assignments
 swapped. Equal indices reduced the spread to under 2% of the reference.
 The values describe simulated image intensity.
+
+### Machining bed probe footprint
+
+Local analysis of the [archived OBJ](#machining-bed-high-spot) on
+January 1, 2027. Mapping XY to the nearest 1 mm grid point and allowing
+cyclic vertex permutations recovered all 98,304 oriented triangles per
+surface, including the original diagonal of every cell.
+
+Clip each triangle at z = 0.100 mm and sum its projected area above the
+plane using the unrounded XY coordinates. The ideal triangulated source
+gives 32.535026 mm². The sparse and dense exports give 32.535805 and
+32.535894 mm² respectively. A separate Trimesh plane section yielded
+one closed 46-segment contour per surface. Shoelace areas agreed with
+the clipped sums within 0.000001 mm². Both maps retain the same
+connected obstruction despite small coordinate differences.

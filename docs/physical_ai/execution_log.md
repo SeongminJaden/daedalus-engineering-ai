@@ -26363,3 +26363,9 @@ Close this case pending a change to scene selection.
 [Storm highlight measurements](web-report-index.md#dielectric-carousel-highlight-response)
 distinguished all three coupons in the archived WEB export. Equal and
 reversed controls confirmed the ordering. No new service run or report.
+
+### 2027-01-01 — Machining bed connectivity
+
+The [archived OBJ section](web-report-index.md#machining-bed-probe-footprint)
+confirmed a single connected high spot on each surface. Both projected
+areas stayed within 0.001 mm² of the reference. No service replay.
