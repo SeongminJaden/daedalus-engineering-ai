@@ -6430,7 +6430,10 @@ next to the GLB. From that directory run the [standard library verifier](../../s
 Until corrected, expand positions in traversal order as in the control.
 One SaaS Converter report appeared as New with the GLB, ZIP and verifier
 attached. Retest on a fix or request. Require both ordered paths to
-match their corresponding sources.
+match their corresponding sources. The repository verifier additionally
+returns a nonzero exit status for missing, repeated or reordered paths.
+It compares six points per line rounded to 0.0001 mm and ignores object
+names. The archived OBJ fails. Correcting only its line indices passes.
 
 - GLB SHA-256 `c4447a6878f00e6522fd3ee54b4903b9156ce5d04b2bc061496661cf2ccd8364`
 - ZIP SHA-256 `b31b7e9f3dcb48eb5ab244da75875bbff5da720ff3a6daa05e3339ae799cc511`
