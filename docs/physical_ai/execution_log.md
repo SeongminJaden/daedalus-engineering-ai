@@ -26437,3 +26437,9 @@ passed. Submitted the archive and local correction for review.
 [WEB USDZ](web-report-index.md#automotive-clearcoat-panels) retained
 both clearcoat roughness values. Removing the coating locally brought
 the panel centres within 0.001 linear red units. No issue filed.
+
+### 2027-01-01 — Scaled workcell registration
+
+[All 147 objects](web-report-index.md#scaled-fixture-across-both-deliveries)
+retained triangle order across the GLB and both WEB archives. Maximum
+source displacement stayed below 0.5 µm in each export. No issue filed.

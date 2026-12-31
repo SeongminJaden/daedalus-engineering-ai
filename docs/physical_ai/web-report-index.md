@@ -5637,6 +5637,25 @@ Dropping shear in the local control changes the result by up to
 259.807 µm. This comparison covers one static bore. The converter
 explicitly excludes skinning and animation from USDZ.
 
+### Scaled fixture across both deliveries
+
+On January 1, 2027, we extended the static comparison to all 147
+objects. Match each GLB node to its OBJ object and remove hyphens
+only when matching the USD parent name. Require a one-to-one match.
+Subtract the preceding OBJ vertex count and convert indices to zero
+base. All 392,202 ordered triangle triples agreed across the three
+files. Transform USD points with the composed local-to-world matrix
+before comparing the 196,468 corresponding positions in metres.
+
+| Pair | Largest Euclidean displacement (µm) | Component |
+| --- | ---: | --- |
+| GLB and OBJ | 0.08279 | bushing-3-7 |
+| GLB and USDZ | 0.48262 | cable-0 |
+| OBJ and USDZ | 0.52507 | cable-3 |
+
+The largest USDZ displacement occurred outside the rotated bushing.
+These measurements cover the static pose and exclude animation.
+
 ### Broad-phase overlap at bushing 37
 
 A 4 mm cube centred at (870, 766, −660) mm overlaps the world-aligned
