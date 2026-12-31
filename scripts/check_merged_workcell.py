@@ -82,6 +82,10 @@ def check(path):
                                        process=False, skip_materials=True)
     else:
         scene = trimesh.load_scene(io.BytesIO(blob), file_type='glb', process=False)
+    # A different job or unit system can otherwise look like 36 missing bores.
+    expected = np.array([[-.080, 0, -.840], [1.240, .826, .120]])
+    if scene.bounds is None or not np.allclose(scene.bounds, expected, atol=.001, rtol=0):
+        raise ValueError(f'Check workcell identity, units and registration: {scene.bounds}')
     mesh = scene.to_mesh()
     return dict(sha256=digest(blob), source_axes=[r['name'] for r in ref['bushings']],
                 nominal_clearance_um=section(mesh, centers.round(3)),

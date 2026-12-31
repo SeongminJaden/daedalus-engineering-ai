@@ -173,6 +173,14 @@ source and output separately. Stop at the first sign reversal,
 merged cable pair or missing marker and isolate the affected part.
 If the export merges parts, use the [unnamed section check](web-report-index.md#unnamed-workcell-sections) on a registered GLB. Keep unresolved sections separate from measured interference. Check the [tray seam baseline](web-report-index.md#tray-seams-before-desktop-compression) before attributing four-face edges to compression. This Desktop comparison is pending.
 
+Record the Desktop job ID and hashes of the input and delivery together.
+The section checker stops if any world bound differs by more than 1 mm
+from the source envelope (−80, 0, −840) to (1240, 826, 120) mm. This
+coarse check rejected an unrelated Desktop conveyor that previously
+returned 36 unresolved sections. Both workcell revisions share the same
+bounds. Verify the input hash and landmark alignment independently before
+interpreting micrometre differences.
+
 #### Paired camera check
 
 Render the source and delivery with the [same oblique camera](web-report-index.md#high-detail-obj-marker-detection),

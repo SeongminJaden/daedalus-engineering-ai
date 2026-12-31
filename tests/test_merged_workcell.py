@@ -47,3 +47,14 @@ def test_crossing_or_enclosing_obstruction_is_unresolved(extents):
     assert section(trimesh.util.concatenate([ring, bar]), axis) == [None]
     bar.apply_translation([0, 0, extents[2] / 2 + .039])
     assert section(trimesh.util.concatenate([ring, bar]), axis) == section(ring, axis)
+
+
+@pytest.mark.parametrize("scale, shift", [(1000, 0), (1, .002)])
+def test_wrong_world_frame_stops_before_sectioning(tmp_path, scale, shift):
+    box = trimesh.creation.box([1.320, .826, .960])
+    box.apply_translation([.580 + shift, .413, -.360])
+    box.apply_scale(scale)
+    candidate = tmp_path / "candidate.low.glb"
+    box.export(candidate)
+    with pytest.raises(ValueError, match="units and registration"):
+        check(candidate)
