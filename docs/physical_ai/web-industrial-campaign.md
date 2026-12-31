@@ -31,6 +31,9 @@ starting January 1, 2027 at 00:00 KST. Confirm availability and
 pricing in the workspace before resuming. The notice names only the
 Optimizer tab. Check other tools independently.
 
+Hold Meshy Print Analyze at the [file transfer consent step](execution_log.md#2026-12-31--mirrored-jaw-print-analysis).
+Keep the browser-local Greneta converter available independently.
+
 1. The [platform labels](web-report-index.md#historical-platform-labels)
    for WEB 346, 348 and 400 now agree. Keep the existing inquiry open
    for an organizer reply. No scoring change has been confirmed.

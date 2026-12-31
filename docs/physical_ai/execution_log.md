@@ -26301,3 +26301,16 @@ of format support.
 The [WEB USDZ](web-report-index.md#usdz-control-without-vertex-colors)
 retained the checker and the 0.4 multiplier. The existing heat sink
 report remains specific to vertex colors. No additional report.
+
+### 2026-12-31 — Mirrored jaw print analysis
+
+WEB Post process → Analyze → Check Free, wall thickness off, requested
+separate permission to send files to Meshy. Cancelled. The interface
+confirmed no transfer to Meshy. There is no print result.
+
+The [source](../../scripts/prepare_mirrored_jaws.py) uses one mesh
+with two placements of opposite handedness. Its SHA-256 is
+`6df45411cd9848b758c650ded6eb45c8f77214b33a0d99ae67509a3b070e74ac`.
+Both the instanced and baked local controls give 7,440 mm³ to the
+nearest mm³, matching 2 × 12 × (6 × 30 + 13 × 10). Compare against
+this total only if the transfer is authorized.
