@@ -26351,3 +26351,9 @@ control for future geometry changes. Desktop remains untested for this case.
 Checked [36 rib centres](web-report-index.md#rib-registration-on-the-archived-pads)
 on the archived USDZ. The signs exclude a half-period shift at the
 sampled locations. Keep this with the existing normal strength report.
+
+### 2027-01-01 — Inspection jig revision
+
+[WEB USDZ](web-report-index.md#usdz-jig-revision-selection) exposed only
+the current 60 mm assembly. Both 10 mm pins retained positive clearance.
+Close this case pending a change to scene selection.

@@ -6570,3 +6570,20 @@ does not establish grasp stability. No issue filed.
 
 - GLB SHA-256 `5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6`
 - STL SHA-256 `b0d6e5c5e86345c18e33e739cc89b94704003a6f9151d47c413a5e01e8cd39da`
+
+### USDZ jig revision selection
+
+On January 1, 2027, WEB Converter (Greneta, Run Free, USDZ) processed
+the [two-scene GLB](#jig-revision-selection). OpenUSD traversal from
+the default prim with instance proxies exposed exactly two visible
+meshes under revisionB. Each had 1,024 faces and subdivision disabled.
+World bounds centred the bushings at 0 and 60 mm. The legacy bushing
+at 58 mm was absent from the composed assembly.
+
+For each bore, the minimum distance from its axis to the 128 polygon
+edges exceeded the 5 mm pin radius by 0.098464 mm. A local 2 mm pin
+offset produced 1.900933 mm interference. The fit decision agrees
+with the OBJ control. This checks the default assembly only. No issue filed.
+
+- GLB SHA-256 `b36c88a7c5f80dd91e027fd0e5946032cdf81578b252f64448faed91bb13feca`
+- USDZ SHA-256 `7c5dab2e271b8b0ba2017ac5d45181b2d0529918b861d9dac86103ce38a71113`
