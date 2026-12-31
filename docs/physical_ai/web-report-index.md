@@ -6016,3 +6016,21 @@ matching newmtl. These counts describe dependencies that the exporters
 actually wrote. The [missing bin display](#warehouse-qr-display-omitted-from-usdz)
 illustrates the limit of this test. Its remaining assets all resolve,
 even though one source mesh is absent.
+
+## Closed gripper reflection in USDZ
+
+On December 31, WEB Converter (Greneta, Run Free, USDZ) converted the
+[registered mirrored GLB](#mirrored-gripper-stl). Source validation
+returned zero errors and warnings. The download passed usdchecker.
+SHA-256 `09485a579802269868b7a8f11c95d3b4fe7a5429d1a4072bd05105459dc7d640`.
+
+Inspect the flattened stage with usdcat. The parent is identity. In mm,
+the left child maps x to x − 25 and the right maps x to 25 − x. Both
+use the default right-handed local orientation. Baking the right
+transform without reversing triangle order gives −3719.999944 mm³.
+Swapping the last two indices on the reflected side restores positive
+volume. Summed triangle determinants divided by six and Trimesh both
+gave +3719.999944 mm³ per jaw, matching the baked GLB control.
+The contact faces at X = ±15 mm have inward area vectors of magnitude
+120 mm² to six significant figures. The stored transform accounts for
+the sign change. No exporter issue was filed.

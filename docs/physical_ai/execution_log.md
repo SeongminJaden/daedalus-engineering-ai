@@ -26202,3 +26202,9 @@ run is warranted without a relevant exporter change.
 found no broken file references across 30 WEB USDZ and 22 OBJ packages.
 The missing display remains a separate source coverage failure. No
 additional submission.
+
+### 2026-12-31 — Reflected solid in USDZ
+
+The [closed gripper](web-report-index.md#closed-gripper-reflection-in-usdz)
+matched the baked reference after accounting for the reflection when
+flattening. Both pads face the 30 mm opening. No repeat needed.
