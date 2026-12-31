@@ -26406,3 +26406,9 @@ Await review before repeating the conversion.
 [Separate rotation and translation overrides](web-report-index.md#riser-direction-in-usdz)
 showed that correcting direction alone can leave a shifted shaft.
 Added mask agreement to the retest criteria. No repeat conversion or report.
+
+### 2027-01-01 — Station indicator colour
+
+[WEB USDZ](web-report-index.md#station-diffuse-uv-selection-in-usdz)
+preserved both green indicators. The wrong UV set changed the left
+indicator to amber only in a local control. Close this comparison.

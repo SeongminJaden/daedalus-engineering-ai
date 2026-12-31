@@ -6717,3 +6717,20 @@ Pillow and Apple usdrecord. The top row shows the delivered stage.
 
 - GLB SHA-256 `c43a32e05061549a2066c3db269ccbe28b666bee26f5d76b631bbd16341e4bdd`
 - USDZ SHA-256 `17c04355a26dfcb25a958c0b4c327b2caa7a71c9c5763226a1de1bf45f061da6`
+
+### Station diffuse UV selection in USDZ
+
+January 1, 2027. WEB Converter, Greneta, Run Free, USDZ. The
+[diffuse input](#station-diffuse-uv-selection) passed GLB validation.
+The returned package passed usdchecker. The diffuse readers chose
+`st1` on Material_35 and `st` on Material_36. Both mapped the centre
+to (0.75, 0.5).
+
+Using the [lamp camera](#station-lamps-001) in Storm, the centre RGB
+was (25, 252, 25) on both signs. Their 160 × 160 crops agreed at all
+pixels on whether green exceeded red. Setting only the first diffuse
+reader to `st` in a temporary session layer changed its centre to
+(252, 153, 25) and produced 12,592 disagreements. The reference
+remained green. No issue filed.
+
+USDZ SHA-256 `c8ef140a8e12abd22160b1354d607daa9834f192245d341199c7a7ce88fa86c0`.
