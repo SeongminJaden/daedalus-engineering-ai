@@ -26075,3 +26075,9 @@ clearance decisions. Four source and clearance tests passed.
 The [USDZ texture transform](web-report-index.md#flow-atlas-in-usdz)
 and baked UV control selected the same right-facing arrow. The source
 test passed. No additional report filed.
+
+### 2026-12-31 — Chain assembly in USDZ
+
+The [USDZ pull check](web-report-index.md#chain-travel-after-static-conversion)
+retained eleven linked neighbours and the source travel of 4.400027 mm
+under fixed orientation. No issue filed.

@@ -5116,6 +5116,17 @@ within 0.000001 mm. Independent surface distances at the accumulated
 offsets were at most 0.000001 mm. This measures rigid travel with fixed
 orientations and excludes tension and compliance.
 
+On December 31, WEB Converter (Greneta, Run Free) returned a 4,339,155-byte
+USDZ for the [same GLB](#interlocked-chain-stl). SHA-256
+`f00f34646677f64a6b69729704a9cb1d6c6efb17073146ffca28318c2b3835db`.
+Flatten the stage in metres, weld exact duplicates per ring and sort by
+minimum X. All twelve closed rings retained their unordered face triples
+under bijective nearest-vertex matching. Maximum displacement was under
+0.060 µm. The [tube bound](../../scripts/check_chain_links.py) exceeded
+0.3896 mm over 66 pairs. Direct triangle distances placed the narrowest
+gap at rings 9 and 10 (0.399750 mm). Repeating the constrained pull
+gave 4.400027 mm, matching the source to six decimal places.
+
 ## Through-bores in a closed robot flange
 
 30 December 2026 KST. WEB Post process → Analyze → Meshy AI → Check
