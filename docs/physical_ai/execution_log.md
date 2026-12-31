@@ -26130,3 +26130,9 @@ Two tests passed, including the coarse chord control.
 Five local visibility overrides on the [archived fuse bank](web-report-index.md#fuse-addresses-in-usdz)
 changed exactly the projected pixels for the requested components.
 No additional service run or report was needed.
+
+### 2026-12-31 — Guarded rotary indexer
+
+The [static USDZ assembly](web-report-index.md#guarded-indexer-in-usdz)
+preserved the parent and child placement and initial guard clearance.
+Two guard tests passed. Only the nominal GLB was converted.

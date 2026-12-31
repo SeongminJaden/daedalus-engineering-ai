@@ -5817,3 +5817,27 @@ Run `python -m scripts.web_fillet_plate fillet-plate-001.stl`.
 Both profiles remained within the 1 µm screening threshold. The
 submicrometre deviations were already present in the tessellation.
 This comparison covers the central section only. No issue filed.
+
+## Guarded indexer in USDZ
+
+On December 31, WEB Converter (Greneta, Run Free) warned that USDZ
+retains only the current pose. The [guarded workcell](../../scripts/web_indexer_guard_clearance.py)
+passed GLB validation with no errors or warnings.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| GLB | 3,367,708 | `9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831` |
+| USDZ | 37,538,569 | `bd45aae8821a49181268ffb6502161d44610579bb07014ca7ddfe34e48192f97` |
+
+Compose the witness translation (50, 12, 0) mm with its parent drive
+translation (1420, 750, −360) mm. The resulting centre matches the
+initial GLB pose. Its Y range overlaps the fixed guard by 18 mm.
+The nearest guard corner in XZ is (1449, −412.5) mm. Subtracting the
+8 mm nominal cylinder radius from the planar distance gives 48.54423 mm
+in both files. Moving only the guard by +2 mm along Z locally gave
+46.69232 mm, outside the 0.1 mm comparison threshold.
+
+The [triangle distance calculation](../../scripts/measure_chain_clearance.py)
+gave 48.544923 mm in both meshes, rounded. The small difference from
+the cylinder measurement was already present in the faceted source.
+No moving clearance or playback timing was inferred. No issue filed.
