@@ -26810,3 +26810,10 @@ service operation or defect report.
 The [WEB USDZ delivery](web-report-index.md#coupon-sorting-in-usdz)
 preserved all six paint samples and both bore positions. A local UV
 reflection changed all six samples. No report filed.
+
+### 2027-01-01 — Camera input order before Desktop verification
+
+The [frame preflight](app-field-study.md#paired-camera-check) distinguished
+the archived WEB detection, the local UV control miss and the excluded
+view when the failed control became the source. Desktop output remains
+pending.

@@ -209,8 +209,18 @@ existing identity and ordered corner metrics. Run it from the repository
 root with the beta environment and OpenCV overlay.
 
 ```sh
-uv run --python .venv/bin/python --with opencv-python-headless==4.11.0.86 python -m scripts.check_workcell_frames source.png delivery.png
+source_frame=artifacts/beta/app-cell-reference-002/checked/cell.png
+uv run --python .venv/bin/python --with opencv-python-headless==4.11.0.86 python -m scripts.check_workcell_frames "$source_frame" delivery.png
 ```
+
+These paths refer to local renders. Replace `delivery.png` with the
+matched Desktop frame once available. For a preflight check, use the
+archived WEB render at `artifacts/beta/web-cell-camera-002/cell.png`
+as the second argument. It returns one retained ID and zero centre
+shift. The uncorrected `artifacts/beta/app-cell-reference-002/cell.png`
+returns one miss in the same position. Both checks use the corrected
+source in `checked/`. Using the uncorrected frame as the source would
+exclude the view from evaluation.
 
 Only a unique source detection of ID 17 qualifies for comparison.
 A missing dependency or unreadable frame leaves the test unverified.
