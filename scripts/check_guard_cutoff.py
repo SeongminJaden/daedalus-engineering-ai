@@ -21,6 +21,24 @@ def source():
     return encode(doc, binary)
 
 
+def verify_samples(delivery, control):
+    """Require the archived defect and its isolated correction at the eight band centres."""
+    if delivery.shape != (2, 4, 3) or control.shape != delivery.shape:
+        raise ValueError('Expected two rows of four RGB samples')
+    changed = np.any(delivery != control, axis=2)
+    if not changed[1, 0] or changed.sum() != 1:
+        raise ValueError('Only the lower-left sample should change')
+    grey = delivery[1, 0]
+    if np.ptp(grey) > 2 or grey.max() >= 80:
+        raise ValueError('Expected dark grey on the delivered zero-alpha band')
+    red, green, blue = control.transpose(2, 0, 1)
+    if not ((blue[0, :2] > green[0, :2]) & (green[0, :2] > red[0, :2])).all():
+        raise ValueError('Expected blue backing in the first two upper bands')
+    orange = (red > green) & (green > blue)
+    if not (orange[0, 2:].all() and orange[1].all()):
+        raise ValueError('Expected orange on every remaining control band')
+
+
 def replay(archive, out):
     if hashlib.sha256(archive.read_bytes()).hexdigest() != '587d5e8ee464f82b56490f23379307dd7b0769a24035b22b0352c551cd9fc795':
         raise ValueError('Inspect material paths before replaying a different delivery')
@@ -48,14 +66,20 @@ def Camera "Probe" {
     }
 }
 """
+    samples = []
     for label, edit in [('delivery', ''), ('control', change)]:
         layer = out / (label + '.usda')
         frame = out / (label + '.png')
         layer.write_text(camera + edit)
         subprocess.run(['usdrecord', '-r', 'Storm', '--sessionLayer', layer,
                         '--camera', '/Probe', '-w', '640', archive, frame], check=True, timeout=20)
-        rgb = np.array(Image.open(frame).convert('RGB'))[80::160, 80::160]
+        with Image.open(frame) as image:
+            if image.size != (640, 320):
+                raise ValueError('Unexpected Storm frame size')
+            rgb = np.array(image.convert('RGB'))[80::160, 80::160]
+        samples.append(rgb)
         print(label, rgb.tolist())
+    verify_samples(*samples)
 
 
 if __name__ == '__main__':

@@ -22,6 +22,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Zero cutoff guard](#zero-cutoff-guard-colour) | A fully visible band turns grey when the source texel has zero alpha | On a fresh export require four orange lower bands and two blue then two orange upper bands without overrides. |
 | [Guard BLEND](#continuous-guard-opacity-in-obj) | Three.js r187 applies the same opacity through diffuse and dissolve maps | At column 96 check opacity 0.627451 and 0.439216 on the two strips without reader edits. |
 | [Cable routes in USDZ](#cable-routes-in-usdz) | Both route transforms are empty | Check for two ordered lines or a warning that lines are omitted. |
 | [Solar row](#solar-row-connectivity-in-stl) | Zero-area strip connectors link 24 panels | Check vertex connectivity against the list and the 23 gaps after filtering. |

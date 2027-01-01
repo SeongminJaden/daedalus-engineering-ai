@@ -27090,3 +27090,11 @@ Submitted one manual WEB Converter report with the synthetic GLB, the
 two hashes linked in the evidence index and the replay script. The
 issue list showed New. This concerns RGB loss at zero alpha, separate
 from the earlier material multiplier report.
+
+### 2027-01-02 — Guard replay regression
+
+The [archived replay](web-report-index.md#zero-cutoff-guard-colour)
+now checks the eight sample colours and rejects an ineffective override.
+Storm reproduced the isolated change. Three focused tests passed.
+A future corrected export should pass the visual criterion without an
+override and must be assessed separately from this pinned reproduction.
