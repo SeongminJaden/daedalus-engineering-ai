@@ -26956,3 +26956,9 @@ contents left 67 packages. All visual bindings resolved. No new issue.
 [Six OBJ sections](web-report-index.md#conveyor-diverter-in-obj)
 matched the baked gate and the source joint calculation. The existing
 Editor report remains separate. No new issue filed.
+
+### 2027-01-02 — Leaf probe gauge transition
+
+The [WEB OBJ sections](web-report-index.md#leaf-probe-contact-in-obj)
+matched the predicted contact location for a 1.70 mm gauge in both
+the weighted and baked strips. No issue filed.

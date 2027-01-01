@@ -8028,6 +8028,23 @@ by less than 2 × 10⁻⁸. These checks cover the default pose only.
 
 USDZ SHA-256 `77b885ac3eca02a123a2bb327752895b7a390d5d046f7dbb37b88573c29c2326`.
 
+### Leaf probe contact in OBJ
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) retained the
+[sparse morph](#leaf-probe-with-sparse-morph-deltas) at its default
+weight. The 2 mm gauge interferes throughout the strip and stop overlap
+at Z = 18 to 25 mm. A 1.70 mm gauge puts the transition inside that span.
+
+Section the assembled OBJ at X = −12 and +12 mm. Sort the four Y
+intersections at each Z and subtract the stop top and gauge thickness
+from the strip underside. Both lanes gave +0.0932 mm at Z = 18.1 mm
+and −0.0972 mm at Z = 24.9 mm. Brent’s method located zero clearance
+at Z = 21.4286 mm in each section. The source prediction follows from
+3 − 1.4(Z + 25)/50 = 1.70 in millimetres. This comparison assumes a
+rigid gauge and the prescribed geometry without contact deformation.
+
+OBJ ZIP SHA-256 `9bd1a840af96177a9f105641eb8f0a7a894645f7b616c36d42a7e368e9220fb4`.
+
 ### Hollow block cutaway visibility
 
 A January 1 local replay of [WEB 386](hollow-block-web-386.json)
