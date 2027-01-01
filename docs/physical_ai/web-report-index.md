@@ -4336,6 +4336,32 @@ distinguishes a single placement from the mesh shared by 24 wafers.
 Both profiles returned on Show. Perspective obscured gaps toward the
 ends of the stack, so the preview cannot verify the blade margins.
 
+### Wafer fork insertion in STL
+
+On January 1, WEB Converter (Greneta, Run Free) exported the same
+25 wafers to STL. Map STL coordinates to (X, Z, −Y) in millimetres.
+Grouping by the nearest 10 mm centre height recovered 24,576 triangles
+per wafer in the GLB, archived OBJ and STL.
+
+Sweep two rigid 10 mm wide, 8.8 mm thick tines along Z at Y = 115 mm.
+For inner gap g, clip wafer 12 triangles to g/2 ≤ |X| ≤ g/2 + 10 mm.
+Take the minimum Y over retained vertices and edge crossings with the
+strip boundaries, then subtract the fork top at 119.4 mm. Both tines
+gave the same signed upper margin. Positive values indicate clearance.
+
+| Inner gap (mm) | GLB (µm) | OBJ (µm) | STL (µm) |
+| --- | --- | --- | --- |
+| 115 | −0.694 | −0.692 | −0.693 |
+| 117 | +0.625 | +0.626 | +0.626 |
+
+The [smooth profile](web-industrial-campaign.md#wafer-transfer-under-local-bow)
+predicts contact at g = 2 × 150 × √(0.0375/0.25) = 116.190 mm.
+Between flat wafers 10 and 11 at Y = 105 mm, both margins were
+0.2125 mm to four decimal places. The submicrometre margins above
+exclude positioning error, flexure and manufacturing variation.
+
+STL SHA-256 `75d2d4c53dda61c4ac510672c64d5e036021bd6d97e8bfcbbe1c2bcc77535a33`.
+
 ## station-lamps-001
 
 On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to USDZ)

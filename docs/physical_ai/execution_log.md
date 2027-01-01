@@ -26741,3 +26741,9 @@ face normals by up to 10.790°. No duplicate smoothing report filed.
 A [local line scan](web-report-index.md#sampling-phase-control-for-the-optical-scale)
 at half-texel offset lost the source stripes. A finer scan recovered
 them on the source and OBJ only. Keep the existing USDZ report open.
+
+### 2027-01-01 — Wafer fork insertion
+
+The [STL stack](web-report-index.md#wafer-fork-insertion-in-stl) matched
+the GLB and OBJ in a rigid fork sweep. The bowed wafer blocked the
+115 mm gap and cleared the 117 mm gap. No discrepancy to report.
