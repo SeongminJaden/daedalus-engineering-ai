@@ -27112,3 +27112,10 @@ The [WEB USDZ](web-report-index.md#probe-sample-membership-in-usdz)
 retained the table but omitted all four accepted probe points. A local
 session layer restored both sets. Grouped with the existing non-triangle
 omission evidence to avoid a duplicate report.
+
+### 2027-01-02 — Conveyor WEB USDZ sections
+
+The [WEB conversion](web-report-index.md#conveyor-web-usdz-sections)
+preserved the eight roller spans at both ends and the centre of the
+Desktop reference fixture. No issue filed. Keep this as a geometry
+control for future changes to the converter.

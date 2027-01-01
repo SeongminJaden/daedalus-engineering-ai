@@ -8965,3 +8965,24 @@ world Y bound from 0 to 10.5 mm. The local width is a visualization choice.
 Track both point rows alongside the [missing cable paths](#cable-routes-in-usdz)
 when testing support for non-triangle primitives. The OBJ failure instead
 included two unselected positions.
+
+### Conveyor WEB USDZ sections
+
+On 2027-01-02 KST, WEB Converter → Greneta → USDZ (Run Free) converted
+`conveyor-8.glb` from [the synthetic workcell archive](app-workcell-001.zip).
+The 49,327-byte output passed `usdchecker` and retained all 768 triangles
+across eight meshes. SHA-256 digests follow in input and output order.
+
+```text
+92087092b75babef14d7ab4745a5dd9b4e58962be078c0b73af1c212fbd516d3
+b07d7d53a80445578ee2b00af4570483c198c37cb2f524cafab388b11330368d
+```
+
+Apply each mesh's OpenUSD world transform (Y up, metres), intersect its
+triangles with planes at Y = 50, 200 and 350 mm using Trimesh, then sort
+the X intervals by left edge. All 48 endpoints matched the
+[GLB reference](../../scripts/compare_app_conveyor_sections.py) exactly
+at the sampled planes. The 21 projected gaps measured 9.99999–10.00002 mm.
+The [Desktop low-detail GLB](app-field-study.md#conveyor) measured
+9.99999–10.00008 mm on the same sections. This comparison covers visual
+geometry only. Neither collision clearance nor roller motion was tested.
