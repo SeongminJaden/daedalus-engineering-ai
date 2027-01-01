@@ -26654,3 +26654,9 @@ WEB Converter preserved [both gauge slots](web-report-index.md#rail-gauge-with-q
 after flattening the packed and float rows. All four blocks remained
 closed. The clearance agrees with USDZ to the nearest micrometre.
 Close this comparison without a report.
+
+### 2027-01-01 — Workcell target in OBJ
+
+The [WEB OBJ workcell](web-report-index.md#lossless-webp-on-the-workcell-registration-target)
+retained the tag orientation and ID 17. A vertical reflection prevented
+detection in the local control. No follow-up is needed for this export.

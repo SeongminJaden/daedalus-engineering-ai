@@ -7145,6 +7145,18 @@ No new camera render was measured. Revisit only after a codec change.
 | workcell-webp-001 | `4ad651b09ab843e755c288ac4710e2c38609ef186fb8f103715d38e2759ad010` | `609fb17df3d13e8a4fba7ce89a467c854ac076fcf39fb8c65f2264520747a693` |
 | workcell-webp-tag-001 | `7669007c0ef2163f37941f2bc46a2111f4a95fdd9a01d8f64a5c5a0ee4460210` | `ced86bbf3d190358e1343b9bccd9ed6dc683804f2e2368cdbef44adacb7abd9a` |
 
+The separate Greneta OBJ route (Run Free, January 1) retained 147
+objects and 392,202 triangles. On the 100 mm tag at Y = 750.1 mm,
+the edge at Z = −570 mm maps to OBJ V = 0 and the edge at −670 mm
+maps to V = 1. U increases with X from 1,050 to 1,150 mm. Both faces
+point along +Y. Following `tag17` → `material_2` → `map_Kd` yielded a
+PNG identical to the source WebP across all 25,600 grayscale samples.
+OpenCV 4.11 recovered ID 17 with the same ordered corners. As a negative
+control, vertically reflecting that PNG prevented detection. This tests
+texture orientation and binding without estimating camera pose.
+
+OBJ ZIP SHA-256 `0f1b1a654751f84e2639c836049c0cd54da13d7982bff4cc511fd07db171328b`.
+
 ### Independent UV sets for colour and relief
 
 On January 1 KST, WEB Converter → Greneta → USDZ → Run Free preserved
