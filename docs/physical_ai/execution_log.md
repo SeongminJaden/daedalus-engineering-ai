@@ -26759,3 +26759,9 @@ frustum testing. No discrepancy to report.
 The [WEB STL workcell](web-report-index.md#thread-clearance-without-stl-part-names)
 retained all 768 sampled clearance signs. A local phase shift exposed
 57 interferences without relying on part labels. No report filed.
+
+### 2027-01-01 — Automotive flange handoff
+
+[WEB OBJ material lookup](web-report-index.md#painted-flange-obj-material-lookup)
+preserved both face assignments and the diffuse texture across filenames
+with spaces in Trimesh. No new issue filed.

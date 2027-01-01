@@ -7798,3 +7798,25 @@ The delivered STL retained that corner. No issue filed.
 
 GLB SHA-256 `1ed83ab7d50785b9c35455dab556fa0d6f0fafb4d10afd99b455df26948a74ce`.
 STL SHA-256 `1865ce7e967ad9fc9ed9b696a3ca4f1a359ec64b835a6e9471a5f0fb031f4409`.
+
+## Painted flange OBJ material lookup
+
+On 1 January 2027, WEB Converter (Greneta, OBJ) processed
+`Painted weld flange.glb` from [the flange generator](../../scripts/web_weld_flange.py)
+with `build(compact_back=True)`. Removing unused shell vertices avoided
+527 zero-normal errors in the archived source. Validation gave zero errors
+and one warning for generated tangents.
+
+After extraction, Trimesh 5.2.2 loaded the OBJ without path edits.
+The material library and both PNG paths contained spaces. Of 3,280 faces,
+1,348 resolved to `Painted flange` and 1,932 to `Bare edges and back`,
+matching the GLB. The 1024 × 512 diffuse image retained every RGB sample
+including the six weld rings. Matching all 819 painted vertices by position
+rounded to six decimals in metres gave a maximum UV component difference
+below 0.00000051. This checks diffuse lookup only. The previously reported
+normal map interpretation remains separate.
+
+| File | SHA-256 |
+| --- | --- |
+| Painted weld flange.glb | `8a5d1e8b041a75ddc18f8876b1cef28a638d4fa36464c1efc7835e627558e8b4` |
+| Painted weld flange.zip | `0f3c1e7bd80c19465bc7c222fe6055c192d46cb4e7f4a65d660db02173eb74fb` |
