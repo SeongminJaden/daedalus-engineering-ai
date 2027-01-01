@@ -8058,3 +8058,21 @@ With it both files loaded 50,709 positions and 101,434 triangles. The
 local result isolates a loader configuration that reproduces the error.
 The service implementation remains unverified. The manual report appeared
 as New with both inputs and the earlier control STL selected for submission.
+
+## Louver yaw in USDZ
+
+On January 1, 2027, WEB Converter (Greneta, Run Free, USDZ) processed
+the original [eight-blade louver](louver-web-350.json). Source SHA-256
+`c17d9c67f3128cda63bfd517eb8cbde3cb330c5d18d85557ce0c054466e6977b`.
+The 14,793-byte USDZ passed usdchecker. Its SHA-256 was
+`45c0bd5aa92db48001ba578266eef793e8c904023dec8238e5500b5c950c04b2`.
+
+OpenUSD returned one metre per unit. Applying the composed transforms
+gave eight closed solids with 96 triangles in total. Each opening was
+within 0.000003 mm of 10 mm. Clip faces at Z = ±40 mm and apply the
+[yaw check](../../scripts/louver_yaw.py) at each nominal slot centre.
+The 9.5 mm gauge first contacted a blade between 0.0716182° and
+0.0716187° in both files. All seven paths cleared at 0.06° and none
+cleared at 0.08°. For ideal rectangular blades and a pivot at Y = 0,
+the one-sided margin in mm is 5 cos θ − 200 sin |θ| − 4.75. This gives
++0.04056 mm and −0.02926 mm respectively. The test assumes rigid blades.

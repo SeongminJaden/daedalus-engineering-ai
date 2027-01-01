@@ -26831,3 +26831,9 @@ showed 42,654 pixels at or above a 20-level difference under frontal
 light and 16 under grazing light. The unlit and flat controls matched
 throughout. Keep both light directions for a future fix check. No new
 conversion or report.
+
+### 2027-01-01 — Eight-blade louver
+
+[WEB USDZ](web-report-index.md#louver-yaw-in-usdz) preserved all seven
+gauge decisions at both yaw angles. This conversion used the original
+GLB independently of Optimizer job 350. No issue filed.
