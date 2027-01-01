@@ -8265,7 +8265,7 @@ zero errors and warnings. The delivery passed usdchecker.
 To reconstruct the input, parse the output of
 [build](../../scripts/web_dielectric_carousel.py), replace extensionsUsed
 with a list containing only KHR_materials_specular and remove the IOR
-extensions. Assign specularFactor 0 to low and 0.25 to reference under
+extensions. Assign specularFactor 0.0 to low and 0.25 to reference under
 KHR_materials_specular. Leave high without an extension. Re-encode with
 the unchanged binary chunk. The three dielectric surfaces share IOR 1.5,
 roughness 0.12 and metallic factor zero.
@@ -8282,6 +8282,22 @@ does not reproduce the full angular response.
 | Low | 0% | 3.270 | 1 | 0.078 |
 | Reference | 1% | 3.331 | 11/9 | 0.892 |
 | High | 4% | 3.331 | 1.5 | 3.331 |
+
+The [replay script](../../scripts/check_web_specular.py) reproduced the
+source bytes with Trimesh 5.2.2. The second command requires the archived
+export, usdcat, usdrecord with Storm and OpenCV with EXR support.
+Use a new output path for the first command.
+
+```sh
+python -m scripts.check_web_specular --write-glb specular-standards-001.glb
+python -m scripts.check_web_specular --usdz specular-standards-001.usdz
+```
+
+Reversing the outer indices in a second local layer gave 3.270, 0.892
+and 0.078. The brightest patch changed sides while the middle patch
+stayed fixed. On the delivered stage the range was 1.84% of the
+middle patch intensity. The replay checks for a spread below 2%
+on this archive only.
 
 These values describe a simulated inspection. Retain the GLB for
 specular calibration pending clarification. A manual support inquiry

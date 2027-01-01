@@ -26893,3 +26893,10 @@ The [WEB USDZ export](web-report-index.md#specular-calibration-in-usdz)
 lost the three specular strengths. A local normal-incidence control
 restored the highlight ordering in Storm. Verified the support inquiry
 receipt. No physical measurement.
+
+### 2027-01-02 — Specular replay controls
+
+The [replay script](../../scripts/check_web_specular.py) regenerated the
+submitted source byte for byte and rejected the unrelated IOR export.
+Swapping the outer control indices reversed the highlight order in
+Storm. The archived WEB export and the existing inquiry remain unchanged.
