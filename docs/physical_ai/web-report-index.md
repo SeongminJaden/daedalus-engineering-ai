@@ -7264,3 +7264,32 @@ Restoring 0.5 leaves zero fully occluded hits in either view. These
 are local estimates on fixed source intersections, independent of USD
 rendering and sorting. This extends the [guard observation](#inspection-guard-alpha-factor)
 to BLEND without a cutoff. No duplicate report was submitted.
+
+### Bearing housing in STL
+
+On January 1 KST, WEB Converter (Greneta, STL, Run Free) exported
+a [synthetic flange](../../scripts/web_bearing_housing.py) with four bolt
+holes, a 5 mm root fillet and a shoulder at Z = 17 mm. The source GLB
+passed validation without errors or warnings. Both meshes enclosed
+a volume with 101,434 triangles and Euler characteristic −8.
+
+For a 62 mm ring, minimize the distance from the axis to each bore
+section segment and subtract 31 mm. Positive values indicate clearance.
+The last row shifts the housing by 20 µm along X.
+
+| Section | CAD gap (µm) | GLB (µm) | STL (µm) |
+| --- | ---: | ---: | ---: |
+| Stop, Z = 16.9 mm | −5000 | −5000.732 | −5000.732 |
+| Seat, Z = 17.1 mm | 15 | 14.127 | 14.127 |
+| Entrance, Z = 34.9 mm | 15 | 14.127 | 14.127 |
+| Offset seat, Z = 17.1 mm | −5 | −5.872 | −5.872 |
+
+The STL bounds were consistent with millimetres. For replay, load with
+Trimesh and map each STL point to (X, Z, −Y) / 1000 before calling
+`clearance`. The maximum nearest-vertex distance in either direction
+was 0.00268 µm. The sampled fit signs and stop survived. The offset
+control detected interference. These sections do not establish
+insertion forces or manufactured fit. No report was filed.
+
+GLB SHA-256 `d095dd3e9aca097e704dfcc5bb29d4a68bd9455d7a25a642626fdaa8432dce69`.
+STL SHA-256 `6918a2794e4c79f5ede57c9eb01ce0b8d0603cb5a8097820a84c3e82059d3716`.

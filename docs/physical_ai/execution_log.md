@@ -26569,3 +26569,10 @@ The [OBJ control](web-report-index.md#obj-fallback-for-korean-jaw-labels)
 preserved all four English and Korean jaw labels on the USDZ report
 input. Use face indices to recover the correct label at each position.
 Local importer keys alone misidentified the upper right jaw.
+
+### 2027-01-01 — Bearing housing
+
+The [STL comparison](web-report-index.md#bearing-housing-in-stl)
+preserved the seated ring clearance and shoulder interference.
+A 20 µm offset reversed the seat clearance in both meshes. Close
+this static check unless the converter changes.
