@@ -27025,3 +27025,9 @@ or service report was needed.
 The [USDZ solar rows](web-report-index.md#solar-row-usdz-inspection-rays)
 retained the known strip connectors. All 46 gap rays passed and 48
 panel rays hit. No duplicate report filed.
+
+### 2027-01-02 — Wet ramp OBJ
+
+Both [wheel tracks](web-report-index.md#wet-ramp-obj-wheel-tracks)
+preserved the 6% grade and diffuse registration. The two central gap
+rays missed as expected. No issue filed.

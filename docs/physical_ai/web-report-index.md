@@ -8724,3 +8724,22 @@ and X = 1.02i + 1.01 m at 23 gap centres, starting at i = 0.
 Ray–triangle intersections hit every panel and missed every gap.
 Adjacent panel edges measured 19.99855 to 20.00046 mm apart on X.
 The connectors affect connectivity without blocking these rays.
+
+### Wet ramp OBJ wheel tracks
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) processed the
+[wet ramp](#yard-ramp-001) with zero GLB validation errors or warnings.
+The 644,311-byte ZIP had SHA-256
+`31123a35e4ee997e034617ad81f1a8f8443af320976a6b5d9b205e4fbefef905`.
+
+Both lanes rise 120 mm over 2 m toward −Z. Three.js r187 OBJLoader
+and Raycaster confirmed the 6% grade independently of the corner
+coordinates. Cast downward from Y = 1 m along X = ±510 mm. Both
+tracks returned Y = 30 mm at Z = +500 mm and Y = 90 mm at Z = −500 mm
+to the nearest micrometre. Corresponding UVs were (0.5, 0.25) and
+(0.5, 0.75) within 0.000001. Both rays at X = 0 missed the lanes,
+consistent with the 20 mm central gap.
+
+Pillow decoded the shared diffuse PNG identically to both GLB base
+images. The OBJ package contains no roughness map. Use the USDZ
+comparison for wet and dry shading. Neither test measures traction.
