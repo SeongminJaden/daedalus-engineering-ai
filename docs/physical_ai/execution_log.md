@@ -26880,3 +26880,9 @@ the seat clearance in each export as in the source. No report filed.
 show why a vertical gauge can overstate local wall thickness. Both
 exports agreed with the analytic normal distance within 0.002 µm.
 No new conversion or issue submission.
+
+### 2027-01-02 — Label roll camera yaw
+
+[Seven views](web-report-index.md#label-roll-camera-yaw) agreed across
+the source and both exports. At −55° only one of three directional
+probes remained visible. No new conversion or issue submission.

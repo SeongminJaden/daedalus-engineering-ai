@@ -6084,6 +6084,33 @@ Of these, probe 19 sampled RGB (245, 245, 235) and probes 22 and 23
 sampled (190, 65, 210). All 32 sampled identities matched the source
 before lighting. This checks static registration only. No issue filed.
 
+### Label roll camera yaw
+
+On January 2 we replayed the archived 1 s pose with a 1280 × 720
+camera, 50° vertical field of view, target (1.55, 0.865, −0.20) m
+and up vector (0, 0, −1). For yaw θ, place the eye at
+(1.55 + 0.35 sin θ, 1.05, −0.20 + 0.35 cos θ) m.
+
+Match the 32 source probes to spool face indices. Recompute each
+triangle centroid in double precision from each file before casting
+a two-sided ray through the six fixture meshes. At −30°, aiming at
+the original rounded point instead put the first source hit 1.45 µm
+beyond probe 19, exceeding the 1 µm depth tolerance even on the GLB.
+
+| Yaw | Visible probes in GLB, OBJ and USDZ | Directional cues |
+| ---: | --- | --- |
+| −55° | 23–28 | 23 |
+| −30° | 19–30 | 19, 22, 23 |
+| −10° | 19–31 | 19, 22, 23 |
+| 0° | 18–29 | 19, 22, 23 |
+| +10° | 16–28 | 19, 22, 23 |
+| +30° | 17–27 | 19, 22, 23 |
+| +55° | 18–24 | 19, 22, 23 |
+
+At −55° the camera loses the off-white cue and one purple cue
+in all three files. The opposite view retains both colours.
+These are sampled sight lines, without texture filtering or lighting.
+
 ## Process elbow USDZ
 
 On December 31, WEB Converter (Greneta, Run Free) returned 1,882,134
