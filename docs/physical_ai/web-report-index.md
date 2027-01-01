@@ -8663,3 +8663,22 @@ The two materials can be configured independently by name. A global
 override introduces a false rear target on the control. These counts
 measure geometric picking only. Treat this as an OBJ interoperability
 constraint and keep the USDZ report separate.
+
+### Diaphragm OBJ seat clearance
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) exported the
+[indexed fan and triangle control](#indexed-diaphragm-fan) as a 2,717-byte
+ZIP with SHA-256 `b8af5dc4f4ef4bce00e54ef2d55be68ca13fc0aaa48ff603b742034e70fbeabe`.
+Each sheet retained 96 triangles with positive Z normals.
+
+Scale the OBJ by 1,000 to millimetres and separate sheets by the sign of
+the triangle centroid X coordinate. Lower a rigid plane from Z = 5 mm.
+Both sheets clear it by 0.1 mm after 0.9 mm of travel. First contact at
+1 mm occurs at (−27, 0, 4) and (33, 0, 4) mm.
+
+At Z = 3.9 mm, Trimesh mesh_plane returned 96 segments per sheet.
+Sum half the absolute XY determinant of each endpoint pair relative to
+the hub projection. Both sections enclosed 1.13016614 mm², within
+0.00000007 mm² of the regular polygon prediction
+48 × 24² × sin(π/48) × (0.1/4)². At Z = 4.1 mm neither sheet intersected
+the plane. This geometric overlap excludes compliance and sealing force.

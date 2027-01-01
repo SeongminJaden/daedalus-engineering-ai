@@ -27006,3 +27006,9 @@ intersection check recovered all 512 apertures. No issue filed.
 The [paired warning signs](web-report-index.md#yard-flag-obj-visibility)
 retained identical artwork. Only a selective material override restored
 the expected rear hit pattern in Three.js. No additional report filed.
+
+### 2027-01-02 — Diaphragm OBJ seat clearance
+
+The [WEB OBJ](web-report-index.md#diaphragm-obj-seat-clearance)
+preserved first contact and the projected overlap of both diaphragm
+representations. No issue filed.
