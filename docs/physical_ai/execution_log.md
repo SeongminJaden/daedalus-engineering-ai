@@ -26591,3 +26591,9 @@ their original results. No service defect or new submission.
 The [local disk filter](web-industrial-campaign.md#pallet-label-blur-tolerance)
 first produced a decoding error at radius 6 pixels with film and 7
 without film. The archived WEB result was unchanged. No new upload.
+
+### 2027-01-01 — Linear encoder scale
+
+The [WEB USDZ texture](web-report-index.md#optical-scale-texture-resampling)
+lost the fine optical track during conversion. The coarse control
+preserved all 1023 transitions. The Converter report appeared as New.

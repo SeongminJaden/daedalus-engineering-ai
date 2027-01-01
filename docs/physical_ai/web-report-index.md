@@ -7296,3 +7296,32 @@ insertion forces or manufactured fit. No report was filed.
 
 GLB SHA-256 `d095dd3e9aca097e704dfcc5bb29d4a68bd9455d7a25a642626fdaa8432dce69`.
 STL SHA-256 `6918a2794e4c79f5ede57c9eb01ce0b8d0603cb5a8097820a84c3e82059d3716`.
+
+### Optical scale texture resampling
+
+On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) on Chrome
+159.0.8154.113 and macOS 27.3 exported an 819.1 × 25.7 × 2 mm strip.
+The synthetic base colour PNG was 8191 × 257. Its two tracks alternate
+black and white every one and eight columns respectively. Both the
+GLB and USDZ passed format validation. The delivered diffuse texture
+was 4096 × 128. No resize notice was observed.
+
+Count adjacent changes in red ≥ threshold on each native row. For
+source row j use floor((j + 0.5) × 128 / 257) in the USDZ texture.
+An independent check sampled at all original texel centres using
+nearest neighbours and gave the same counts at threshold 128.
+
+| Stripe width | Source row | Source transitions | USDZ at 64 | USDZ at 128 | USDZ at 192 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.1 mm | 64 | 8190 | 2 | 1 | 0 |
+| 0.8 mm | 192 | 1023 | 1023 | 1023 | 1023 |
+
+A binary row with 4096 columns can contain at most 4095 changes.
+The fine track cannot survive at that width. This bound concerns
+stored samples before any camera or renderer. The internal resize
+policy remains unknown. Submitted the source, archive and independent
+Pillow reader requesting native resolution or a warning. The report
+appeared as New. Retest after a change to texture export or disclosure.
+
+GLB SHA-256 `874ece4e52f0ab48f4ce0710ac64ea7ac30e74beaa89a470c52a8d352aa7bec8`.
+USDZ SHA-256 `e7992a35053f136260469736cf07434926e76ca7cead5dea56eef3e38f041322`.
