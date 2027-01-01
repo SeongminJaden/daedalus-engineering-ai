@@ -3726,7 +3726,8 @@ vertices. All 9,840 indexed corner normals matched exactly in the raw
 accessors. The 435,916-byte control had zero validator errors and the
 same tangent warning. Its SHA-256 is
 `8a5d1e8b041a75ddc18f8876b1cef28a638d4fa36464c1efc7835e627558e8b4`.
-Only the original file was converted. The following replay uses that file.
+The USDZ replay uses the original file. The later
+[OBJ export](#painted-flange-obj-material-lookup) uses the compact control.
 
 Regenerate with `python -m scripts.web_weld_flange` and run
 `python -m pytest -q tests/test_web_weld_flange.py`. The [source tests](../../tests/test_web_weld_flange.py)
@@ -3751,6 +3752,27 @@ right dot product from the left under each unit light in tangent space.
 
 This calculation excludes albedo, camera exposure and renderer-specific
 tangent reconstruction. No physical weld or camera was measured.
+
+### Normal thickness across the stamped rib
+
+The generator offsets the back by 1.5 mm along Z. A probe normal to
+the sloped face sees a shorter path. On January 2 we compared both
+source GLBs with the archived USDZ and OBJ using the same three rays.
+
+At X = 1.75 mm, sample the top at Y = −30, −20.9 and −11.1 mm.
+Interpolate Z between adjacent profile rows. For slope m = ΔZ/ΔY,
+cast along normalized (0, m, −1) from 1 mm outside the top. Each ray
+intersected exactly two triangles. Both hits stayed in the same profile
+interval, so the analytic distance is 1.5 / √(1 + m²) mm.
+
+| Path (mm) | Analytic | Both GLBs | USDZ | OBJ |
+| --- | ---: | ---: | ---: | ---: |
+| Flat control | 1.500000 | 1.500000 | 1.500000 | 1.500000 |
+| Either flank | 1.191157 | 1.191157 | 1.191157 | 1.191155 |
+
+A synthetic 1.20 mm minimum would reject both flanks in every file.
+The shorter path originates in the source geometry. It provides no
+evidence of converter damage or actual thinning during forming.
 
 ### Vertical weld response in Storm
 

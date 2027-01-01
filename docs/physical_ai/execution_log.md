@@ -26873,3 +26873,10 @@ dissolve factors survived. Verified a New manual receipt.
 The [USDZ section test](web-report-index.md#bearing-housing-in-stl)
 completed the three-format comparison. A 20 µm lateral shift reversed
 the seat clearance in each export as in the source. No report filed.
+
+### 2027-01-02 — Stamped rib gauge
+
+[Archived flange sections](web-report-index.md#normal-thickness-across-the-stamped-rib)
+show why a vertical gauge can overstate local wall thickness. Both
+exports agreed with the analytic normal distance within 0.002 µm.
+No new conversion or issue submission.
