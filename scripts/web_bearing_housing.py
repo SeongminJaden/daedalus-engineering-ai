@@ -41,15 +41,16 @@ def clearance(mesh):
     for z in (16.9, 17.1, 34.9):
         edges = trimesh.intersections.mesh_plane(mesh, [0, 0, 1], [0, 0, z / 1000])
         xy = edges[:, :, :2] * 1000
-        xy = xy[(np.linalg.norm(xy, axis=2) < 34).all(axis=1)]
-        if not len(xy):
-            raise ValueError("Missing bore")
         a, b = xy.transpose(1, 0, 2)
         d = b - a
         keep = np.linalg.norm(d, axis=1) > 1e-9
         a, d = a[keep], d[keep]
         t = np.clip(-(a * d).sum(axis=1) / (d * d).sum(axis=1), 0, 1)
-        result.append((np.linalg.norm(a + t[:, None] * d, axis=1).min() - 31) * 1000)
+        # A long facet can cross the gauge with both ends outside the bore.
+        radius = np.linalg.norm(a + t[:, None] * d, axis=1).min(initial=np.inf)
+        if not radius < 34:
+            raise ValueError("Missing bore")
+        result.append((radius - 31) * 1000)
     return np.array(result)
 
 

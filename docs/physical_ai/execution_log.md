@@ -26576,3 +26576,12 @@ The [STL comparison](web-report-index.md#bearing-housing-in-stl)
 preserved the seated ring clearance and shoulder interference.
 A 20 µm offset reversed the seat clearance in both meshes. Close
 this static check unless the converter changes.
+
+### 2027-01-01 — Bearing gauge regression
+
+A local closed section with a chord spanning ±35° at radius 36 mm
+exposed an endpoint filter error. The checker reported +13.819 µm
+instead of −1510.526 µm. It now evaluates the nearest point on every
+nondegenerate segment before applying the bore radius limit. Both
+[archived meshes](web-report-index.md#bearing-housing-in-stl) retained
+their original results. No service defect or new submission.
