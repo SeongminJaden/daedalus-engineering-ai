@@ -7540,6 +7540,27 @@ USDZ texel. Retain the OBJ map when transferring this static scale.
 
 ZIP SHA-256 `d8b2358f55e691acb1ddeba28fc1e669129ee2f06c3648f69d4405d0d4a72322`.
 
+#### Sampling phase control for the optical scale
+
+A local line scan can miss the fine track even with the original map.
+Use the two rows above and linearly interpolate red bytes at horizontal
+pixel coordinate `x × width / 8191 − 0.5`. Start at x = 96.5 and end
+at 8095.5 in source texel units. Shift both endpoints by the indicated
+phase. Count changes across the threshold red ≥ 127.5.
+
+| Pitch (mm) | Phase (mm) | GLB and OBJ fine transitions | USDZ fine transitions |
+| --- | --- | --- | --- |
+| 0.10 | 0 | 7,999 | 0 |
+| 0.10 | 0.025 | 7,999 | 0 |
+| 0.10 | 0.05 | 0 | 0 |
+| 0.05 | 0.05 | 7,998 | 0 |
+
+At half a texel of offset and 0.10 mm pitch, all source samples were
+127.5. Halving the pitch restored full contrast on the GLB and OBJ.
+The archived USDZ fine track never exceeded 125 in this interior crop.
+All coarse tracks retained at least 999 transitions. Use the finer pitch
+when testing a fix. This numerical control excludes optics and lighting.
+
 ### Issue history visibility
 
 On January 1 KST, a new WEB submission displaced the oldest visible

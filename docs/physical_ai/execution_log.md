@@ -26735,3 +26735,9 @@ all selections. The improvement request appeared as New.
 The [indexed fan and triangle list](web-report-index.md#indexed-diaphragm-fan)
 matched in geometry and shading. Hub normals differed from individual
 face normals by up to 10.790°. No duplicate smoothing report filed.
+
+### 2027-01-01 — Optical scale sampling control
+
+A [local line scan](web-report-index.md#sampling-phase-control-for-the-optical-scale)
+at half-texel offset lost the source stripes. A finer scan recovered
+them on the source and OBJ only. Keep the existing USDZ report open.
