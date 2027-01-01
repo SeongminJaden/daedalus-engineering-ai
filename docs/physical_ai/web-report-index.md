@@ -7858,3 +7858,26 @@ corresponding coefficient would retain the signal for this reader.
 The manual SaaS Converter report appeared as New with the source GLB,
 output ZIP and calculated comparison selected for submission. Retest
 after a relevant change using the unmodified MTL.
+
+### Socket alignment at the four screw heads
+
+A local check on the [archived STL](#thread-clearance-without-stl-part-names)
+asks how much tool yaw a 14 mm across-flats hex socket can tolerate.
+Select triangles reaching Y = 762 mm within 0.01 mm and lying above
+758.99 mm. This excludes the sleeve sharing the head's lower plane.
+Project vertices within ±9 mm of each station onto XZ relative to its
+nominal axis. For each socket face normal at 30° + yaw + 60°k, subtract
+the maximum vertex projection from 7 mm. The smallest of the six margins
+bounds the permissible lateral displacement in an arbitrary direction.
+
+| Model | Minimum aligned margin | First contact at centre | First contact with 50 µm worst-case offset |
+| --- | ---: | ---: | ---: |
+| GLB, worst of four | 71.74 µm | 1.0441° | 0.3129° |
+| WEB STL, worst of four | 71.78 µm | 1.0447° | 0.3134° |
+| Ideal 8 mm circumradius | 71.80 µm | 1.0450° | 0.3137° |
+
+Bisect positive yaw between 0° and 5°. At 5° all 24 face margins were
+negative in each file. The ideal cross-check is 30° − acos((7 − d)/8)
+in degrees for offset d in mm. The assumed offset reduces angular
+allowance by about 0.73°, far more than the file difference. This
+rigid fit calculation excludes chamfers, tool walls and insertion force.

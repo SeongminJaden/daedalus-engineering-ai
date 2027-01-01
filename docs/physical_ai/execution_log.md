@@ -26772,3 +26772,9 @@ The [WEB OBJ handoff](web-report-index.md#battery-indicator-emission-in-obj)
 preserved the entire emission image. Three.js r187 assigned a black
 multiplier. Adding the source coefficient locally restored all three
 active indicators. Verified a New manual Converter receipt.
+
+### 2027-01-01 — Socket orientation
+
+The [archived workcell comparison](web-report-index.md#socket-alignment-at-the-four-screw-heads)
+found less than 0.001° difference in worst-station yaw allowance between
+GLB and STL for both assumed offsets. Local analysis only.
