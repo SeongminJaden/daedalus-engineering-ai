@@ -7344,6 +7344,21 @@ insertion forces or manufactured fit. No report was filed.
 GLB SHA-256 `d095dd3e9aca097e704dfcc5bb29d4a68bd9455d7a25a642626fdaa8432dce69`.
 STL SHA-256 `6918a2794e4c79f5ede57c9eb01ce0b8d0603cb5a8097820a84c3e82059d3716`.
 
+The January 1 Greneta OBJ export (Run Free) retained all 101,434
+triangles in a closed volume with Euler characteristic −8. In source
+metres, the maximum bidirectional nearest-vertex distance was 0.00848 µm.
+With the gauge axis fixed, the stop gap was −5,000.736 µm and both seat
+sections measured +14.122 µm. Translating the housing by +20 µm along X
+changed the seat gap to −5.871 µm.
+
+An independent entrance check sorted the 419 inner rim vertices at
+Z = 35 mm by polar angle. The nearest vertex alone suggested 14.993 µm
+of clearance. Taking the minimum radius of consecutive edge midpoints
+instead recovered 14.122 µm, matching the section result to 0.001 µm.
+Use the segment test for general profiles.
+
+OBJ ZIP SHA-256 `aa9f9edd8f1e5b5368d0246701b106e6f80fd6a8cfc32fef00cbb7678da7d44a`.
+
 ### Optical scale texture resampling
 
 On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) on Chrome

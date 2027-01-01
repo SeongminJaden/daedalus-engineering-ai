@@ -26667,3 +26667,10 @@ The [paired signs](web-report-index.md#independent-uv-sets-for-colour-and-relief
 retained diffuse colour but the OBJ station selected the opposite normal
 atlas half. The baked control and prior USDZ agreed with the source.
 The report appeared as New. Await a mapping change before retesting.
+
+### 2027-01-01 — Bearing seat in OBJ
+
+The [WEB OBJ housing](web-report-index.md#bearing-housing-in-stl)
+retained the shoulder and the clearance sign change under a 20 µm shift.
+The entrance edge check agreed with the sections. Close the comparison
+without a report.
