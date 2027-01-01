@@ -5992,6 +5992,26 @@ faceVertexIndices and repeat the [129-station path test](../../scripts/check_pro
 The minimum wall distance lies between 19.4282 and 19.9822 mm, retaining
 both the 19 mm pass and 21 mm interference controls. No issue filed.
 
+### Process elbow mating faces in STL
+
+On January 1, WEB Converter (Greneta, Run Free) exported the five
+[elbow components](#process-elbow-001) as 31,872 STL triangles. Map
+STL coordinates to (X, Z, −Y) in millimetres. At inlet X = −4 mm and
+outlet Y = 79 mm, test the mating faces within 0.2 mm of each plane.
+Use 96 axial rays at radius 22 mm around (Y, Z) = (0, 0) and
+(X, Z) = (75, 0) respectively. Offset the angular grid by 0.31 of a
+step to avoid shared edges. Keep both hits at coincident surfaces.
+
+Each of 192 rays intersected two oppositely facing triangles at zero
+axial separation in both GLB and STL. Shifting the positive-facing
+patch back by 0.1 mm separated the planes by 0.1 mm in a local control.
+After merging exact vertex coordinates, both files contained 47,040
+edges shared by two faces and 384 shared by four. The contact survives
+conversion, but the assembled shells do not form a single manifold
+solid. Check the solid union before using this assembly for slicing.
+
+STL SHA-256 `160bbf10f17c5d3c8fed94b02b07f0e36ebe01763b71412b8bdfad3ae8c3296d`.
+
 ## Flow atlas in USDZ
 
 The December 31 WEB conversion (Greneta, Run Free) of

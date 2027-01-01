@@ -26705,3 +26705,9 @@ in the source JPEG and its decoded PNG control. No report filed.
 The [USDZ probe](web-report-index.md#leaf-probe-with-sparse-morph-deltas)
 matched the baked control and the STL tip gap. Both predict 0.4 mm
 interference with the 2 mm gauge. No report filed.
+
+### 2027-01-01 — Elbow flange contact in STL
+
+Both [flange joints](web-report-index.md#process-elbow-mating-faces-in-stl)
+retained contact at all 192 samples. The 384 edges shared by four faces
+were already present after welding coincident source vertices. No report filed.
