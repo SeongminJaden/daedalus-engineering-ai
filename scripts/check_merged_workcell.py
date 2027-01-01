@@ -80,6 +80,11 @@ def check(path):
             obj, = [n for n in archive.namelist() if n.lower().endswith('.obj')]
             scene = trimesh.load_scene(io.BytesIO(archive.read(obj)), file_type='obj',
                                        process=False, skip_materials=True)
+    elif path.suffix.lower() == '.stl':
+        # Greneta WEB STL uses millimetres and maps (X, Y, Z) to (X, -Z, Y).
+        scene = trimesh.load_scene(io.BytesIO(blob), file_type='stl', process=False)
+        scene.apply_transform(np.array([[.001, 0, 0, 0], [0, 0, .001, 0],
+                                        [0, -.001, 0, 0], [0, 0, 0, 1]]))
     else:
         scene = trimesh.load_scene(io.BytesIO(blob), file_type='glb', process=False)
     # A different job or unit system can otherwise look like 36 missing bores.
@@ -95,5 +100,5 @@ def check(path):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('candidate', type=Path, help='Registered GLB or OBJ ZIP in metres')
+    parser.add_argument('candidate', type=Path, help='Registered GLB or OBJ ZIP in metres, or Greneta WEB STL in mm')
     print(json.dumps(check(parser.parse_args().candidate), allow_nan=False, indent=2))

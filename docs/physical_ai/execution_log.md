@@ -26962,3 +26962,9 @@ Editor report remains separate. No new issue filed.
 The [WEB OBJ sections](web-report-index.md#leaf-probe-contact-in-obj)
 matched the predicted contact location for a 1.70 mm gauge in both
 the weighted and baked strips. No issue filed.
+
+### 2027-01-02 — High-detail workcell STL
+
+The [WEB STL](web-report-index.md#high-detail-workcell-stl) retained
+all 36 clearance signs and seven projected gaps. The merged workcell
+checker now accepts the WEB STL frame. No issue filed.

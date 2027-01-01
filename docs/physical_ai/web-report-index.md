@@ -3568,6 +3568,32 @@ motion, compliance and unsampled orientations.
 Run `python -m scripts.check_web_obj_tilt complex-workcell-002.zip`
 with Trimesh 5.2.2 and the original archive.
 
+### High-detail workcell STL
+
+On January 2 KST, WEB Converter (Greneta, STL, Run Free) processed
+[workcell 002](complex-workcell-002.glb) after validation with zero
+errors and warnings. The preview and binary STL each counted 499,146
+triangles. The file occupied 24,957,384 bytes. The [OBJ comparison](#high-detail-workcell-obj)
+uses the same local reference.
+
+Run `python -m scripts.check_merged_workcell complex-workcell-002.stl`.
+The checker maps STL coordinates to metres as (X, Z, −Y) / 1000 and
+rejects inconsistent scene bounds. At Y = 766 mm all 36 pin sections
+retained positive radial clearance under both axis conventions.
+
+| Fixed source axes | STL clearance (µm) | Maximum paired change (µm) |
+| --- | ---: | ---: |
+| Nominal millimetre grid | 19.74959–19.77181 | 0.02872 or less |
+| Source bounds centres | 19.75813–19.77417 | 0.03234 or less |
+
+An independent binary reader intersected triangle edges at STL Z = 766 mm
+and minimized point-to-segment distance without joining contours.
+All nominal clearances agreed within 0.000001 µm. At source X = 575 mm,
+all seven projected cable gaps measured 3.000 mm to three decimals.
+The sections do not establish the swept clearance during insertion.
+
+STL SHA-256 `ea8fbc522c1d64bfc760c97618c2ad50e732ba31ed25e6098150fcf122c5fc65`.
+
 ### Unnamed workcell sections
 
 The [merged mesh check](../../scripts/check_merged_workcell.py) derives

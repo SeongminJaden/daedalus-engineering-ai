@@ -58,3 +58,23 @@ def test_wrong_world_frame_stops_before_sectioning(tmp_path, scale, shift):
     box.export(candidate)
     with pytest.raises(ValueError, match="units and registration"):
         check(candidate)
+
+
+def test_web_stl_registration_and_missing_axes(tmp_path):
+    # The frame corners fix the scene bounds without touching the gauge plane.
+    markers = [trimesh.creation.box([1, 1, 1]).apply_translation(c)
+               for c in ([-79.5, -119.5, .5], [1239.5, 839.5, 825.5])]
+    radius = 10.
+    ring = trimesh.creation.annulus(r_min=radius, r_max=18, height=30, sections=128)
+    # Source axis 0 is at (X, Z) = (-10, -550) mm.
+    ring.apply_translation([-10, 550, 766])
+    assembly = trimesh.util.concatenate([*markers, ring])
+    path = tmp_path / 'cell.stl'
+    assembly.export(path)
+    gaps = check(path)['nominal_clearance_um']
+    assert gaps[0] == pytest.approx((radius * np.cos(np.pi / 128) - 9.980) * 1000, abs=.05)
+    assert gaps[1:] == [None] * 35
+    assembly.apply_scale(.001)
+    assembly.export(path)
+    with pytest.raises(ValueError, match="units and registration"):
+        check(path)
