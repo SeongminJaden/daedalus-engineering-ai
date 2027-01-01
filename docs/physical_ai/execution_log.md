@@ -26610,3 +26610,9 @@ list in that order. Keep their recorded dispositions.
 The [OBJ materials](web-report-index.md#inspection-guard-opacity-in-obj)
 retained both opacity factors. Applying the original cutoff to one
 copy of the alpha data recovered both inspection windows.
+
+### 2027-01-01 — Gripper OBJ reader compatibility
+
+The [Three.js control](web-report-index.md#gripper-normal-maps-in-obj)
+isolated a normal texture routed to a height input. The WEB report
+appeared as New. Check the binding again after an exporter change.

@@ -7366,3 +7366,26 @@ This is a local reader control. The cutoff comes from the GLB.
 No duplicate issue was submitted.
 
 ZIP SHA-256 `4441698e58182233a65038f9df6c74d049537ca21cc612227830ea60efe29a75`.
+
+### Gripper normal maps in OBJ
+
+On January 1 KST, WEB Converter (Greneta, OBJ, Run Free) exported
+[three ribbed pads](../../scripts/web_grip_finish.py) in Chrome
+159.0.8154.113 on macOS 27.3. The full pad alone isolates a binding
+problem independent of the reduced pad's normal scale.
+
+The MTL assigns an RGB tangent normal texture to `map_bump`.
+Three.js r187 MTLLoader routes that entry to bumpMap. Its bump
+shader differences red-channel heights. In the full pad PNG, the
+two RGB triples (204, 128, 230) and (51, 128, 230) describe horizontal
+tilts of ±36.7355°. At adjacent texel centres, 2688 of 3040 horizontal
+pairs have identical red values and therefore zero height difference.
+
+To isolate binding, parse the MTL with a placeholder Texture for each
+URL and call create for full, reduced and baked. All three normalMap
+slots were null. Changing only the keyword to `norm` in memory routed
+all three maps to normalMap. This reader-specific result does not
+measure rendered contrast or contact friction. Submitted the GLB,
+ZIP and Node replay. The report appeared as New.
+
+ZIP SHA-256 `f4204e57d81dc9e991993f412e61f58a33fb68a9b957eb2a589b89e698368d4f`.
