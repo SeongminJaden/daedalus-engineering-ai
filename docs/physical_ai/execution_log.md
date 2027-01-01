@@ -27012,3 +27012,10 @@ the expected rear hit pattern in Three.js. No additional report filed.
 The [WEB OBJ](web-report-index.md#diaphragm-obj-seat-clearance)
 preserved first contact and the projected overlap of both diaphragm
 representations. No issue filed.
+
+### 2027-01-02 — Heat sink OBJ reader settings
+
+[Three.js with the MTL](web-report-index.md#heat-sink-obj-reader-settings)
+missed all four positive fins at default settings. Enabling vertex
+colours with the same MTL restored all 16 decisions. No new export
+or service report was needed.

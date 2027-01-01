@@ -8682,3 +8682,27 @@ the hub projection. Both sections enclosed 1.13016614 mm², within
 0.00000007 mm² of the regular polygon prediction
 48 × 24² × sin(π/48) × (0.1/4)². At Z = 4.1 mm neither sheet intersected
 the plane. This geometric overlap excludes compliance and sealing force.
+
+### Heat sink OBJ reader settings
+
+On January 2, Three.js r187 read the [archived heat sink OBJ](#heat-sink-obj-control).
+Both banks had colour attributes on all 288 expanded corners. With the
+MTL supplied, OBJLoader returned materials with vertexColors disabled.
+Without the MTL it enabled vertex colours but used white material factors.
+
+| Import configuration | Scaled fins with R > G | Baked fins with R > G |
+| --- | --- | --- |
+| OBJ with MTL, defaults | None | None |
+| OBJ alone | 2 through 7 | 4 and 5 |
+| OBJ with MTL, vertexColors enabled | 4 and 5 | 4 and 5 |
+
+Parse the MTL with MTLLoader.parse(text, '') and pass the result or null
+to OBJLoader.setMaterials before parsing the OBJ. For the third pass
+set mesh.material.vertexColors to true before drawing. Multiply each
+linear material channel by the corresponding loaded corner channel when
+enabled, or by one otherwise. Sort corners by X within each bank and
+group by 36. All corners in each group agreed.
+
+The third pass recovered all 16 source decisions before lighting.
+This is an importer setting for this OBJ pair. It does not resolve
+the [separate USDZ finding](#thermal-fins-001).
