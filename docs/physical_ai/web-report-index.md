@@ -7121,3 +7121,28 @@ at (180, 120) and (300, 120).
 The override changed only `/Materials/Material_32/PrimvarReader_normal`
 input `varname` in a local session layer. Both delivered signs brightened
 together. The override reversed only the station response.
+
+### Indexed diaphragm fan
+
+January 1 KST, WEB Converter → Greneta → STL → Run Free. The
+[synthetic diaphragm](../../scripts/web_diaphragm_fan.py) has a
+96-sided rim of radius 24 mm and a hub 3 mm off axis and 4 mm high.
+The indexed TRIANGLE_FAN and explicit triangle control share a shuffled
+position array. The GLB passed Khronos validation without errors or
+warnings.
+
+Each STL surface retained all 96 facets. Undoing the (x, −z, y) mapping
+and matching cyclically ordered corners gave a maximum coordinate
+error of 0.00000173 mm. All 192 binary facet normals had negative Y.
+A local reversal of one face failed the winding check.
+
+Both surfaces projected to 1,808.26571 mm², consistent with the regular
+polygon area 48 × 24² × sin(π/48). Integrating height over the triangles
+gave 2,411.02094 mm³ above the rim plane, within 0.00011 mm³ of the
+GLB. This measures an open surface against a reference plane. It does
+not establish pressure response or sealing. No issue filed.
+
+Replay with `python -m scripts.web_diaphragm_fan diaphragm-fan-001.stl`.
+
+GLB SHA-256 `187613063a65f44a9cd876ec92ae4cd37904c42019a4e1ea2562a92fc9b47cec`.
+STL SHA-256 `867cdde1311196c1d72ff1ecdba27a51469cf59ee2c381f5f75cd86361ee0c60`.

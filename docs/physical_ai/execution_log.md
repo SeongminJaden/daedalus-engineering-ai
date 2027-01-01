@@ -26520,3 +26520,9 @@ material used separate UV sets. No issue filed.
 A local Storm replay of the same archive confirmed the expected
 directional response at ±60°. Switching the station normal reader
 to the diffuse UV set reversed the response only on that sign.
+
+### 2027-01-01 — Diaphragm facet order
+
+[WEB STL](web-report-index.md#indexed-diaphragm-fan) retained the
+offset hub, winding and projected volume of both diaphragm surfaces.
+Hold further checks until the importer changes.
