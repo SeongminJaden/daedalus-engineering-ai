@@ -8584,3 +8584,24 @@ normals within 0.00000016 per component. The weighted strip was excluded
 from this reconstruction. The result supports the existing
 [plate shading report](#worn-plate-usdz-shading). It does not indicate
 reversed geometry or establish how a renderer handles back-facing normals.
+
+### Packed channels in the OBJ ambient map
+
+In the January 1 WEB Greneta OBJ delivery for workcell-webp-tag-001
+(ZIP SHA-256 `0f1b1a654751f84e2639c836049c0cd54da13d7982bff4cc511fd07db171328b`),
+12 bushings use `synthetic-packed-material`. Its MTL pairs neutral
+`Ka 0.200 0.200 0.200` with `map_Ka workcell-webp-tag-001_tex_1.png`.
+The PNG matches the GLB's third image exactly. The [source](../../scripts/study_workcell_packed_material.py)
+assigns occlusion to red, roughness to green and metallic to blue.
+
+The 256 × 128 PNG contains every combination of R ∈ {70, 220},
+G ∈ {35, 215} and B ∈ {25, 225} exactly 4,096 times. A reader that
+multiplies ambient RGB by the three channels would tint every texel.
+At fixed red, the other two channels alone yield four ambient colours.
+For a linear scalar control, replicate round(51 + 0.8 R) into RGB to
+apply the source occlusion strength. OpenCV addWeighted returned 16,384
+texels each at 107 and 227, consistent with the Pillow histogram.
+
+This measures a file interpretation risk. A reader that ignores map_Ka
+would show no such tint. Verify the target reader under neutral ambient
+light before attributing a rendered colour change to this export.

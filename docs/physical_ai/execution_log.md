@@ -26981,3 +26981,10 @@ A [corner audit](web-report-index.md#opposing-corner-normals-in-usdz)
 found 1,544 affected triangles in three archived WEB USDZ files.
 Source area weighting reproduced the exported normals on all 11 static
 controls. Kept this evidence with the existing shading issue.
+
+### 2027-01-02 — Bushing ambient map
+
+The archived [OBJ ambient map](web-report-index.md#packed-channels-in-the-obj-ambient-map)
+retained roughness and metallic values alongside occlusion. A scalar
+control separated the two occlusion levels. Reader behaviour remains
+unverified, so no issue was filed.
