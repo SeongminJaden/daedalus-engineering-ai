@@ -7523,6 +7523,24 @@ registration before lighting. No issue filed.
 GLB SHA-256 `dba5d99f2f7910f6332243c411ad4c6e50a7a805b6bf523883a5ef472d6cb67d`.
 ZIP SHA-256 `bae32752d353b0a64347992b9a2002ce1bec629b248f5c15089185c5eabff9dc`.
 
+#### Cable band boundaries in USDZ
+
+On January 1 the Greneta USDZ export (Run Free) passed usdchecker.
+OpenUSD resolved the two diffuse bindings to separate PNGs. Both matched
+the decoded source pixels exactly. The maximum U error against world Z
+was below 2.8 × 10⁻⁸ over 768 indexed corners per sleeve. Every row
+recovered the same 16 symbols at band centres, ordered from −Z to +Z.
+
+Scanning every column instead of the centres revealed a one-pixel
+classification error already present in both GLB images. Across all
+48 rows, columns 185–187 classified as blue, green, yellow. Column 186
+was nominally blue but its decoded RGB (67, 74, 93) was nearest green.
+At 68 mm over 272 pixels this represents 0.25 mm in texture space.
+Use centre samples for identification and compare boundary errors
+against the decoded input. Uniform rows cannot reveal a V reversal.
+
+USDZ SHA-256 `feebed9abb1586d04a019405aa745175ba5554320c13c71c30a4f0abf54fd304`.
+
 ### Leaf probe with sparse morph deltas
 
 On January 1 KST, WEB Converter (Greneta, STL, Run Free) processed

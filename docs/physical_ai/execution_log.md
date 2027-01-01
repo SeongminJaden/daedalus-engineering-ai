@@ -26693,3 +26693,9 @@ No new service job or report.
 The [WEB OBJ comparison](web-report-index.md#explicit-normals-under-a-scaled-parent)
 found less than 0.005° error across all bushing corners. A direct
 transform control exceeded 3.5°. No report was necessary.
+
+### 2027-01-01 — Cable identification in USDZ
+
+Both [sleeves](web-report-index.md#cable-band-boundaries-in-usdz) kept
+their 16-symbol codes. The extra transition at column 186 also occurred
+in the source JPEG and its decoded PNG control. No report filed.
