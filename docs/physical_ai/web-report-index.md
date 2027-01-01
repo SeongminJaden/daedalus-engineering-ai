@@ -6934,6 +6934,14 @@ Submitted the source, archive and Python verification script with a
 request to preserve the light or warn about omissions. The WEB list
 showed New. Support for the extension remains unconfirmed.
 
+To replay the submitted pair, install `usd-core` and place the
+[archive verifier](../../scripts/check_web_usdz_identity.py) beside
+the two files. The verifier checks both hashes before reading the stage.
+
+```sh
+python check_web_usdz_identity.py die-light-001.glb die-light-001.usdz
+```
+
 GLB SHA-256 `ae8fa8bdea37b3d0e8359565a02362346009265c7ab11229698bd6029edfcfd3`.
 USDZ SHA-256 `b90ef360f6506786e019c6bfd9a401bafb6111789a95163a64524010f8bc4bf6`.
 
@@ -6999,6 +7007,14 @@ Setting displayName on the two transforms in an OpenUSD session layer
 restored both labels without changing either world matrix. Submitted
 the GLB, USDZ and verifier requesting display names or an explicit
 mapping. The report appeared as New.
+
+To replay the submitted pair, install `usd-core` and place the
+[archive verifier](../../scripts/check_web_usdz_identity.py) beside
+the two files. The verifier checks both hashes before reading the stage.
+
+```sh
+python check_web_usdz_identity.py jaw-labels-001.glb jaw-labels-001.usdz
+```
 
 GLB SHA-256 `ef6bb760214dbf3b0a22b8da5b359cd2ddfd23f61c1661529decc63c2fa8e18e`.
 USDZ SHA-256 `67f52cb0a3e06bd45b865b43cc20574f7e78200e540dc03b73982d7e6b1cd1ab`.

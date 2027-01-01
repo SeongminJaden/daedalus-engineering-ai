@@ -26539,3 +26539,11 @@ No further conversions are planned for this fixture.
 [WEB STL](web-report-index.md#inverted-pcb-assembly-in-stl) preserved
 all 5,956 facet orientations across the nested reflections and the
 rotated reference. Hold until a relevant transform change.
+
+### 2027-01-01 — Replay of two submitted USDZ reports
+
+The [archive verifier](../../scripts/check_web_usdz_identity.py)
+reproduced the missing spotlight and two lost Korean labels from the
+submitted file pairs. A deliberately mismatched archive was rejected
+before stage loading. The display-name correction uses a session layer.
+These local checks involved no new submission.
