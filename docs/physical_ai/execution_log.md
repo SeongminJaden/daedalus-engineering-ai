@@ -26837,3 +26837,9 @@ conversion or report.
 [WEB USDZ](web-report-index.md#louver-yaw-in-usdz) preserved all seven
 gauge decisions at both yaw angles. This conversion used the original
 GLB independently of Optimizer job 350. No issue filed.
+
+### 2027-01-01 — Jig revision in STL
+
+The [WEB STL](web-report-index.md#stl-jig-revision-selection) selected
+the same 60 mm pitch as OBJ and USDZ. The 58 mm control interfered.
+No report filed.

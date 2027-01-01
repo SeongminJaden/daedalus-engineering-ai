@@ -6875,6 +6875,24 @@ with the OBJ control. This checks the default assembly only. No issue filed.
 - GLB SHA-256 `b36c88a7c5f80dd91e027fd0e5946032cdf81578b252f64448faed91bb13feca`
 - USDZ SHA-256 `7c5dab2e271b8b0ba2017ac5d45181b2d0529918b861d9dac86103ce38a71113`
 
+### STL jig revision selection
+
+On January 1, 2027, WEB Converter (Greneta, Run Free, STL) flattened
+the [same jig](#jig-revision-selection) into two closed components.
+The binary header and decoded mesh both gave 2,048 triangles. Splitting
+with `only_watertight=False` retained two volumes of 1,024 triangles
+each with Euler characteristic zero. Bounds and volume centroids agreed
+on 60 mm pitch within 0.000001 mm. No third shell appeared at 58 mm.
+
+Section each component at STL Y = 0. Project each nominal pin centre
+onto the 512 XZ segments, clamp to each segment and subtract the 5 mm
+radius from the shortest distance. The margins were +0.098464 mm at
+X = 0 and +0.098461 mm at X = 60 mm. Moving the second pin to X = 58 mm
+gave −1.900935 mm. All three formats preserved the default revision's
+fit decision without relying on part names.
+
+STL SHA-256 `b29ae6c24f714c6dba9b928fd4c22216582bbad0fabf8a99c7992c073d9a4e67`.
+
 ### Dielectric carousel highlight response
 
 Local replay of the [archived carousel](#dielectric-inspection-carousel)
