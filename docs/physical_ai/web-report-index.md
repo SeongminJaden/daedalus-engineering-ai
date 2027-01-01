@@ -7247,6 +7247,16 @@ reader interprets [map_bump](#gripper-normal-maps-in-obj). The Converter
 report appeared as New with the GLB, ZIP and Pillow replay. It requests
 a rebake or a warning when reducing multiple UV sets to one.
 
+For a regression check, subtract exported U from the source normal U
+at corresponding corners. All four differences were −0.5 on the station
+and zero on the reference. The offset therefore holds throughout both
+triangles by interpolation. All 16,384 texel centres on the station's
+left half gave the positive tilt and all 16,384 on the right gave the
+negative tilt. Both reference halves gave the positive tilt. A corrected
+export should sample positive tilt on both signs while preserving green.
+Exclude filtered atlas boundaries from this test. Uniform rows cannot
+detect a vertical reflection.
+
 OBJ ZIP SHA-256 `a41e3dc2a9f61b00112fdde0d076f0df77c2757815e2a5dc4b864eef3761462d`.
 
 A separate local Storm render checked whether the two signs respond
