@@ -8116,3 +8116,27 @@ all 8,192 samples. This checks shader inputs before rendering.
 
 - GLB SHA-256 `e335b19f98d0c087e78e84c4c1203774af9a5586086067a2388147f6c9001214`
 - USDZ SHA-256 `e12333498d6711081488c2100da459ac312302b3344cbfcaf3753f5484c6cb1a`
+
+## Facet normals after STL coordinate rounding
+
+A local audit of 21 distinct WEB STL files found no zero-area triangles,
+zero stored normals or normals opposing the vertex winding among 2,352,962
+facets. This comparison cannot detect an entire shell wound inside out.
+
+Read each 50-byte binary record as a normal, three vertices and a
+two-byte attribute field. Promote floats to double before forming the
+edge cross product f. For stored normal n, measure the angle with
+atan2(‖f × n‖, f · n). Only two files exceeded 0.01°.
+
+| Delivery | Facets above 0.01° | Peak angle | Zero-based facet | Source mesh |
+| --- | ---: | ---: | ---: | --- |
+| [Threaded workcell](#thread-clearance-without-stl-part-names) | 70,569 | 0.065132° | 530422 | thread-nut-0 |
+| [Guarded indexer](#guarded-indexer-in-stl) | 29,408 | 0.037839° | 103682 | bushing-3-4 |
+
+For each peak, match the nearest triangle centroid in the indicated
+GLB mesh after applying world transforms and mapping metres to STL
+millimetres as 1000 × (X, −Z, Y). Before rounding, both source face
+angles against the stored normals were below 0.000001°. Casting only
+the transformed vertices to float32 and back reproduced both peaks.
+Coordinate rounding therefore explains the two largest discrepancies.
+Use the delivered vertices when measuring contact geometry.

@@ -26849,3 +26849,9 @@ No report filed.
 The [WEB USDZ comparison](web-report-index.md#shared-interleaved-panel-attributes)
 retained geometry, normals, UVs and both finish channels when panels
 shared only part of a vertex record. No report filed.
+
+### 2027-01-01 — Stored STL normals and winding
+
+[Local facet checks](web-report-index.md#facet-normals-after-stl-coordinate-rounding)
+traced both peak normal deviations to coordinate rounding. No additional
+conversion or issue submission.
