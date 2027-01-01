@@ -8905,3 +8905,37 @@ square pixels. The cutout centroids were (126.67, 106.67) and
 (726.67, 106.67), matching the upper-left triangular cuts. A horizontal
 reflection about either tab centre would shift the missing centroid
 by 346.67 pixels without changing area. These are continuous projections.
+
+### Zero cutoff guard colour
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) converted
+guard-cutoff-001.glb with zero validation warnings or errors. Both
+inspection strips use **unit** alpha factors. The top MASK cutoff is
+0.8 and the bottom cutoff is zero. A zero cutoff retains all fragments,
+including texels with alpha zero. A blue backing distinguishes a missing
+fragment from a dark surface.
+
+| File | SHA-256 |
+| --- | --- |
+| GLB | `69c612194dda622ce331131d2b66456414ec65cca7b24d47087b9645d16a74c0` |
+| USDZ | `587d5e8ee464f82b56490f23379307dd7b0769a24035b22b0352c551cd9fc795` |
+
+The USDZ passed usdchecker. Material_41 correctly uses opacity one.
+Its shared diffuse PNG changed the first band's (245,120,25,0) to
+(0,0,0,0). At (80,240) in a 640 × 320 Storm frame, the lower band
+therefore rendered grey (42,42,42). Restoring RGB alone at zero alpha
+in a local copy bound only to Material_41 gave orange (243,124,51).
+The other seven centre samples were unchanged. The top row showed
+blue, blue, orange, orange in both passes.
+
+[Replay](../../scripts/check_guard_cutoff.py) with Apple USD Tools.
+The first command writes a new source. The second checks the pinned
+download and writes two local session layers and frames.
+
+```sh
+python -m scripts.check_guard_cutoff guard-cutoff-001.glb
+python -m scripts.check_guard_cutoff guard-cutoff-001.usdz new-check
+```
+
+Preserve straight RGB when decoding the texture, or create a separate
+opaque copy from the original RGB for the zero-cutoff material.

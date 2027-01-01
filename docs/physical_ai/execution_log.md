@@ -27079,3 +27079,9 @@ camera shifted the jaw edges with little width change. No issue filed.
 Both [OBJ tabs](web-report-index.md#jaw-tab-obj-cutout-location)
 retained the expected winding and corner location after reflection.
 No issue filed.
+
+### 2027-01-02 — Zero cutoff guard colour
+
+[WEB USDZ](web-report-index.md#zero-cutoff-guard-colour) changed an
+opaque orange band to grey. Restoring RGB only where alpha was zero
+recovered the band in Storm. Both material alpha factors were one.
