@@ -26968,3 +26968,9 @@ the weighted and baked strips. No issue filed.
 The [WEB STL](web-report-index.md#high-detail-workcell-stl) retained
 all 36 clearance signs and seven projected gaps. The merged workcell
 checker now accepts the WEB STL frame. No issue filed.
+
+### 2027-01-02 — High-detail workcell USDZ
+
+The [WEB USDZ](web-report-index.md#high-detail-workcell-usdz) matched
+the original contact edges on all four trays. Combining touching parts
+can flag 24 seams that already exist in the source. No issue filed.

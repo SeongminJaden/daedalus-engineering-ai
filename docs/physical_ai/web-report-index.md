@@ -8538,3 +8538,20 @@ two distinct vertex positions. This gives 47 groups. Of these,
 connectors. With a single shared vertex sufficient for adjacency,
 all 140 facets form one group. The explicit list has 24 groups
 under either rule. Report the adjacency rule when comparing counts.
+
+### High-detail workcell USDZ
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) exported
+[workcell 002](complex-workcell-002.glb) as a 37,476,915-byte archive
+with SHA-256 `78a5b90f3032cf9b613fa9712921ffbd1dbb2b4ab7e48da9862cc880444a90a3`.
+OpenUSD read 499,146 faces on 147 meshes. All 147 material bindings
+resolved. This test did not compare rendered appearance.
+
+For each tray i, apply UsdGeom.XformCache.GetLocalToWorldTransform
+to the points under bin{i}, rimx{i}0, rimx{i}1, rimz{i}0 and rimz{i}1.
+Count undirected edges by exact endpoint positions in metres. Each of
+the 20 parts separately had two incident faces per edge. Combining
+each tray gave 78 two-face edges and six four-face edges, four measuring
+80 mm and two measuring 240 mm. All four trays matched the
+[source and OBJ seam pattern](#tray-seams-before-desktop-compression).
+Preserve part boundaries when checking for non-manifold edges.
