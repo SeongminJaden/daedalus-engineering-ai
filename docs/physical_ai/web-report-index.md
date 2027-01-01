@@ -6133,6 +6133,30 @@ with the section results within 10⁻⁹ mm. The local 45° phase control
 has 57 negative samples. This static test cannot establish clearance
 through a full turn. No issue filed.
 
+### Thread clearance without STL part names
+
+On January 1, Greneta WEB Converter (Run Free) exported the
+[threaded workcell](web-threaded-fixture.md) to a 699,982-facet STL.
+Map each STL point to (X, Z, −Y) in millimetres. At each of the four
+[station centres](../../scripts/prepare_web_threaded_fixture.py), retain
+triangles within ±9 mm on both transverse axes. Intersect at world
+Y = 751.8, 754.5 and 757.2 mm. Cast 64 radial rays in the XZ plane
+at angles 2π(k + 0.37)/64 per section.
+
+Exclude the outer sleeve by keeping radii below 7.5 mm. Separate
+outward screw hits from inward bore hits by the sign of the face
+normal dotted with the ray. Subtract the largest screw radius from
+the smallest bore radius. Sorting by distance alone can hide overlap.
+
+All 768 samples remained positive. The minimum was 0.119841 mm in STL
+and 0.119891 mm in the named GLB. The largest paired change was
+0.08492 µm. At the first station, pairing bore ray k with screw ray
+(k + 8) mod 64 simulated a 45° phase change without axial travel.
+This gave 57 negative samples with a minimum of −0.448139 mm. The
+control tests sign sensitivity at discrete sections only.
+
+STL SHA-256 `2b8a731295ccb5c96c39e0993672215ad1ee4938ca055c799246dc27ff7c4b3f`.
+
 ### Sampled screw travel in the archived USDZ
 
 On 31 December we imposed five poses on the first screw of each static

@@ -26753,3 +26753,9 @@ the GLB and OBJ in a rigid fork sweep. The bowed wafer blocked the
 The [USDZ camera pair](web-report-index.md#orthographic-depth-clipping)
 retained the intended eight versus zero visible label vertices under
 frustum testing. No discrepancy to report.
+
+### 2027-01-01 — Unlabelled threaded assembly
+
+The [WEB STL workcell](web-report-index.md#thread-clearance-without-stl-part-names)
+retained all 768 sampled clearance signs. A local phase shift exposed
+57 interferences without relying on part labels. No report filed.
