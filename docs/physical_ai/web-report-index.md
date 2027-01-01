@@ -7103,3 +7103,21 @@ green. This checks shader inputs, excluding lighting and rasterization.
 
 GLB SHA-256 `ea6cf091314b4a8d6e5d068fb85f7788c952336406ba2769e62388da309424b9`.
 USDZ SHA-256 `058e2429a7fa3bb387b0c519d6c7a3347ae1bbec45637eb19659a352cb126d81`.
+
+A separate local Storm render checked whether the two signs respond
+to the same viewing direction. A fixed front camera with opposing
+distant lights gave identical centre values across light directions,
+so it could not establish the sign of the tilt. Instead use the
+[rotating camera](../../scripts/check_web_weld_relief.py) with its
+default light, Y rotations of ±60°, apertures 1.2 and 0.6, and a
+480 × 240 frame. Take median green over 20 × 40 pixel regions centred
+at (180, 120) and (300, 120).
+
+| Normal reader | −60° station / control | +60° station / control |
+| --- | --- | --- |
+| Delivered | 0 / 0 | 242 / 243 |
+| Station forced to st | 243 / 0 | 0 / 243 |
+
+The override changed only `/Materials/Material_32/PrimvarReader_normal`
+input `varname` in a local session layer. Both delivered signs brightened
+together. The override reversed only the station response.

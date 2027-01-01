@@ -26516,3 +26516,7 @@ members. No issue filed.
 [WEB USDZ](web-report-index.md#independent-uv-sets-for-colour-and-relief)
 preserved the green indicator and positive normal tilt when the
 material used separate UV sets. No issue filed.
+
+A local Storm replay of the same archive confirmed the expected
+directional response at ±60°. Switching the station normal reader
+to the diffuse UV set reversed the response only on that sign.
