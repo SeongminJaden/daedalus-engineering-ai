@@ -7199,6 +7199,25 @@ checks part selection by group and colour assignment before lighting.
 GLB SHA-256 `655c844213e4b578c2fe7caac195ad4ff1db1148b275cbfb5f38eb4e2e4306b3`.
 USDZ SHA-256 `76b6eea7cb376274452aba14049c9ae928baafb4b8fa4554869ad47cbf26f4c0`.
 
+#### Repeated OBJ labels and bank selection
+
+On January 1 the Greneta OBJ export (Run Free) produced 15 object
+declarations with ten distinct labels. Both outer banks used `Module`
+and `Module_1` through `Module_4`. The five central objects had unique
+names. Trimesh recovered 12 caps and 24 blades. Each pair had 10 mm
+pitch, a 6 mm clear gap and zero axial separation from its cap.
+
+Parse the OBJ with Three.js r187 OBJLoader. For each child, compare
+`scene.getObjectByName(child.name)` with that child by identity. All five
+eastern lookups selected their western counterparts. The first cap's
+bounding-box centre moved from X = +48 mm to −72 mm in the lookup.
+Prefixing the repeated names by bank in memory restored 15 of 15
+lookups. The ambiguity affects selection by name even though the
+geometry remains available. The Converter improvement request appeared
+as New with the GLB, ZIP and Node replay.
+
+OBJ ZIP SHA-256 `57bcae19d6c245c8bb413f975457dabda645676af5094f800f3d7165982ed1d8`.
+
 ### Lossless WebP on the workcell registration target
 
 January 1 KST, Chrome 159.0.8154.113 on macOS 27.3. WEB Converter →

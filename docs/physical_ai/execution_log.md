@@ -26723,3 +26723,9 @@ matched the GLB within 0.000006°. Close this comparison without a report.
 The [WEB STL export](web-report-index.md#dense-surface-indices-in-binary-stl)
 preserved all 164,950 faces that exceeded the 16-bit index range.
 A local truncation control detected every affected face. No APP run.
+
+### 2027-01-01 — Fuse bank selection in OBJ
+
+[Five repeated labels](web-report-index.md#repeated-obj-labels-and-bank-selection)
+redirected Three.js name lookups by 120 mm. A local bank prefix restored
+all selections. The improvement request appeared as New.
