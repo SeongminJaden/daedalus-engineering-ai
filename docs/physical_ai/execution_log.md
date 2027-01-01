@@ -27192,3 +27192,10 @@ now exercises the full GLB decoder and section checker with separate
 and combined primitives. Local compression reversed all 36 bore
 decisions when encoding the merged geometry. Desktop testing remains
 pending. No GPU session or service submission was required.
+
+### 2027-01-02 — Same-source comparison for WEB 400
+
+[Two local Draco controls](web-report-index.md#job-400-and-local-draco-controls-on-the-same-input)
+used the original 001 scene. Combining parts reversed all 36 gap signs,
+but the archived WEB file retained separate bushings and had larger
+interference throughout. No resubmission or duplicate report.

@@ -9291,3 +9291,28 @@ SHA-256 in GLB and USDZ order follows.
 05ec881d9f3b4a1dc48482dddbd67e379431c20ebada3068732997fdac82dab3
 cda3f388587356f009709d3a456c286d38a829ec2388df07d235b1b46d3ca6fc
 ```
+
+### Job 400 and local Draco controls on the same input
+
+The January 2 replay used the [archived job 400 hashes](workcell-web-400.json)
+for both files. Apply the [Draco controls](../../tests/test_merged_workcell.py)
+to [workcell 001](complex-workcell-001.glb), the actual job input.
+Strip visuals for the two local encodings only. Use Trimesh 5.2.2 and
+DracoPy 2.2.0 with 14-bit positions. Run the [section checker](../../scripts/check_merged_workcell.py)
+on each GLB at the same 36 nominal axes with a 19.960 mm gauge at
+Y = 766 mm. Measure seven projected cable gaps at X = 575 mm.
+
+| File | Mesh primitives | Triangles | Radial gap (µm) | Cable gap (mm) |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 147 | 167,370 | +16.956 to +16.969 | 3.000 |
+| Local, separate parts | 147 | 167,370 | +16.004 to +16.047 | 3.034 |
+| Local, combined | 1 | 167,370 | −35.354 to −21.866 | 2.981 to 3.062 |
+| WEB 400, Real-time Render | 114 | 50,656 | −255.365 to −53.867 | 3.008 to 3.135 |
+
+Both axis conventions gave the same 36 signs in each row. The local
+combined geometry and WEB delivery both obstructed every nominal axis.
+Their clearance ranges did not overlap. The delivery retained 36 named
+bushing meshes with one primitive each, containing 415 to 1,105 triangles
+apiece versus 3,072 each in the source. The local merge therefore
+reproduces the decision without reproducing the delivered structure
+or magnitude. WEB encoder settings remain unknown.
