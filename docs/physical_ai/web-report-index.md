@@ -6042,6 +6042,22 @@ fell to −0.879886 mm in the source and −0.880357 mm in the delivery.
 The replay below runs both paths. This local motion test cannot establish
 continuous clearance or verify animation transfer. No new conversion.
 
+### Conveyor roller alignment in the archived OBJ
+
+On January 1 we checked the axes of all 24 rollers in the threaded
+workcell against their source positions. For each roller, exclude the
+cap centre and fit a circle by least squares to the 24 rim vertices at
+each end (Z = 0 and −400 mm). The two XY centres coincided on every
+roller in both files. The largest GLB-to-OBJ centre displacement was
+0.0124 µm. This measures numerical agreement between meshes.
+
+As a local sensitivity check, shift only the far cap by 0.1 mm along X.
+All 24 fits then recovered a 0.1 mm lateral offset and an axis angle
+of atan(0.1/400) = 0.01432°. A near-end contact check alone misses this
+misalignment. This control does not measure physical shaft runout.
+
+OBJ ZIP SHA-256 `eb3c2a66aa5aa0b78d61cc736df2424dd9354949b814feef3b1735fa13986104`.
+
 ### Conveyor contact height and primitive metadata
 
 Of 162 meshes in the registered threaded GLB, 109 carry a shape field

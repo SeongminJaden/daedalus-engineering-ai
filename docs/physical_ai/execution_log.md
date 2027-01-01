@@ -26674,3 +26674,9 @@ The [WEB OBJ housing](web-report-index.md#bearing-housing-in-stl)
 retained the shoulder and the clearance sign change under a 20 µm shift.
 The entrance edge check agreed with the sections. Close the comparison
 without a report.
+
+### 2027-01-01 — Conveyor alignment
+
+The [archived OBJ](web-report-index.md#conveyor-roller-alignment-in-the-archived-obj)
+retained all 24 roller axes. A local far-end shift was detectable on
+every roller. No new service run or report.
