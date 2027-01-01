@@ -9153,3 +9153,26 @@ Run `python -m scripts.web_pad_handedness pad-hand-001.usdz replay`
 from the repository with NumPy, Trimesh, Pillow and usdrecord installed.
 The manual Converter report appeared as New with the synthetic GLB
 and replay link. It requests per-primitive rebaking or a warning.
+
+### Workcell USDZ connectivity and coordinate drift
+
+A local replay of the [high-detail USDZ](#high-detail-workcell-usdz)
+compared all 147 parts to the source GLB without vertex processing.
+Both sets of world transforms were identity. Match names after removing
+hyphens from the GLB names. All 499,146 ordered face triples matched.
+The [edge-incidence test](#workcell-obj-shell-connectivity) found one
+component per part, 146 closed shells and one surface with four boundary
+edges. Each two-face edge ran in opposite directions on its two faces.
+Reversing a triangle in a two-triangle square flagged one inconsistent
+edge without changing its component count.
+
+Of 249,796 indexed positions, 183,483 differed in at least one coordinate.
+The largest absolute component change was 0.477 µm rounded. Grouping by
+exact XYZ produced 249,700 distinct positions in each file. All 96
+repeated groups stayed coincident. Reversing the grouping also found
+no newly merged positions.
+
+For each of 10,731 part pairs, take the larger of the two directed
+interval gaps per axis, then the maximum over X, Y and Z. All signs
+agreed, including 193 exact zeros in each file. This screens axis-aligned
+bounding boxes only. A zero gap does not establish surface contact.

@@ -27152,3 +27152,10 @@ explains the difference from the continuous profile. No issue filed.
 rendered opposing pad slopes identically while a baked control remained
 distinct. One manual Converter report appeared as New. Await feedback
 or a relevant change before repeating this case.
+
+### 2027-01-02 — Archived workcell connectivity
+
+The [USDZ comparison](web-report-index.md#workcell-usdz-connectivity-and-coordinate-drift)
+found submicrometre coordinate changes without a split or merge among
+coincident vertices. All part-pair bounding-box gap signs survived.
+No additional service run or report was needed.
