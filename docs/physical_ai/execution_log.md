@@ -27067,3 +27067,9 @@ was available to test texture orientation. No issue filed.
 The [normal texture](web-report-index.md#painted-flange-obj-material-lookup)
 retained all 12 weld shoulder addresses. The 12 mirrored samples
 returned flat paint. No new conversion or report was needed.
+
+### 2027-01-02 — Wrist camera replay on OBJ
+
+The [WEB OBJ gripper](web-report-index.md#wrist-camera-replay-on-obj)
+matched both source apertures under the original camera. A displaced
+camera shifted the jaw edges with little width change. No issue filed.

@@ -8867,3 +8867,23 @@ would change every corner by one. U differed by at most 0.00000051.
 All three MTL materials have identical coefficients and no texture
 references, so this comparison cannot establish image orientation.
 The USDZ check remains the reference for the distinct panel finishes.
+
+### Wrist camera replay on OBJ
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) exported the
+[rotated wrist](#camera-on-a-rotated-wrist) after zero GLB validation
+errors or warnings. The 93,398-byte ZIP had SHA-256
+`0babbad0d059c009df84233db297be47bc8c39ca94403f211414b272b54d44e1`.
+Three.js r187 OBJLoader read 11,520 triangles. Supply the original
+camera externally. From (0.600, 0.230, −0.112) m, cast a Raycaster ray
+along normalized (−1, (479.5 − row)/1280, (639.5 − column)/1280)
+at every column on two rows of the 1280 × 960 image.
+
+| Zero-based row | Open columns between jaws, inclusive | Control with camera Z = −0.100 m |
+| --- | --- | --- |
+| 63 | 435–697 | 508–771 |
+| 127 | 445–685 | 519–760 |
+
+Both intervals matched the source projection. Omitting the 12 mm mount
+offset changed the widths by only one pixel but moved each left edge
+by at least 73 pixels. Compare absolute edges when checking registration.
