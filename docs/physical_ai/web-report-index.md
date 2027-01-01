@@ -7182,6 +7182,22 @@ green. This checks shader inputs, excluding lighting and rasterization.
 GLB SHA-256 `ea6cf091314b4a8d6e5d068fb85f7788c952336406ba2769e62388da309424b9`.
 USDZ SHA-256 `058e2429a7fa3bb387b0c519d6c7a3347ae1bbec45637eb19659a352cb126d81`.
 
+On January 1 the Greneta OBJ export (Run Free) retained the diffuse UVs
+on both signs. Each triangle's mean U was either 2/3 or 5/6. Neither
+MTL map had an offset. Sampling the normal PNGs at those U values at
+mid-height returned (51, 128, 230) for the station and (204, 128, 230)
+for the reference. Both diffuse maps still sampled green.
+
+Interpreting these RGB values as tangent normals gives −36.7355° on the
+station and +36.7355° on the control. Subtracting 0.5 from the station
+normal U alone restored the positive tilt on both triangles. This test
+measures atlas registration before shading, independently of how a
+reader interprets [map_bump](#gripper-normal-maps-in-obj). The Converter
+report appeared as New with the GLB, ZIP and Pillow replay. It requests
+a rebake or a warning when reducing multiple UV sets to one.
+
+OBJ ZIP SHA-256 `a41e3dc2a9f61b00112fdde0d076f0df77c2757815e2a5dc4b864eef3761462d`.
+
 A separate local Storm render checked whether the two signs respond
 to the same viewing direction. A fixed front camera with opposing
 distant lights gave identical centre values across light directions,

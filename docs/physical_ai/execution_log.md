@@ -26660,3 +26660,10 @@ Close this comparison without a report.
 The [WEB OBJ workcell](web-report-index.md#lossless-webp-on-the-workcell-registration-target)
 retained the tag orientation and ID 17. A vertical reflection prevented
 detection in the local control. No follow-up is needed for this export.
+
+### 2027-01-01 — OBJ secondary UV selection
+
+The [paired signs](web-report-index.md#independent-uv-sets-for-colour-and-relief)
+retained diffuse colour but the OBJ station selected the opposite normal
+atlas half. The baked control and prior USDZ agreed with the source.
+The report appeared as New. Await a mapping change before retesting.
