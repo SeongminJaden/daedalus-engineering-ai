@@ -26861,3 +26861,9 @@ conversion or issue submission.
 [WEB USDZ](web-report-index.md#avif-marker-in-the-high-detail-workcell)
 preserved the marker binding, ID and all ordered corners. Independent
 decoding covered the validator's AVIF limitation. No report filed.
+
+### 2027-01-02 — Continuous guard opacity
+
+The [OBJ BLEND comparison](web-report-index.md#continuous-guard-opacity-in-obj)
+isolated repeated alpha multiplication in Three.js r187. Both exported
+dissolve factors survived. Verified a New manual receipt.

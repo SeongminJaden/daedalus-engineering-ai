@@ -22,6 +22,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Guard BLEND](#continuous-guard-opacity-in-obj) | Three.js r187 applies the same opacity through diffuse and dissolve maps | At column 96 check opacity 0.627451 and 0.439216 on the two strips without reader edits. |
 | [Meshopt bearing](#meshopt-bearing-import) | Preview and STL export stop at setMeshoptDecoder | Verify the compressed input loads in both paths and check the seat against the original STL. Record a support warning separately. |
 | [Tactile grid](#tactile-contact-grid-sampling) | Storm shows 144 active pixels on both USDZ panels | At the recorded scale, check for 1,024 pixels on the discrete panel and 144 on the linear control. Record any sampling warning separately. |
 | [Battery indicators](#battery-indicator-emission-in-obj) | Three.js r187 loads the OBJ emission map with a black multiplier | Load a fresh export without MTL edits. Verify that the emission term reads 1011 and that the second indicator remains dark. |
@@ -8163,3 +8164,32 @@ This checks the bound texture directly, before camera projection.
 
 - GLB SHA-256 `0f1fb237faf0101ecd4c231d291f13434ee378acd130e0d3f5d75405551bea7d`
 - USDZ SHA-256 `4f55159c71e53a9d86df8153a9b9fd171ce36da5a5f148407ef635ccba29b1f4`
+
+## Continuous guard opacity in OBJ
+
+On January 2 KST, WEB Converter (Greneta, Run Free, OBJ) processed
+the [inspection strips](#inspection-guard-opacity-in-obj) with both
+materials changed to BLEND and alphaCutoff removed. This isolates
+continuous opacity from threshold interpretation. Validation returned
+zero errors and warnings.
+
+Three.js r187 MTLLoader and OBJLoader assigned transparent MeshPhong
+materials with alphaTest zero and opacity 1 and 0.7. Texture placeholders
+recorded the loader bindings. Pillow decoded the actual files separately.
+The diffuse alpha and dissolve green channels both matched all 16,384
+GLB alpha samples. In the Phong fragment shader, map_fragment multiplies
+diffuse RGBA and alphamap_fragment multiplies alpha by dissolve green.
+For source alpha a and dissolve d the resulting coefficient is d × a².
+
+| Strip at pixel (96, 32) | Source | OBJ shader calculation | Diffuse alpha set to one |
+| --- | ---: | ---: | ---: |
+| Unit | 0.627451 | 0.393695 | 0.627451 |
+| Scaled | 0.439216 | 0.275586 | 0.439216 |
+
+Each strip changed at 8,192 texels. Setting only diffuse alpha to one
+locally restored all samples. The comparison evaluates shader inputs at
+texel centres. It excludes lighting, filtering and camera response.
+The manual Converter report appeared as New.
+
+- GLB SHA-256 `0b40a47d9a06ac70e4f61545f610f038185eba4f27f84772e04686e747da14a6`
+- ZIP SHA-256 `00e2d624bfa528828c4407373b41348a9524ae2a3485d3849f35ce967f5a1eeb`
