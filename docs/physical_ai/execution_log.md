@@ -27199,3 +27199,9 @@ pending. No GPU session or service submission was required.
 used the original 001 scene. Combining parts reversed all 36 gap signs,
 but the archived WEB file retained separate bushings and had larger
 interference throughout. No resubmission or duplicate report.
+
+### 2027-01-02 — Delivery archive integrity
+
+The [archive audit](web-report-index.md#usdz-package-integrity-across-industrial-scenes)
+matched 161 stored files to documented digests. All 80 USDZ packages
+resolved their internal references. No service operation was needed.

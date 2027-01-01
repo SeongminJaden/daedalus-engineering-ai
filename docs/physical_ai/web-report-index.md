@@ -5287,6 +5287,22 @@ A literal string comparison incorrectly marked geometry paths starting
 with `./geometries/` as absent. These checks isolate package integrity
 from the open material reports. They do not establish visual parity.
 
+The January 2 replay expanded coverage to 80 distinct WEB USDZ
+archives. All 2,449 USDA layers and 66 PNGs passed CRC, storage
+and alignment checks. Each package began with model.usda, had unique
+entry names and contained exactly the entries reachable by following
+its authored file references. For a future missing-texture report,
+check the material binding and reader behaviour after verifying the
+package against the original digest.
+
+The local delivery archive also contained 57 OBJ ZIPs, 23 STLs and
+one GLB. All 161 SHA-256 digests matched their storage keys. Of these,
+154 appear directly in this index. Five PCB and pallet digests are in
+the [industrial campaign](web-industrial-campaign.md), one in the
+[packed workcell study](workcell-packed-material.md) and one in the
+[job 619 record](cable-web-619.json). These are archived files.
+Multiple formats can represent one fixture.
+
 ### Reusing an extracted mesh layer
 
 Across the eleven packages, all 171 geometry layers declare
