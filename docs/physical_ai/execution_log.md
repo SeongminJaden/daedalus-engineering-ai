@@ -26585,3 +26585,9 @@ instead of −1510.526 µm. It now evaluates the nearest point on every
 nondegenerate segment before applying the bore radius limit. Both
 [archived meshes](web-report-index.md#bearing-housing-in-stl) retained
 their original results. No service defect or new submission.
+
+### 2027-01-01 — Oblique pallet label
+
+The [local disk filter](web-industrial-campaign.md#pallet-label-blur-tolerance)
+first produced a decoding error at radius 6 pixels with film and 7
+without film. The archived WEB result was unchanged. No new upload.

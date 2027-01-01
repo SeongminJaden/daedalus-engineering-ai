@@ -5993,7 +5993,10 @@ each file. This geometric control excludes beam width and exposure.
 
 The [35° camera and light test](web-industrial-campaign.md#oblique-aisle-view)
 recovered all 41 stripe bits through the film in the archived WEB USDZ.
-The frontal loss was specific to the viewing setup. No issue filed.
+The frontal loss was specific to the viewing setup. A local
+[blur test](web-industrial-campaign.md#pallet-label-blur-tolerance)
+found three bit errors at a six-pixel disk radius through film and
+none with the film hidden. No issue filed.
 
 ## Threaded workcell in USDZ
 

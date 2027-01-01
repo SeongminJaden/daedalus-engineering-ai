@@ -322,6 +322,28 @@ The light moved with the camera. This comparison cannot separate
 view angle from lighting or distinguish individual cartons, which
 share the same pattern.
 
+### Pallet label blur tolerance
+
+Apply a uniform disk to each archived 35° Storm frame. Decode sRGB red
+to linear light and average the pixels at integer offsets satisfying
+x² + y² ≤ r². Use the fixed aisle sample locations and compare against
+the linear equivalent of red byte 128. Direct disk averages and a
+separate SciPy convolution agreed at all 41 locations for each integer
+radius from 0 through 9 pixels.
+
+| Radius (pixels) | Wrong bits with film | Wrong bits with film hidden |
+| ---: | ---: | ---: |
+| 0 through 5 | 0 | 0 |
+| 6 | 3 | 0 |
+| 7 | 6 | 6 |
+| 8 | 13 | 6 |
+| 9 | 18 | 7 |
+
+All errors were dark stripes read as light. At radius 6, hiding the
+film recovered all three. The radii describe an image filter applied
+after rendering. No physical lens calibration or converter fault is
+implied.
+
 ### Pallet label sampling distance
 
 An ideal frontal pinhole model with horizontal focal length 1,000 pixels
