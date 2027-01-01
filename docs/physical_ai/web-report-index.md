@@ -23,6 +23,7 @@ Report status alone does not establish an independent reproduction of a fix.
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
 | [Guard BLEND](#continuous-guard-opacity-in-obj) | Three.js r187 applies the same opacity through diffuse and dissolve maps | At column 96 check opacity 0.627451 and 0.439216 on the two strips without reader edits. |
+| [Solar row](#solar-row-connectivity-in-stl) | Zero-area strip connectors link 24 panels | Check vertex connectivity against the list and the 23 gaps after filtering. |
 | [Specular standards](#specular-calibration-in-usdz) | Three dielectric strengths produce similar highlights | Compare effective shader inputs and linear blue patches against the normal-incidence control. Support inquiry pending. |
 | [Meshopt bearing](#meshopt-bearing-import) | Preview and STL export stop at setMeshoptDecoder | Verify the compressed input loads in both paths and check the seat against the original STL. Record a support warning separately. |
 | [Tactile grid](#tactile-contact-grid-sampling) | Storm shows 144 active pixels on both USDZ panels | At the recorded scale, check for 1,024 pixels on the discrete panel and 144 on the linear control. Record any sampling warning separately. |
@@ -8334,3 +8335,36 @@ with the GLB appeared as New. Extension support remains unconfirmed.
 
 - GLB SHA-256 `54b97f599d28a5ef7d709532c4760a20ce831f2c2b6d0bd06bf099e1defc5da1`
 - USDZ SHA-256 `56c50c77bf4f2f45e6cd8a1b7efeaf3b0e3ba41486a4fb69979a663a73125b5b`
+
+## Solar row connectivity in STL
+
+On January 2 KST, WEB Converter (Greneta, STL, Run Free) exported two
+solar rows in Chrome 159.0.8154.113 on macOS 27.3. The validated GLB
+had zero warnings and errors. Both rows share the same positions for
+24 open panels tilted 25°. The second row is translated 3 m along Y.
+
+The strip uses repeated indices between panels. Expanding with alternating
+winding and skipping repeated-index triples reproduces the explicit
+list exactly. Each of the 23 joins contributes four zero-area triangles
+if retained. The binary STL contained 188 facets, including 92 with
+zero area and zero stored normals. These connectors originated in the
+source topology. They do not cover the gaps with a visible surface.
+
+[Rebuild and check](../../scripts/web_solar_row.py) with
+`python -m scripts.web_solar_row solar-row-001.stl`. Split the STL at
+Z = 1500 mm. In Trimesh 5.2.2, merge coincident vertices and count
+vertex-connected bodies before and after removing zero-area faces.
+
+| Row | STL facets | Bodies before | Bodies after |
+| --- | ---: | ---: | ---: |
+| Indexed strip | 140 | 1 | 24 |
+| Explicit list | 48 | 24 | 24 |
+
+After filtering, all 23 gaps per row measured 20 mm within 0.003 mm.
+The remaining triangles agreed within that tolerance after translation
+and cyclic corner matching. Connectivity-based panel selection can
+therefore change even when the visible surfaces agree. A manual request
+to filter or flag strip connectors appeared as New.
+
+- GLB SHA-256 `5c86ec6231be11ae77c41baa7d750f9b065c5d5c5a2762a53637f8b756f52cbf`
+- STL SHA-256 `f1f26285d7fd4a07c5883b19be48959e1a6e0a274d78e410541eacb43caba5a1`

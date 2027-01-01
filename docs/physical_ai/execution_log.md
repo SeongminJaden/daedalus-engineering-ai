@@ -26906,3 +26906,10 @@ Storm. The archived WEB export and the existing inquiry remain unchanged.
 The [USDZ and OBJ geometry](web-report-index.md#optical-fork-direction-sensing)
 preserved station order and spacing. A simulated flag reversed the pulse
 order at constant speed in both exports and the GLB. No report filed.
+
+### 2027-01-02 — Solar inspection rows
+
+The [WEB STL](web-report-index.md#solar-row-connectivity-in-stl)
+retained 92 degenerate strip connectors. Removing them locally recovered
+24 vertex-connected components and matched the explicit list. Verified
+the manual improvement request with the source attached.
