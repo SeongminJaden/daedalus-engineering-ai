@@ -27184,3 +27184,11 @@ The [WEB battery panel](web-report-index.md#textured-emission-strength-on-batter
 retained the emission multiplier and agreed with the bright reference
 within one green level in Storm. Keep this control for the existing
 constant-emission report. No duplicate submission.
+
+### 2027-01-02 — Registered Draco controls
+
+The [Desktop preflight](app-field-study.md#next-desktop-comparison)
+now exercises the full GLB decoder and section checker with separate
+and combined primitives. Local compression reversed all 36 bore
+decisions when encoding the merged geometry. Desktop testing remains
+pending. No GPU session or service submission was required.

@@ -78,3 +78,33 @@ def test_web_stl_registration_and_missing_axes(tmp_path):
     assembly.export(path)
     with pytest.raises(ValueError, match="units and registration"):
         check(path)
+
+
+@pytest.mark.parametrize("merge", [False, True])
+def test_draco_workcell_section_signs(tmp_path, merge):
+    """Local codec controls for a candidate with or without part boundaries."""
+    from scripts.prepare_animated_slide import parse
+
+    scene = trimesh.load_scene(ROOT / SOURCE_NAME, process=False)
+    for mesh in scene.geometry.values():
+        mesh.visual = trimesh.visual.ColorVisuals(mesh=mesh)
+    model = scene.to_mesh() if merge else scene
+    blob = model.export(file_type="glb", extension_draco=True)
+    doc, _ = parse(blob)
+    codec = "KHR_draco_mesh_compression"
+    assert codec in doc["extensionsRequired"]
+    primitives = [p for mesh in doc["meshes"] for p in mesh["primitives"]]
+    assert len(primitives) == (1 if merge else 147)
+    assert all(codec in p["extensions"] for p in primitives)
+    path = tmp_path / "local-draco.glb"
+    path.write_bytes(blob)
+    assert len(trimesh.load_scene(path, process=False).to_mesh().faces) == 499146
+    report = check(path)
+    for key in ("nominal_clearance_um", "bounds_clearance_um"):
+        gaps = report[key]
+        assert len(gaps) == 36
+        if merge:
+            assert all(-36 < gap < -22 for gap in gaps)
+        else:
+            assert all(18 < gap < 19 for gap in gaps)
+    assert report["midpoint_z_gaps_mm"] == pytest.approx([3.] * 7, abs=.07)

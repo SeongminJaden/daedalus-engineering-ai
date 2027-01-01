@@ -234,6 +234,17 @@ source and output separately. Stop at the first sign reversal,
 merged cable pair or missing marker and isolate the affected part.
 If the export merges parts, use the [unnamed section check](web-report-index.md#unnamed-workcell-sections) on a registered GLB. Keep unresolved sections separate from measured interference. Check the [tray seam baseline](web-report-index.md#tray-seams-before-desktop-compression) before attributing four-face edges to compression. This Desktop comparison is pending.
 
+A [local Draco control](../../tests/test_merged_workcell.py) isolates
+the effect of grouping before encoding. With Trimesh 5.2.2 and DracoPy
+2.2.0, remove visual attributes and encode positions at 14 bits. Both
+decoded controls retained 499,146 triangles. At the nominal pin axes
+the 147-primitive export gave +18.177 to +18.212 µm clearance.
+Combining the same geometry into one primitive before encoding gave
+−35.354 to −22.837 µm. All 36 signs changed under both axis conventions.
+The seven cable gaps stayed positive in both cases. Record primitive
+count alongside triangle count when reviewing a delivery. These local
+controls establish no Desktop encoder settings or service defect.
+
 Record the Desktop job ID and hashes of the input and delivery together.
 The section checker stops if any world bound differs by more than 1 mm
 from the source envelope (−80, 0, −840) to (1240, 826, 120) mm. This
