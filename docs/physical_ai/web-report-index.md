@@ -7078,3 +7078,28 @@ No new camera render was measured. Revisit only after a codec change.
 | --- | --- | --- |
 | workcell-webp-001 | `4ad651b09ab843e755c288ac4710e2c38609ef186fb8f103715d38e2759ad010` | `609fb17df3d13e8a4fba7ce89a467c854ac076fcf39fb8c65f2264520747a693` |
 | workcell-webp-tag-001 | `7669007c0ef2163f37941f2bc46a2111f4a95fdd9a01d8f64a5c5a0ee4460210` | `ced86bbf3d190358e1343b9bccd9ed6dc683804f2e2368cdbef44adacb7abd9a` |
+
+### Independent UV sets for colour and relief
+
+On January 1 KST, WEB Converter → Greneta → USDZ → Run Free preserved
+two texture coordinate sets within one material in `relief-uv-001`.
+The source passed Khronos validation without errors or warnings and
+the output passed usdchecker.
+
+Start with the [station pair](../../scripts/web_station_diffuse.py).
+Swap the station's two UV attributes. Both diffuse slots now select
+UV0, centred at (0.75, 0.5). Supply tangent (1, 0, 0, 1) at every
+corner. Add a 256 × 128 RGB normal map with (204, 128, 230) in the
+left half and (51, 128, 230) in the right. Select UV1 on the station.
+Use the left colour throughout the control normal map and select UV0.
+
+In the flattened USDZ, Material_32 reads diffuse from st and normal
+from st1. Material_31 reads both from st. All four UV transforms are
+identity. Texture_39 at (192, 64) is green on both signs. Texture_41
+at (64, 64) and Texture_40 at (192, 64) both give a positive X tilt
+of 36.7355° from atan2(153, 205) after normal decoding. Substituting
+st for st1 would reverse the station tilt while leaving both signs
+green. This checks shader inputs, excluding lighting and rasterization.
+
+GLB SHA-256 `ea6cf091314b4a8d6e5d068fb85f7788c952336406ba2769e62388da309424b9`.
+USDZ SHA-256 `058e2429a7fa3bb387b0c519d6c7a3347ae1bbec45637eb19659a352cb126d81`.

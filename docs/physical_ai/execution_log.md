@@ -26510,3 +26510,9 @@ colours and positions. No issue filed.
 preserved AprilTag 17 under lossless WebP encoding. The unused texture
 control and the active tag case both matched all 150 reference archive
 members. No issue filed.
+
+### 2027-01-01 — Independent surface texture coordinates
+
+[WEB USDZ](web-report-index.md#independent-uv-sets-for-colour-and-relief)
+preserved the green indicator and positive normal tilt when the
+material used separate UV sets. No issue filed.
