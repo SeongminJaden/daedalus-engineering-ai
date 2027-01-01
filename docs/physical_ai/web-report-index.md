@@ -7146,3 +7146,24 @@ Replay with `python -m scripts.web_diaphragm_fan diaphragm-fan-001.stl`.
 
 GLB SHA-256 `187613063a65f44a9cd876ec92ae4cd37904c42019a4e1ea2562a92fc9b47cec`.
 STL SHA-256 `867cdde1311196c1d72ff1ecdba27a51469cf59ee2c381f5f75cd86361ee0c60`.
+
+### Rail survey coordinates in STL
+
+On January 1 KST, WEB Converter → Greneta → STL → Run Free exported
+the [three rail stations](#rail-survey-coordinates-in-obj) to a
+3,684-byte binary STL. Read 72 little-endian facet records from
+byte 84. The inner X coordinates in millimetres were (−10, 10),
+(63990, 64010) and (4096990, 4097010). Trimesh independently separated
+six closed 12-face blocks with the same bounds. The 19.9 mm gauge
+retained 0.1 mm total clearance at every station.
+
+A local control rounded the far pair to float32 in metres before
+scaling to millimetres and rounding again for binary STL. It gave
+19.5 mm, enough to reverse the gauge result. Scaling in double
+precision before the final float32 cast reproduced all three delivered
+gaps. The test distinguishes these numerical outcomes without
+establishing the converter's internal arithmetic. At 4,097,000 mm the
+float32 spacing is 0.25 mm. The integer offsets in this fixture are
+exactly representable there. No issue filed.
+
+STL SHA-256 `a4f7fbbaecd4b1158b6ea4e474afd3625062b31d684e61ced76ef4483bf2b38f`.

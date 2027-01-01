@@ -26526,3 +26526,10 @@ to the diffuse UV set reversed the response only on that sign.
 [WEB STL](web-report-index.md#indexed-diaphragm-fan) retained the
 offset hub, winding and projected volume of both diaphragm surfaces.
 Hold further checks until the importer changes.
+
+### 2027-01-01 — Rail survey precision in binary STL
+
+[WEB STL](web-report-index.md#rail-survey-coordinates-in-stl)
+retained the 20 mm slot at all three stations, including 4,097 m.
+Only the local early-rounding control reversed the gauge decision.
+No further conversions are planned for this fixture.
