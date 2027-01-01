@@ -4540,6 +4540,18 @@ above 1°. This checks stored directions before lighting.
 
 OBJ ZIP SHA-256 `20637fcd4885d1b70f8157f049bb0ca49bbda7960d3d26c7cdfcceeab7d30f06`.
 
+The January 1 Greneta USDZ export (Run Free) passed usdchecker.
+OpenUSD retained the parent and child at
+`syntheticscaledfixture/bushing00/Geometry`, with vertex normals and
+subdivision disabled. All face indices matched. Applying the composed
+world transform gave at most 0.05751 µm of position error. Transforming
+the normals by the inverse transpose and comparing directions with the
+GLB gave a maximum angle below 0.000006°. A reader using the position
+matrix's linear part instead would exceed 1° at 16,380 of 36,864 corners.
+This last result is a local control. Both deliveries passed.
+
+USDZ SHA-256 `b8c7470c50425bddd775e225936289461891511a5d25735a7f8ccc2b2562cc6f`.
+
 ## Scaled fixture OBJ
 
 On December 30, 2026 KST, WEB Converter (Greneta, Run Free) exported

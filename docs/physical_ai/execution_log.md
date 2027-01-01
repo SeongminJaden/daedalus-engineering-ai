@@ -26711,3 +26711,9 @@ interference with the 2 mm gauge. No report filed.
 Both [flange joints](web-report-index.md#process-elbow-mating-faces-in-stl)
 retained contact at all 192 samples. The 384 edges shared by four faces
 were already present after welding coincident source vertices. No report filed.
+
+### 2027-01-01 — USDZ bushing hierarchy
+
+The [USDZ workcell](web-report-index.md#explicit-normals-under-a-scaled-parent)
+retained the scaled parent and rotated child. World normal directions
+matched the GLB within 0.000006°. Close this comparison without a report.
