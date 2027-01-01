@@ -7325,3 +7325,25 @@ appeared as New. Retest after a change to texture export or disclosure.
 
 GLB SHA-256 `874ece4e52f0ab48f4ce0710ac64ea7ac30e74beaa89a470c52a8d352aa7bec8`.
 USDZ SHA-256 `e7992a35053f136260469736cf07434926e76ca7cead5dea56eef3e38f041322`.
+
+### Optical scale recovery with OBJ
+
+On January 1 KST, the WEB Greneta OBJ route preserved the original
+8191 × 257 map for the [same scale](#optical-scale-texture-resampling).
+The MTL points to linear-scale-001_tex_0.png with unit diffuse colour.
+All decoded RGB bytes matched the embedded GLB image. Both tracks
+retained their 8190 and 1023 transitions respectively at threshold 128.
+The GLB and USDZ span the same 819.1 mm width and full horizontal UV
+range. The fine 0.2 mm period spans two source texels and about one
+USDZ texel. Retain the OBJ map when transferring this static scale.
+
+ZIP SHA-256 `d8b2358f55e691acb1ddeba28fc1e669129ee2f06c3648f69d4405d0d4a72322`.
+
+### Issue history visibility
+
+On January 1 KST, a new WEB submission displaced the oldest visible
+entry without changing the displayed count of 50. The previous first
+49 rows matched rows 2 through 50 after excluding row numbers.
+Reloading showed no older-page control. The history report appeared
+as New and displaced a second entry. Retain dated receipts separately.
+The observation establishes neither deletion nor a change in scoring.

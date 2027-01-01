@@ -26597,3 +26597,10 @@ without film. The archived WEB result was unchanged. No new upload.
 The [WEB USDZ texture](web-report-index.md#optical-scale-texture-resampling)
 lost the fine optical track during conversion. The coarse control
 preserved all 1023 transitions. The Converter report appeared as New.
+
+### 2027-01-01 — Optical scale fallback and report history
+
+The [OBJ map](web-report-index.md#optical-scale-recovery-with-obj)
+preserved both tracks. The [history inquiry](web-report-index.md#issue-history-visibility)
+concerns access to earlier replies. Jobs 339 and 346 left the visible
+list in that order. Keep their recorded dispositions.
