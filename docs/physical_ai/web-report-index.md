@@ -8136,8 +8136,21 @@ The material library and both PNG paths contained spaces. Of 3,280 faces,
 matching the GLB. The 1024 × 512 diffuse image retained every RGB sample
 including the six weld rings. Matching all 819 painted vertices by position
 rounded to six decimals in metres gave a maximum UV component difference
-below 0.00000051. This checks diffuse lookup only. The previously reported
-normal map interpretation remains separate.
+below 0.00000051. The following check isolates normal map registration.
+
+On January 2, the PNG referenced by map_bump matched the source
+normal texture exactly. Vertical reflection changed 94,644 RGB texels.
+For columns 112 + 160i (i = 0 through 5) and rows 89 and 102, project
+texel centres to X = (column + 0.5)/4 − 128 and Y = 64 − (row + 0.5)/4
+in mm. Locate the covering painted triangle in XY and interpolate its
+OBJ texture coordinates using the separate face indices. Sampling
+at (u, 1 − v) recovered all 12 addresses. The green channel measured
+148 on the upper shoulders and 107 on the lower shoulders. At the
+reflected coordinates on rows 422 and 409 all 12 values were 128.
+
+This rules out a vertical image displacement at the sampled locations.
+The [reader's interpretation of RGB as height](#gripper-normal-maps-in-obj)
+remains a separate concern.
 
 | File | SHA-256 |
 | --- | --- |

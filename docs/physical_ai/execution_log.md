@@ -27061,3 +27061,9 @@ between witness and guard. No issue filed.
 The [OBJ panel comparison](web-report-index.md#interleaved-panel-obj-attributes)
 recovered the source index order at all 4,608 corners. No MTL map
 was available to test texture orientation. No issue filed.
+
+### 2027-01-02 — Painted flange OBJ relief registration
+
+The [normal texture](web-report-index.md#painted-flange-obj-material-lookup)
+retained all 12 weld shoulder addresses. The 12 mirrored samples
+returned flat paint. No new conversion or report was needed.
