@@ -22,6 +22,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Meshopt bearing](#meshopt-bearing-import) | Preview and STL export stop at setMeshoptDecoder | Verify the compressed input loads in both paths and check the seat against the original STL. Record a support warning separately. |
 | [Tactile grid](#tactile-contact-grid-sampling) | Storm shows 144 active pixels on both USDZ panels | At the recorded scale, check for 1,024 pixels on the discrete panel and 144 on the linear control. Record any sampling warning separately. |
 | [Battery indicators](#battery-indicator-emission-in-obj) | Three.js r187 loads the OBJ emission map with a black multiplier | Load a fresh export without MTL edits. Verify that the emission term reads 1011 and that the second indicator remains dark. |
 | [Fuse banks](#repeated-obj-labels-and-bank-selection) | Five OBJ name lookups select the bank 120 mm away | Resolve all 15 parts by name and verify the upper red caps at X = −72 and +48 mm. |
@@ -7993,3 +7994,39 @@ The three red bytes were 79, 236, 236 in each pose and both files.
 Locally replacing U with 1 − U changed both triples to 114, 119, 118
 without moving either bore. The check covers paint registration and
 static fit. It does not test normal-map shading.
+
+## Meshopt bearing import
+
+On January 1, 2027, Chrome 159.0.8154.113 on macOS 27.3 displayed
+`THREE.GLTFLoader: setMeshoptDecoder must be called before loading compressed files`
+in WEB Converter preview and again in Post-process after Greneta → STL →
+Run Free. No STL appeared. The [uncompressed housing](#bearing-housing-in-stl)
+previously completed this route with 14.127 µm sampled seat clearance.
+
+With glTF Transform 4.5.1 NodeIO and meshoptimizer 0.24.0, register
+EXTMeshoptCompression and the encoder and decoder dependencies. Read the
+original GLB and call `doc.createExtension(EXTMeshoptCompression).setRequired(true)`
+before writeBinary. No quantization transform was applied. The GLB
+shrank from 1,826,508 to 899,724 bytes. SHA-256 of seat-meshopt-001.glb
+was `b2b48cf18f4277b7260c92678322ea05478b6ef0a46da8443c42e39e4e5ccd04`.
+The validator skipped the extension. Independent readback matched the
+position arrays and sorted triangle triples after cyclically rotating
+each triple to start at its smallest index, preserving winding.
+
+For each input ArrayBuffer, run this Three.js r187 check with and
+without the decoder line.
+
+```js
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+
+const loader = new GLTFLoader()
+loader.setMeshoptDecoder(MeshoptDecoder)
+const { scene } = await loader.parseAsync(bytes, '')
+```
+
+Without that line only the compressed file reproduced the message.
+With it both files loaded 50,709 positions and 101,434 triangles. The
+local result isolates a loader configuration that reproduces the error.
+The service implementation remains unverified. The manual report appeared
+as New with both inputs and the earlier control STL selected for submission.

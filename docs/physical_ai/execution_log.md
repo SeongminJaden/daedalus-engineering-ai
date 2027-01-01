@@ -26817,3 +26817,9 @@ The [frame preflight](app-field-study.md#paired-camera-check) distinguished
 the archived WEB detection, the local UV control miss and the excluded
 view when the failed control became the source. Desktop output remains
 pending.
+
+### 2027-01-01 — Compressed bearing housing
+
+[Meshopt import](web-report-index.md#meshopt-bearing-import) failed in
+WEB preview and STL export. A local Three.js decoder control recovered
+the original geometry. Verified a New Converter receipt.
