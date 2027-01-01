@@ -8887,3 +8887,21 @@ at every column on two rows of the 1280 × 960 image.
 Both intervals matched the source projection. Omitting the 12 mm mount
 offset changed the widths by only one pixel but moved each left edge
 by at least 73 pixels. Compare absolute edges when checking registration.
+
+### Jaw tab OBJ cutout location
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) processed the
+[paired tabs](#jaw-tab-001) after zero GLB validation errors or warnings.
+The 553-byte ZIP had SHA-256
+`e2a1f096df3bb7d930954bebac31fa7f86db78ebdce8f1aad4eb45ebba00617f`.
+Both the inherited reflection and baked control produced three triangles
+with +Z winding and matching explicit normals.
+
+Project metre coordinates to (600 + 10000X, 200 − 10000Y) in a
+1200 × 400 front view. Each projected tab occupies 92,800 square pixels.
+Subtract its area-weighted centroid from the first moment of its
+400 × 240 bounding rectangle and divide by the missing area of 3,200
+square pixels. The cutout centroids were (126.67, 106.67) and
+(726.67, 106.67), matching the upper-left triangular cuts. A horizontal
+reflection about either tab centre would shift the missing centroid
+by 346.67 pixels without changing area. These are continuous projections.

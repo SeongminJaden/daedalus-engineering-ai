@@ -27073,3 +27073,9 @@ returned flat paint. No new conversion or report was needed.
 The [WEB OBJ gripper](web-report-index.md#wrist-camera-replay-on-obj)
 matched both source apertures under the original camera. A displaced
 camera shifted the jaw edges with little width change. No issue filed.
+
+### 2027-01-02 — Jaw tab OBJ cutout location
+
+Both [OBJ tabs](web-report-index.md#jaw-tab-obj-cutout-location)
+retained the expected winding and corner location after reflection.
+No issue filed.
