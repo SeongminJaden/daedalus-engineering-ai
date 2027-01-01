@@ -26680,3 +26680,10 @@ without a report.
 The [archived OBJ](web-report-index.md#conveyor-roller-alignment-in-the-archived-obj)
 retained all 24 roller axes. A local far-end shift was detectable on
 every roller. No new service run or report.
+
+### 2027-01-01 — Full-length cable spacing
+
+The [high-detail OBJ](web-report-index.md#full-cable-separation-in-the-high-detail-obj)
+preserved 3 mm separation across all seven adjacent pairs. Independent
+bounds extend the previous midspan observation to the entire static run.
+No new service job or report.

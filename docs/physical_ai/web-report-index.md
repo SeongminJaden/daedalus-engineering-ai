@@ -4653,6 +4653,22 @@ gap. Direct intersection by OBJ object name independently gave the
 same result. A local 1 mm shift reduced the last gap to 2 mm.
 This single section cannot establish separation along the entire cable.
 
+### Full cable separation in the high-detail OBJ
+
+For the archived WEB `complex-workcell-002` ZIP, resolve each cable's
+face indices against the global OBJ vertex list. Each of the eight
+cables referenced 3,096 positions. Compare with the corresponding GLB
+meshes after applying node transforms.
+
+Sort cables by minimum Z. For each adjacent pair, subtract the lower
+cable's maximum Z from the upper cable's minimum Z. This positive gap
+bounds the distance between any two surface points from below because
+each triangle lies within its vertex Z range. The closest pair of
+vertices supplies an upper bound. Both bounds agreed to 0.0000001 mm
+for all seven pairs in each file. The source gaps ranged from 2.9999986
+to 3.0000024 mm and all OBJ gaps were 3.0000000 mm. This establishes
+full-length separation for the static meshes, excluding cable flexure.
+
 ## Offset hinge OBJ
 
 30 December 2026, 15:22 KST. WEB Converter → right-hinge → OBJ → Run Free.
