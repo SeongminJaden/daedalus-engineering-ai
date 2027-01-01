@@ -22,6 +22,8 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Tactile grid](#tactile-contact-grid-sampling) | Storm shows 144 active pixels on both USDZ panels | At the recorded scale, check for 1,024 pixels on the discrete panel and 144 on the linear control. Record any sampling warning separately. |
+| [Battery indicators](#battery-indicator-emission-in-obj) | Three.js r187 loads the OBJ emission map with a black multiplier | Load a fresh export without MTL edits. Verify that the emission term reads 1011 and that the second indicator remains dark. |
 | [Fuse banks](#repeated-obj-labels-and-bank-selection) | Five OBJ name lookups select the bank 120 mm away | Resolve all 15 parts by name and verify the upper red caps at X = −72 and +48 mm. |
 | [Relief atlas](#independent-uv-sets-for-colour-and-relief) | OBJ applies the diffuse UVs to the station normal map | Both signs should stay green with +36.7355° tilt at interior texel centres. Check any fallback warning separately. |
 | [388 sidedness](#web-388-reverse-side-visibility) | The Digital Twin export makes the open scan visible from below | Confirm the preset policy. With source culling, expect 160,000 front pixels and zero rear pixels in the paired views. |
