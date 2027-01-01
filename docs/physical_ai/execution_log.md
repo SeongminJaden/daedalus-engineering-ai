@@ -26797,3 +26797,10 @@ all eight paths. Local calculation only. No repeat conversion or report.
 The [WEB static export](web-report-index.md#guarded-indexer-in-stl)
 retained the initial clearance across 500,182 triangles. An independent
 planar check confirmed the triangle distance. No report filed.
+
+### 2027-01-01 — Wrist camera visibility
+
+[Archived wrist views](web-report-index.md#camera-on-a-rotated-wrist)
+agreed with independent GLB coverage at all 2,560 sampled pixels. The
+visible gap differed from the centre section in both views. No new
+service operation or defect report.

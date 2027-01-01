@@ -7167,6 +7167,23 @@ Khronos validation and usdchecker passed.
 GLB SHA-256 `81161e355365513484d130aaa1b376a03a3e37a412af7f5cf1a039721b38adb0`.
 USDZ SHA-256 `0312c4103641d9ba37d2b442fef39cb3767a6c33e7147639534d64b92fe7b648`.
 
+**Visible aperture.** Apple usdrecord (Storm, width 1280) produced
+identical 1280 × 960 RGBA frames with HandEye and Reference. Independently
+project all 11,520 GLB triangles into the camera. Intersect each projected
+triangle with the horizontal line at row + 0.5 and take the union of its
+covered pixel centres. Both rows agreed with Storm alpha above 127 at all
+2,560 samples.
+
+| Zero-based row | Open columns inclusive | Visible width | Width at wrist Z = 0 |
+| --- | --- | ---: | ---: |
+| 63 | 435–697 | 263 px | 275.2 px |
+| 127 | 445–685 | 241 px | 249.6 px |
+
+The jaws extend 9 mm to either side of the section plane. Their projected
+surfaces narrow the visible opening. Using the silhouette alone to infer
+mechanical clearance would underestimate the centre-section width in
+both views even though the two cameras agree.
+
 ### Packed finish maps on curved panels
 
 On January 1, WEB Converter (Greneta, USDZ, Run Free) processed
