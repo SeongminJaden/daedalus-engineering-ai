@@ -9203,3 +9203,27 @@ in both views. Shifting by −3 yielded 6994 and +2 yielded A650.
 The nominal column is the third pixel in each four-pixel cell.
 The asymmetric limits follow from that sampling choice. This is a
 fixed-grid synthetic reader without registration correction.
+
+### Shared image on two docking signs
+
+On January 2 KST, WEB Converter → Greneta → USDZ (Run Free) converted
+`dock-wrap-001.glb`. In the [AGV fixture](#dock-marker-001), assign
+both signs the upper sign's UV accessor and PNG. Keep mirrored U on
+the upper sign and use repeat on the lower sign. Both clamp V.
+The first tile should match. The second should distinguish inward
+arrows from two right arrows. The GLB passed glTF Validator without
+errors or warnings. The 8,561-byte USDZ passed usdchecker.
+
+The two USD shaders referenced the same PNG and retained distinct
+wrapS values. Using the original 640 × 400 Storm camera and red
+threshold of 120, the left halves differed at zero pixels and the
+right halves at 5,186 pixels. Both 512 × 128 masks matched their
+source predictions exactly. At crop column 358, row 92, red was
+243 above and 51 below. This isolates wrap selection from filtering.
+
+SHA-256 in GLB and USDZ order follows.
+
+```text
+1a6929b262c58363c923764ca4b6c503a2ce0247f267e6b2d55114ddd3a1db69
+f9d15d01ee610f98b34f029fbcb4c83d5bc4a795022ef038d5776bae8709ba18
+```

@@ -27165,3 +27165,9 @@ No additional service run or report was needed.
 Both embedded cameras in the [archived WEB delivery](web-report-index.md#sorter-routing-at-four-pixels-per-bit)
 preserved the routing word on both labels at four pixels per bit.
 Mirroring reversed the word as expected. No service rerun or report.
+
+### 2027-01-02 — Shared docking texture
+
+[WEB USDZ](web-report-index.md#shared-image-on-two-docking-signs)
+preserved both addressing modes on a single image. Both rendered
+arrow masks matched their references. No issue filed.
