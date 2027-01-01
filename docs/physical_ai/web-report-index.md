@@ -8602,6 +8602,17 @@ For a linear scalar control, replicate round(51 + 0.8 R) into RGB to
 apply the source occlusion strength. OpenCV addWeighted returned 16,384
 texels each at 107 and 227, consistent with the Pillow histogram.
 
-This measures a file interpretation risk. A reader that ignores map_Ka
-would show no such tint. Verify the target reader under neutral ambient
-light before attributing a rendered colour change to this export.
+Neither of two tested readers bound the ambient image for shading.
+Trimesh 5.2.2 retained its filename in SimpleMaterial.kwargs['map_ka'].
+The material image and converted PBR occlusionTexture were both empty.
+The tag's diffuse image matched all 160 × 160 source pixels and populated
+baseColorTexture.
+
+In Three.js r187, parse the MTL with MTLLoader, replace the library's
+loadTexture with a function that records the URL and returns a new Texture,
+then parse the OBJ with OBJLoader.setMaterials(library). Only the tag
+texture was requested. All 12 bushings shared one material with neither
+map nor aoMap. Changing only map_Ka to map_Kd in memory made the loader
+request both PNGs and bind the second to map. This control isolates
+keyword handling. Using the packed image as diffuse would misrepresent
+the material. Neither result demonstrates a rendered tint.

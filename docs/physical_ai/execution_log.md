@@ -26988,3 +26988,9 @@ The archived [OBJ ambient map](web-report-index.md#packed-channels-in-the-obj-am
 retained roughness and metallic values alongside occlusion. A scalar
 control separated the two occlusion levels. Reader behaviour remains
 unverified, so no issue was filed.
+
+### 2027-01-02 — Ambient texture reader controls
+
+[Trimesh and Three.js](web-report-index.md#packed-channels-in-the-obj-ambient-map)
+both loaded the tag diffuse binding and skipped the packed ambient image
+for shading. The proposed tint remains hypothetical. No issue filed.
