@@ -7562,6 +7562,16 @@ model. No issue filed.
 GLB SHA-256 `ebd7553ed212cd5237d35bf6bebc15a2d20dc8229f8d1e6d6b393ede17d6bf71`.
 STL SHA-256 `80ceb88ff5089dae88ce217c57a71b184374f408940f4fd27d2fdfbf9dfcb43d`.
 
+The January 1 Greneta USDZ export (Run Free) passed usdchecker. In
+OpenUSD world coordinates both strips cleared the stops by 1.600 mm
+at Z = +25 mm and started at Y = 3.000 mm at Z = −25 mm. After
+mapping STL coordinates to (X, Z, −Y) in millimetres, every USDZ
+vertex was within 0.0011 µm of an STL vertex. The two strips also
+shared identical face indices. Corresponding normal components differed
+by less than 2 × 10⁻⁸. These checks cover the default pose only.
+
+USDZ SHA-256 `77b885ac3eca02a123a2bb327752895b7a390d5d046f7dbb37b88573c29c2326`.
+
 ### Hollow block cutaway visibility
 
 A January 1 local replay of [WEB 386](hollow-block-web-386.json)

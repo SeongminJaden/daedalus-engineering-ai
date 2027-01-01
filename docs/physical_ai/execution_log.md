@@ -26699,3 +26699,9 @@ transform control exceeded 3.5°. No report was necessary.
 Both [sleeves](web-report-index.md#cable-band-boundaries-in-usdz) kept
 their 16-symbol codes. The extra transition at column 186 also occurred
 in the source JPEG and its decoded PNG control. No report filed.
+
+### 2027-01-01 — Probe contact in USDZ
+
+The [USDZ probe](web-report-index.md#leaf-probe-with-sparse-morph-deltas)
+matched the baked control and the STL tip gap. Both predict 0.4 mm
+interference with the 2 mm gauge. No report filed.
