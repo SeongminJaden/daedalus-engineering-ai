@@ -4739,6 +4739,30 @@ pair, one maximum per ring, bounded any gap change by 0.03055 µm.
 This static conversion preserved the chain topology. Job 613 used a
 different operation and returned an optimized GLB. No issue filed.
 
+### Interlocked chain OBJ
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) exported the
+[same source](#interlocked-chain-stl) after validation with zero errors
+and warnings. Ignoring names and welding equal coordinates recovered
+12 closed rings from 36,864 vertices and 73,728 triangles. The refined
+tube bound was 0.3894997 mm or greater across 66 pairs. The smallest
+triangle clearance occurred between rings 9 and 10 in both files,
+0.399749 mm in OBJ and 0.399751 mm in GLB.
+
+For an independent numerical check, sort shells by X centroid. About
+each bounding box centre, round the polar angle in alternating XY and
+XZ planes to the nearest of 128 bins. Average the 24 vertices per bin
+and close the resulting polygon. For segment vectors a and b and
+midpoint separation r, sum (a × b) · r / (4π ‖r‖³) over segment pairs.
+
+In each file, 11 absolute Gauss integral estimates rounded to one and
+55 to zero. The maximum deviation from an integer was below 0.000402.
+Moving the first reconstructed loop 40 mm along negative X reduced
+the count to ten without changing the number of loops. This control
+tests the static classification, not a feasible path for extracting a link.
+
+OBJ ZIP SHA-256 `7e4a9ad612a7866a66b782610f2323309981f096c5faae55ac7a9ceac1136797`.
+
 ## Pallet film render
 
 The [SceneKit comparison](web-industrial-campaign.md#pallet-film-in-scenekit)

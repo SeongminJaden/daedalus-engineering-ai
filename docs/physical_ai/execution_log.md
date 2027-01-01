@@ -26919,3 +26919,9 @@ the manual improvement request with the source attached.
 [Exact vertex matching](web-report-index.md#exact-facet-duplicates-across-web-stl-exports)
 found no repeated facets within 22 archived exports. Duplicate removal
 alone would leave the solar connectors intact. No new submission.
+
+### 2027-01-02 — Chain capture in OBJ
+
+The [OBJ export](web-report-index.md#interlocked-chain-obj) preserved
+11 linked pairs and positive separation. Moving one reconstructed end
+loop clear reduced the numerical count to ten. No issue filed.
