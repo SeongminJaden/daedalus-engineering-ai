@@ -27043,3 +27043,9 @@ without moving any position. No converter issue filed.
 All seven [louver openings](web-report-index.md#louver-obj-viewing-angles)
 passed two of 1,000 sampled rays at 5.70° and none at 5.72°, consistent
 with the analytical visibility limit. No issue filed.
+
+### 2027-01-02 — Weld tangent frames
+
+The [local frame calculation](web-report-index.md#weld-tangent-frames-before-rendering)
+predicted the existing Storm reversal at all six impressions with
+unchanged texel addresses. No repeat conversion or duplicate report.

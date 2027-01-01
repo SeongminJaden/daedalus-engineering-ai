@@ -8787,3 +8787,31 @@ at Z = −50 mm with 1,000 rays centred in 0.01 mm bins. Start each ray
 All seven slots agreed. The ideal clear width is max(0, 10 − 100 |tan θ|)
 in mm, reaching zero at 5.7106°. This limit applies to parallel rays.
 The earlier 9.5 mm gauge test uses a different axis and finite width.
+
+### Weld tangent frames before rendering
+
+A January 2 check of the [archived flange pair](#weld-flange-001)
+recovered the [Storm contrast reversal](#vertical-weld-response-in-storm)
+in a local geometric model. The paint mesh retained all 1,348 triangle
+index triples. The signed UV determinant changed from negative to
+positive on every triangle. Both files decoded to identical normal RGB.
+
+For each triangle, solve the two UV edge equations for the two position
+derivatives. Normalize the first and orthogonalize the second against it
+before normalizing. Use the winding normal for the third axis. At the
+[24 source sample centres](../../scripts/check_web_weld_relief.py),
+transfer barycentric weights to USD st and read the image at (s, 1−t).
+All samples selected the original texel. Transform the normalized
+signed RGB vector through each file's frame.
+
+| Sample and component | GLB | USDZ | USDZ with green negated after decoding |
+| --- | ---: | ---: | ---: |
+| Top Y | −0.1612 | +0.1612 | −0.1612 |
+| Bottom Y | +0.1612 | −0.1612 | +0.1612 |
+| Left X | +0.1612 | +0.1612 | +0.1612 |
+| Right X | −0.1612 | −0.1612 | −0.1612 |
+
+All six welds agreed to four decimals. The local correction reduced
+the maximum component discrepancy to below 0.00000155. This calculation
+uses per-face derivatives. Neither file supplies explicit tangents,
+so the result depends on how a reader constructs its shading frame.
