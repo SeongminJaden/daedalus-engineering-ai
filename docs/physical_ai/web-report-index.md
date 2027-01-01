@@ -7389,3 +7389,23 @@ measure rendered contrast or contact friction. Submitted the GLB,
 ZIP and Node replay. The report appeared as New.
 
 ZIP SHA-256 `f4204e57d81dc9e991993f412e61f58a33fb68a9b957eb2a589b89e698368d4f`.
+
+### Cable identification bands
+
+On January 1 KST, WEB Converter (Greneta, OBJ, Run Free) processed
+wire-id-001. Two 68 mm long, 12 mm diameter synthetic sleeves carry
+16 bands each. One uses a 272 × 48 JPEG (quality 90, 4:2:0). The
+other uses a PNG of the decoded JPEG pixels to separate conversion
+from original compression. The GLB passed validation without warnings.
+
+The MTL bound two PNGs with unit diffuse factors. Each matched all
+13,056 decoded source RGB pixels. At every indexed face corner, U
+agreed with 0.5 + Z / 0.068 within 0.000001 for Z in metres. Sample
+row 24 at columns 8 + 17j for j from 0 through 15. Assign the nearest
+RGB triple by Euclidean distance in byte space. Using (202,41,31),
+(31,70,199), (35,156,77) and (237,194,27) in that order, both maps
+returned 0123103202130321. This checks stored colours and axial
+registration before lighting. No issue filed.
+
+GLB SHA-256 `dba5d99f2f7910f6332243c411ad4c6e50a7a805b6bf523883a5ef472d6cb67d`.
+ZIP SHA-256 `bae32752d353b0a64347992b9a2002ce1bec629b248f5c15089185c5eabff9dc`.

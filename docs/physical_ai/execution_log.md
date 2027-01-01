@@ -26616,3 +26616,9 @@ copy of the alpha data recovered both inspection windows.
 The [Three.js control](web-report-index.md#gripper-normal-maps-in-obj)
 isolated a normal texture routed to a height input. The WEB report
 appeared as New. Check the binding again after an exporter change.
+
+### 2027-01-01 — Cable identification
+
+Both [WEB OBJ sleeve maps](web-report-index.md#cable-identification-bands)
+retained all sixteen band identities and matched the decoded source.
+The JPEG and PNG inputs shared the same colour reference.
