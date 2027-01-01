@@ -26729,3 +26729,9 @@ A local truncation control detected every affected face. No APP run.
 [Five repeated labels](web-report-index.md#repeated-obj-labels-and-bank-selection)
 redirected Three.js name lookups by 120 mm. A local bank prefix restored
 all selections. The improvement request appeared as New.
+
+### 2027-01-01 — Diaphragm contact directions in USDZ
+
+The [indexed fan and triangle list](web-report-index.md#indexed-diaphragm-fan)
+matched in geometry and shading. Hub normals differed from individual
+face normals by up to 10.790°. No duplicate smoothing report filed.

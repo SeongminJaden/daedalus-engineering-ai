@@ -7365,6 +7365,21 @@ Replay with `python -m scripts.web_diaphragm_fan diaphragm-fan-001.stl`.
 GLB SHA-256 `187613063a65f44a9cd876ec92ae4cd37904c42019a4e1ea2562a92fc9b47cec`.
 STL SHA-256 `867cdde1311196c1d72ff1ecdba27a51469cf59ee2c381f5f75cd86361ee0c60`.
 
+The January 1 Greneta USDZ export (Run Free) passed usdchecker.
+OpenUSD recovered both hubs 60 mm apart. All 192 triangles faced +Z.
+The largest absolute world coordinate difference from the explicit
+GLB triangles after placement was 0.00000559 mm. Each surface measured
+1,833.42598 mm² with an XY projection of 1,808.26584 mm².
+
+Both USDZ meshes supplied one shading normal per vertex. Comparing
+each indexed normal to the ordered face cross product gave a maximum
+angle of 10.790° at the shared hub and 0.351° along the rim. Both
+encodings gave the same result. Use triangle normals for contact
+direction. The shading difference is consistent with the existing
+[plate smoothing observation](#worn-plate-usdz-shading).
+
+USDZ SHA-256 `f5fd01b835807ed5ae14af672d14176687cd7f083df37c21a175dc4138310582`.
+
 ### Rail survey coordinates in STL
 
 On January 1 KST, WEB Converter → Greneta → STL → Run Free exported
