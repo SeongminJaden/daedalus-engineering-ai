@@ -7932,3 +7932,26 @@ restored the expected footprint at this scale. The result concerns
 a synthetic display and depends on renderer and magnification. A manual
 request for an export warning appeared as New. Await compatibility
 guidance before further testing.
+
+## Guarded indexer in STL
+
+On January 1, 2027, WEB Converter (Greneta, Run Free, STL) warned that
+only the current pose survives. The [same source as the USDZ test](#guarded-indexer-in-usdz)
+and the STL both contained 500,182 triangles. The 25,009,184-byte STL
+had SHA-256 `3832c9c54efde422e9bf8207dea5443647223c418863378fdc95e161eef98200`.
+
+Map STL coordinates to (X, Z, −Y) in mm. Keep triangles with all three
+vertices inside the named GLB part bounds expanded by 0.01 mm. The
+witness yielded 256 triangles and the guard 12. Their vertical spans
+overlapped by 18 mm. Evaluate all 3,072 triangle pairs and independently
+project the nearest guard corner onto each edge of the witness hull in
+XZ. Both methods agreed to six decimal places.
+
+| Static clearance in mm | GLB | STL |
+| --- | ---: | ---: |
+| Initial pose | 48.544923 | 48.544916 |
+| Local guard shift of +2 mm in Z | 46.692330 | 46.692322 |
+
+The file difference stayed below the 0.1 mm screen. Moving the guard
+locally changed clearance by 1.853 mm. This comparison covers only
+the initial pose and cannot certify the swept path.

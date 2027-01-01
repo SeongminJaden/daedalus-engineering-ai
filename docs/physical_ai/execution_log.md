@@ -26791,3 +26791,9 @@ Verified a New Converter compatibility request.
 The [archived OBJ and STL](web-report-index.md#gpu-instanced-guard-panels)
 preserved the transition from clearance at 1° to interference at 2° on
 all eight paths. Local calculation only. No repeat conversion or report.
+
+### 2027-01-01 — Guarded indexer STL
+
+The [WEB static export](web-report-index.md#guarded-indexer-in-stl)
+retained the initial clearance across 500,182 triangles. An independent
+planar check confirmed the triangle distance. No report filed.
