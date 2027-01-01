@@ -8706,3 +8706,21 @@ group by 36. All corners in each group agreed.
 The third pass recovered all 16 source decisions before lighting.
 This is an importer setting for this OBJ pair. It does not resolve
 the [separate USDZ finding](#thermal-fins-001).
+
+### Solar row USDZ inspection rays
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) returned
+19,300 bytes for the [solar rows](#solar-row-connectivity-in-stl).
+SHA-256 `9520d54bb78a601b7419051c4eae5a60b43167f7cb2996b8d31c41baa02ab758`.
+The strip retained 92 zero-area triangles among 140. The list had
+48 triangles, all with positive area. Compose the OpenUSD transforms,
+subtract the list's 3 m Y offset and compare nonzero triangles allowing
+cyclic permutations only. All 48 matched, including winding.
+
+For each row at Y = 0 or 3 m, aim rays along the negative panel normal
+from one metre above the target (X, Y, 0). Use the normal
+(0, −sin 25°, cos 25°). Test X = 1.02i + 0.50 m at 24 panel centres
+and X = 1.02i + 1.01 m at 23 gap centres, starting at i = 0.
+Ray–triangle intersections hit every panel and missed every gap.
+Adjacent panel edges measured 19.99855 to 20.00046 mm apart on X.
+The connectors affect connectivity without blocking these rays.

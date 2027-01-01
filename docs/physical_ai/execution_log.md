@@ -27019,3 +27019,9 @@ representations. No issue filed.
 missed all four positive fins at default settings. Enabling vertex
 colours with the same MTL restored all 16 decisions. No new export
 or service report was needed.
+
+### 2027-01-02 — Solar inspection rays
+
+The [USDZ solar rows](web-report-index.md#solar-row-usdz-inspection-rays)
+retained the known strip connectors. All 46 gap rays passed and 48
+panel rays hit. No duplicate report filed.
