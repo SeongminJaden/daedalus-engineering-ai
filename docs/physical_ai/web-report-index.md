@@ -8835,3 +8835,22 @@ The witness centre (1470, 762, −360) mm matches the initial pose.
 The same shift in the [final sampled pose](web-indexer-guard-clearance-v1.json)
 changes the nominal cylinder gap from +1.199 to −0.801 mm. The static
 export therefore cannot establish clearance over the motion.
+
+### Interleaved panel OBJ attributes
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) processed the
+[interleaved panels](#shared-interleaved-panel-attributes) with zero
+GLB validation errors or warnings. The 41,368-byte ZIP had SHA-256
+`8ab5fcd9f9107d74d5b2000c49346f3e596baf0eb4fea6afe8fe256d0162d5cb`.
+
+Decode the GLB using each accessor offset and buffer view stride. Follow
+the three indices of each OBJ corner separately. Nearest position lookup
+within each panel reproduced the GLB index order at all 4,608 corners.
+The maximum position component error was below 0.005 µm. The largest
+angle between corresponding normals was below 0.00304°.
+
+The OBJ stored the source V values directly. Replacing V with 1 − V
+would change every corner by one. U differed by at most 0.00000051.
+All three MTL materials have identical coefficients and no texture
+references, so this comparison cannot establish image orientation.
+The USDZ check remains the reference for the distinct panel finishes.

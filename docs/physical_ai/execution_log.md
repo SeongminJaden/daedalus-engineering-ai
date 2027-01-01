@@ -27055,3 +27055,9 @@ unchanged texel addresses. No repeat conversion or duplicate report.
 The [WEB OBJ](web-report-index.md#guarded-indexer-obj-pose) retained the
 initial pose as disclosed. Two independent methods measured 48.544945 mm
 between witness and guard. No issue filed.
+
+### 2027-01-02 — Interleaved panel OBJ attributes
+
+The [OBJ panel comparison](web-report-index.md#interleaved-panel-obj-attributes)
+recovered the source index order at all 4,608 corners. No MTL map
+was available to test texture orientation. No issue filed.
