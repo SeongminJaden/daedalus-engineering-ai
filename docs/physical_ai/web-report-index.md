@@ -3318,9 +3318,18 @@ would retain zero input sites and all 289 output sites. Reversing only the
 flag reverses the result on each mesh. This isolates a potential change
 in a simulated camera's foreground mask when looking up through a sheet.
 
-This is a local culling calculation. No actual camera frames were recorded.
-Confirm whether the preset intentionally enables two-sided rendering before
-classifying the difference. Keep this separate from the resolved volume issue.
+On 2027-01-01, a local SceneKit/Metal replay rendered eight masks from
+the archived geometry. Orthographic cameras at (0.5, 0.5, ±2) m faced
+the centre with scale 0.64. Each 512 × 512 frame used constant white
+on black, back-face culling, no antialiasing and a threshold of 128/255.
+Both meshes covered 160,000 pixels from above in either material setting.
+From below, the source covered zero pixels and the delivery covered 160,000.
+Switching only the flag on each mesh exchanged the rear counts.
+
+The WEB Optimizer inquiry appeared as New with the two GLBs, a probe
+verifier and both rear masks submitted. The question concerns the preset's
+sidedness policy, separate from the resolved volume readout. We did not
+rerun the current build. The organizer has yet to confirm intent.
 
 ## WEB 400 position bounds after Draco decoding
 

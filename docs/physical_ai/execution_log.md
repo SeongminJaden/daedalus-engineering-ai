@@ -26640,3 +26640,10 @@ The static check is complete.
 A [local visibility check](web-report-index.md#hollow-block-cutaway-visibility)
 on WEB 386 separated a material sidedness change from geometric error.
 Use identical culling when comparing inspection sections.
+
+### 2027-01-01 — Open scan visibility
+
+[Paired local renders of archived WEB 388](web-report-index.md#web-388-reverse-side-visibility)
+confirmed a 160,000-pixel change in the rear mask. Changing only the
+material flag reversed the effect. The Optimizer inquiry appeared as New.
+Await clarification before repeating the job.
