@@ -69,6 +69,33 @@ No physics solver was run for this check.
 High-poly USDZ SHA-256
 `6474b2a491a185f2127bf10b6b262aa3505b73255ac18c4abced57470d5004cf`.
 
+#### Conveyor physics material resolution
+
+On January 2, 2027 we inspected both conveyor packages from Desktop
+job `JOB-20261230-035132-000` in OpenUSD 26.11. The two simulation
+summaries each list eight bound materials. For both physics variants,
+UsdShade resolves the parent binding on every roller mesh. Each material
+specifies static and dynamic friction of 0.5 and restitution of 0.1.
+
+| Check per package and variant | Original | Session override |
+| --- | ---: | ---: |
+| UsdShade physics bindings resolved | 8 | 8 |
+| MeshShapeDesc records with material paths | 0 | 8 |
+| Instance proxies retained | 8 | 8 |
+
+Run `python -m scripts.check_app_conveyor_materials path/to/package.usdz`
+for either archived hash. The [verifier](../../scripts/check_app_conveyor_materials.py)
+calls `UsdPhysics.UsdPhysicsLoadStageFromPrimRange` on /World, then
+applies only `UsdShade.MaterialBindingAPI` to each prototype mesh in
+the session layer. Every returned material path then matches the parent
+binding. Disabling instancing alone in a separate control left all eight
+descriptor lists empty.
+
+This is an interoperability finding for the OpenUSD reader. A downstream
+consumer relying on those lists alone cannot recover the authored
+coefficients from the original descriptors. Runtime friction, Isaac Sim
+behaviour and the solver used by Desktop remain unverified.
+
 #### Conveyor mass accounting
 
 Archived Desktop USDZ SHA-256

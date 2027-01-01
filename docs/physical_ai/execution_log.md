@@ -26937,3 +26937,10 @@ lighting model. Keep the source for unlit display behaviour.
 The [WEB export](web-report-index.md#cable-routes-in-usdz) retained
 the blocks and two empty transforms. Local curve reconstruction
 restored both routes. Verified the manual support request receipt.
+
+### 2027-01-02 — Desktop conveyor contact materials
+
+[OpenUSD 26.11](app-field-study.md#conveyor-physics-material-resolution)
+resolved eight bindings through UsdShade but returned empty material
+lists on all eight mesh shapes. A schema-only control recovered all eight
+paths in both packages and both physics variants. No GPU session.
