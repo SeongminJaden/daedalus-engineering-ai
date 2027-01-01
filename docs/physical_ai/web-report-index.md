@@ -7409,3 +7409,24 @@ registration before lighting. No issue filed.
 
 GLB SHA-256 `dba5d99f2f7910f6332243c411ad4c6e50a7a805b6bf523883a5ef472d6cb67d`.
 ZIP SHA-256 `bae32752d353b0a64347992b9a2002ce1bec629b248f5c15089185c5eabff9dc`.
+
+### Leaf probe with sparse morph deltas
+
+On January 1 KST, WEB Converter (Greneta, STL, Run Free) processed
+leaf-probe-001. Two 50 × 8 × 0.5 mm strips sit above separate stops.
+The left strip starts 3 mm above its stop. A sparse POSITION morph
+target has no base buffer view and moves only vertices 1, 3, 5 and 7
+by −4 mm along Y at full weight. The default mesh weight is 0.35.
+The right strip has the resulting positions baked in. The GLB passed
+validation with zero errors and warnings.
+
+At STL Y = −25 mm the lower Z coordinate of both tips was 1.600 mm
+above the stops. At Y = +25 mm the fixed ends remained at 3.000 mm.
+Trimesh independently recovered four closed solids with strip volumes
+within 0.00005 mm³ of 200 mm³. Both tips therefore interfere with a
+2 mm gauge by 0.4 mm. Ignoring the deltas would instead leave 1 mm
+clearance. This is a prescribed static pose without a spring force
+model. No issue filed.
+
+GLB SHA-256 `ebd7553ed212cd5237d35bf6bebc15a2d20dc8229f8d1e6d6b393ede17d6bf71`.
+STL SHA-256 `80ceb88ff5089dae88ce217c57a71b184374f408940f4fd27d2fdfbf9dfcb43d`.

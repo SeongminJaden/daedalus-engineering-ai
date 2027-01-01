@@ -26628,3 +26628,9 @@ The JPEG and PNG inputs shared the same colour reference.
 The [local workcell frame](app-field-study.md#source-camera-reference)
 matched the archived WEB marker corners after correcting UV indices in
 a local intermediate. The original GLB was unchanged. No Desktop run.
+
+### 2027-01-01 — Leaf probe pose
+
+The [WEB STL comparison](web-report-index.md#leaf-probe-with-sparse-morph-deltas)
+preserved the 1.6 mm tip gap in both the weighted and baked strips.
+The static check is complete.
