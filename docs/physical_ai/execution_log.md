@@ -26855,3 +26855,9 @@ shared only part of a vertex record. No report filed.
 [Local facet checks](web-report-index.md#facet-normals-after-stl-coordinate-rounding)
 traced both peak normal deviations to coordinate rounding. No additional
 conversion or issue submission.
+
+### 2027-01-02 — High-detail workcell with AVIF
+
+[WEB USDZ](web-report-index.md#avif-marker-in-the-high-detail-workcell)
+preserved the marker binding, ID and all ordered corners. Independent
+decoding covered the validator's AVIF limitation. No report filed.

@@ -8140,3 +8140,26 @@ angles against the stored normals were below 0.000001°. Casting only
 the transformed vertices to float32 and back reproduced both peaks.
 Coordinate rounding therefore explains the two largest discrepancies.
 Use the delivered vertices when measuring contact geometry.
+
+## AVIF marker in the high-detail workcell
+
+On January 2, 2027 KST, WEB Converter (Greneta, Run Free, USDZ) processed
+`cell-avif-001`. Starting from [workcell 002](complex-workcell-002.glb),
+encode the tag17 RGB image in buffer view 160 with Pillow AVIF quality
+100, 4:4:4 subsampling and speed 4. Align the next view to four bytes.
+Set image MIME type to image/avif and require EXT_texture_avif with
+texture source 0 and no fallback. All other 161 buffer views matched
+the original bytes. The validator returned zero errors and two warnings.
+It could not validate AVIF. Sharp identified a 160 × 160 AV1 image,
+and Pillow recovered every original RGB value from the 395-byte payload.
+
+The USDZ passed usdchecker. OpenUSD resolved 147 meshes and 499,146
+faces. The tag17 diffuse binding selected Texture_36_false.png. Its
+25,600 RGB pixels matched the decoded AVIF. The UV square ran from
+(0, 0) at (1050, 750.1, −570) mm to (1, 1) at (1150, 750.1, −670) mm.
+OpenCV 4.11 recovered 36h11 ID 17 at (16,16), (143,16), (143,143)
+and (16,143) in both textures. A vertical flip prevented detection.
+This checks the bound texture directly, before camera projection.
+
+- GLB SHA-256 `0f1fb237faf0101ecd4c231d291f13434ee378acd130e0d3f5d75405551bea7d`
+- USDZ SHA-256 `4f55159c71e53a9d86df8153a9b9fd171ce36da5a5f148407ef635ccba29b1f4`
