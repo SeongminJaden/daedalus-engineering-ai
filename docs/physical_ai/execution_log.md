@@ -26886,3 +26886,10 @@ No new conversion or issue submission.
 [Seven views](web-report-index.md#label-roll-camera-yaw) agreed across
 the source and both exports. At −55° only one of three directional
 probes remained visible. No new conversion or issue submission.
+
+### 2027-01-02 — Specular calibration
+
+The [WEB USDZ export](web-report-index.md#specular-calibration-in-usdz)
+lost the three specular strengths. A local normal-incidence control
+restored the highlight ordering in Storm. Verified the support inquiry
+receipt. No physical measurement.

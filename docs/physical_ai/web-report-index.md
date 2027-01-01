@@ -23,6 +23,7 @@ Report status alone does not establish an independent reproduction of a fix.
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
 | [Guard BLEND](#continuous-guard-opacity-in-obj) | Three.js r187 applies the same opacity through diffuse and dissolve maps | At column 96 check opacity 0.627451 and 0.439216 on the two strips without reader edits. |
+| [Specular standards](#specular-calibration-in-usdz) | Three dielectric strengths produce similar highlights | Compare effective shader inputs and linear blue patches against the normal-incidence control. Support inquiry pending. |
 | [Meshopt bearing](#meshopt-bearing-import) | Preview and STL export stop at setMeshoptDecoder | Verify the compressed input loads in both paths and check the seat against the original STL. Record a support warning separately. |
 | [Tactile grid](#tactile-contact-grid-sampling) | Storm shows 144 active pixels on both USDZ panels | At the recorded scale, check for 1,024 pixels on the discrete panel and 144 on the linear control. Record any sampling warning separately. |
 | [Battery indicators](#battery-indicator-emission-in-obj) | Three.js r187 loads the OBJ emission map with a black multiplier | Load a fresh export without MTL edits. Verify that the emission term reads 1011 and that the second indicator remains dark. |
@@ -8253,3 +8254,38 @@ The manual Converter report appeared as New.
 
 - GLB SHA-256 `0b40a47d9a06ac70e4f61545f610f038185eba4f27f84772e04686e747da14a6`
 - ZIP SHA-256 `00e2d624bfa528828c4407373b41348a9524ae2a3485d3849f35ce967f5a1eeb`
+
+## Specular calibration in USDZ
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) processed
+`specular-standards-001.glb` in Chrome 159.0.8154.113 on macOS 27.3.
+The local conversion had no job ID. The source passed validation with
+zero errors and warnings. The delivery passed usdchecker.
+
+To reconstruct the input, parse the output of
+[build](../../scripts/web_dielectric_carousel.py), replace extensionsUsed
+with a list containing only KHR_materials_specular and remove the IOR
+extensions. Assign specularFactor 0 to low and 0.25 to reference under
+KHR_materials_specular. Leave high without an extension. Re-encode with
+the unchanged binary chunk. The three dielectric surfaces share IOR 1.5,
+roughness 0.12 and metallic factor zero.
+
+In the flattened USDZ, Material_38 and Material_39 specify IOR 1.5.
+Material_40 uses the default. All three use the metallic workflow.
+No strength difference survives. Repeat the [Storm patch measurement](#dielectric-carousel-highlight-response)
+with these bindings. The local control sets IOR to (1 + √F₀)/(1 − √F₀)
+to reproduce the normal-incidence reflectance in air. This substitution
+does not reproduce the full angular response.
+
+| Coupon | Source F₀ | Delivered linear blue | Control IOR | Control linear blue |
+| --- | ---: | ---: | ---: | ---: |
+| Low | 0% | 3.270 | 1 | 0.078 |
+| Reference | 1% | 3.331 | 11/9 | 0.892 |
+| High | 4% | 3.331 | 1.5 | 3.331 |
+
+These values describe a simulated inspection. Retain the GLB for
+specular calibration pending clarification. A manual support inquiry
+with the GLB appeared as New. Extension support remains unconfirmed.
+
+- GLB SHA-256 `54b97f599d28a5ef7d709532c4760a20ce831f2c2b6d0bd06bf099e1defc5da1`
+- USDZ SHA-256 `56c50c77bf4f2f45e6cd8a1b7efeaf3b0e3ba41486a4fb69979a663a73125b5b`
