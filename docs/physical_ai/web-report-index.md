@@ -7646,6 +7646,17 @@ Use the segment test for general profiles.
 
 OBJ ZIP SHA-256 `aa9f9edd8f1e5b5368d0246701b106e6f80fd6a8cfc32fef00cbb7678da7d44a`.
 
+On January 2 KST, Greneta USDZ (Run Free) passed `usdchecker`.
+OpenUSD reported metres, an identity world transform and no subdivision.
+The 101,434 triangles retained their order, with a maximum corresponding
+corner displacement of 0.00838 µm. The closed mesh retained Euler
+characteristic −8. The stop measured −5,000.737 µm and the two seat
+sections each measured +14.122 µm. Translating the housing by +20 µm
+along X gave −5.871 µm at the seat. All three formats preserved the
+change from clearance to interference.
+
+USDZ SHA-256 `25bcd738bffaca07aa9fb55eaee34cd078a5e8a9834d5e86c56379e394279f08`.
+
 ### Optical scale texture resampling
 
 On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) on Chrome

@@ -26867,3 +26867,9 @@ decoding covered the validator's AVIF limitation. No report filed.
 The [OBJ BLEND comparison](web-report-index.md#continuous-guard-opacity-in-obj)
 isolated repeated alpha multiplication in Three.js r187. Both exported
 dissolve factors survived. Verified a New manual receipt.
+
+### 2027-01-02 — Bearing housing in USDZ
+
+The [USDZ section test](web-report-index.md#bearing-housing-in-stl)
+completed the three-format comparison. A 20 µm lateral shift reversed
+the seat clearance in each export as in the source. No report filed.
