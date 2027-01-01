@@ -27037,3 +27037,9 @@ rays missed as expected. No issue filed.
 Four uncoloured marker vertices suppressed the [Trimesh colour array](web-report-index.md#mixed-obj-vertex-records-in-trimesh)
 on import. Padding those records recovered vertex colours on 146 meshes
 without moving any position. No converter issue filed.
+
+### 2027-01-02 — Louver OBJ viewing angles
+
+All seven [louver openings](web-report-index.md#louver-obj-viewing-angles)
+passed two of 1,000 sampled rays at 5.70° and none at 5.72°, consistent
+with the analytical visibility limit. No issue filed.

@@ -8763,3 +8763,27 @@ original colours and white.
 This control tests attribute loading without materials. Preserve the
 original tag texture for camera tests and check that colours are present
 before applying the [palette test](#workcell-obj-vertex-colour-interpretation).
+
+### Louver OBJ viewing angles
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) converted the
+[original louver](#louver-yaw-in-usdz) directly. The 1,076-byte ZIP had
+SHA-256 `a63e55216eed5bacfe476d24f62ebff4c7f1c83ae9c7684adcca9e79e29fea7c`.
+This test measures optical access through the 100 mm blade depth.
+
+Load with Three.js r187 OBJLoader. At Y = 0, sample each 10 mm entrance
+at Z = −50 mm with 1,000 rays centred in 0.01 mm bins. Start each ray
+1 mm upstream in Z, compensating X for the slope, and aim along
+(tan θ, 0, 1) normalized. Count Raycaster misses across the assembly.
+
+| Angle | Clear rays per slot | Predicted clear width (mm) |
+| --- | ---: | ---: |
+| 0° | 1,000 | 10 |
+| ±5° | 125 | 1.2511 |
+| 5.70° | 2 | 0.0187 |
+| 5.72° | 0 | 0 |
+| 6° | 0 | 0 |
+
+All seven slots agreed. The ideal clear width is max(0, 10 − 100 |tan θ|)
+in mm, reaching zero at 5.7106°. This limit applies to parallel rays.
+The earlier 9.5 mm gauge test uses a different axis and finite width.
