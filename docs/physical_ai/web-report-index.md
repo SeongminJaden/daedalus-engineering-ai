@@ -7430,3 +7430,31 @@ model. No issue filed.
 
 GLB SHA-256 `ebd7553ed212cd5237d35bf6bebc15a2d20dc8229f8d1e6d6b393ede17d6bf71`.
 STL SHA-256 `80ceb88ff5089dae88ce217c57a71b184374f408940f4fd27d2fdfbf9dfcb43d`.
+
+### Hollow block cutaway visibility
+
+A January 1 local replay of [WEB 386](hollow-block-web-386.json)
+compared the original GLB and archived Measurement · Digital Twin
+delivery. Both hashes matched. The source has no material assignment.
+Three.js r187 GLTFLoader uses FrontSide in that case. Both delivered
+materials explicitly set doubleSided to true.
+
+Cast parallel rays along −X through (Y, Z) = (1.1, 2.2) and
+(−2.1, 1.3) mm. Solve for triangle barycentric coordinates in YZ
+and read the X sign of the ordered edge cross product. Both rays
+gave the following intersections in descending X order.
+
+| Surface | Source X (mm) | Delivery X (mm) | Normal X sign |
+| --- | ---: | ---: | --- |
+| Near exterior | 40 | 40.0220 | + |
+| Near cavity wall | 32 | 32.0259 | − |
+| Far cavity wall | −8 | −8.0156 | + |
+| Far exterior | −40 | −40.0000 | − |
+
+With no clipping, both first hits are on the near exterior. Discarding
+X above 36 mm without a section cap exposes the far cavity wall in
+the single-sided source. The double-sided delivery instead shows the
+near cavity wall. Restoring back-face culling on the same triangles
+selects −8.0156 mm. This approximately 40 mm change in visible depth
+depends on the chosen cutaway and culling convention. It does not
+represent displacement of the wall. No new service run or report.

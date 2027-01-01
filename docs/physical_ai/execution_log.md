@@ -26634,3 +26634,9 @@ a local intermediate. The original GLB was unchanged. No Desktop run.
 The [WEB STL comparison](web-report-index.md#leaf-probe-with-sparse-morph-deltas)
 preserved the 1.6 mm tip gap in both the weighted and baked strips.
 The static check is complete.
+
+### 2027-01-01 — Hollow block cutaway
+
+A [local visibility check](web-report-index.md#hollow-block-cutaway-visibility)
+on WEB 386 separated a material sidedness change from geometric error.
+Use identical culling when comparing inspection sections.
