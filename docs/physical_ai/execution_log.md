@@ -26950,3 +26950,9 @@ paths in both packages and both physics variants. No GPU session.
 [OpenUSD and ZIP counts](web-report-index.md#material-resolution-across-web-packages)
 agreed on 2,047 meshes across 69 archived exports. Grouping identical
 contents left 67 packages. All visual bindings resolved. No new issue.
+
+### 2027-01-02 — Conveyor diverter in OBJ
+
+[Six OBJ sections](web-report-index.md#conveyor-diverter-in-obj)
+matched the baked gate and the source joint calculation. The existing
+Editor report remains separate. No new issue filed.

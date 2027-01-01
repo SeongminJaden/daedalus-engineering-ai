@@ -5225,6 +5225,21 @@ Both static conversions preserve the 2 mm interference. Neither
 conversion included the [Editor width change](#conveyor-gate-alignment-during-width-edits),
 which remains a separate open report.
 
+### Conveyor diverter in OBJ
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) displayed
+the current-pose notice for the [diverter](#conveyor-diverter-static-pose).
+The gate and baked reference both span X = 7–17 mm. Both rails span
+35–45 mm. The OBJ contains four closed bodies and 48 triangles.
+
+To check the aperture independently of object names, cut the assembled
+mesh at Z = ±16, ±40 and ±64 mm. In each section the two inner walls
+at X = 17 and 35 mm leave 18 mm. All six sections predict 2 mm of
+interference with the 20 mm parcel. This completes the three static
+formats without exercising the Editor width control.
+
+OBJ ZIP SHA-256 `e071a6b59cba9455d78e7db3050c64f18c8bc92ba312a3195cd9e9c7e96d882d`.
+
 ## USDZ package integrity across industrial scenes
 
 An offline check covered one archived WEB delivery per fixture for the
