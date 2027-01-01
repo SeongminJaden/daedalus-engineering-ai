@@ -8986,3 +8986,33 @@ at the sampled planes. The 21 projected gaps measured 9.99999–10.00002 mm.
 The [Desktop low-detail GLB](app-field-study.md#conveyor) measured
 9.99999–10.00008 mm on the same sections. This comparison covers visual
 geometry only. Neither collision clearance nor roller motion was tested.
+
+### Bearing sleeve roughness precision
+
+On 2027-01-02 KST, WEB Converter → Greneta → USDZ (Run Free)
+converted a synthetic 50 mm OD, 42 mm bore, 64 mm long sleeve.
+The [generator and comparison](../../scripts/web_sleeve_finish.py)
+use a 16 × 1024 RGB PNG with 16 bits per channel. The first 256 rows
+encode four exact 8-bit controls multiplied by 257. The remaining
+768 rows encode consecutive green values from 20000 through 20767.
+The GLB passed glTF Validator with zero warnings and errors.
+The USDZ passed usdchecker. SHA-256 in GLB and USDZ order follows.
+
+```text
+ab85f55c79f7e85ddb6b8d635e0b30b67148458475a0799bd07515569b41fac1
+3938ffa8cd5b2a503bcd2efc034bfb6d332c7d08f2ca6fe870ef109d38cb2c04
+```
+
+The exported roughness shader reads raw green at unit scale. All 4,096
+control texels survived exactly. The ramp retained four levels (78–81).
+Pillow and OpenCV agreed on their counts (3,584, 4,096, 4,096 and 512).
+All 16,384 output codes matched the source high byte. Rounding the
+normalized input to the nearest 8-bit value differed at 2,304 texels.
+Maximum absolute roughness error was 0.002701.
+
+Run `python -m scripts.web_sleeve_finish` with OpenCV, NumPy and Trimesh,
+place the downloaded USDZ beside the generated GLB and run again.
+Check the shader connection with `usdcat --flatten` before interpreting
+the codes. Retain the source map for fine finish comparisons. This
+measures stored precision only. The stage of quantization and any
+effect on camera inspection remain undetermined.

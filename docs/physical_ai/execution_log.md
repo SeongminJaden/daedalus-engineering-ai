@@ -27119,3 +27119,10 @@ The [WEB conversion](web-report-index.md#conveyor-web-usdz-sections)
 preserved the eight roller spans at both ends and the centre of the
 Desktop reference fixture. No issue filed. Keep this as a geometry
 control for future changes to the converter.
+
+### 2027-01-02 — Sleeve finish precision
+
+[WEB USDZ](web-report-index.md#bearing-sleeve-roughness-precision)
+preserved four control bands and reduced a narrow 16-bit roughness
+ramp to four 8-bit values. Record as a precision limit. No issue filed
+without a bit-depth guarantee or demonstrated inspection failure.
