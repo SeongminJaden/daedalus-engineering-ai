@@ -26931,3 +26931,9 @@ loop clear reduced the numerical count to ten. No issue filed.
 The [WEB OBJ](web-report-index.md#warehouse-qr-labels-in-obj) preserved
 both QR labels at three simulated viewing angles. Both use the same
 lighting model. Keep the source for unlit display behaviour.
+
+### 2027-01-02 — Cable paths in USDZ
+
+The [WEB export](web-report-index.md#cable-routes-in-usdz) retained
+the blocks and two empty transforms. Local curve reconstruction
+restored both routes. Verified the manual support request receipt.

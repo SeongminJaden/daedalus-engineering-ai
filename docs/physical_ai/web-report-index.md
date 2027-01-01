@@ -23,6 +23,7 @@ Report status alone does not establish an independent reproduction of a fix.
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
 | [Guard BLEND](#continuous-guard-opacity-in-obj) | Three.js r187 applies the same opacity through diffuse and dissolve maps | At column 96 check opacity 0.627451 and 0.439216 on the two strips without reader edits. |
+| [Cable routes in USDZ](#cable-routes-in-usdz) | Both route transforms are empty | Check for two ordered lines or a warning that lines are omitted. |
 | [Solar row](#solar-row-connectivity-in-stl) | Zero-area strip connectors link 24 panels | Check vertex connectivity against the list and the 23 gaps after filtering. |
 | [Specular standards](#specular-calibration-in-usdz) | Three dielectric strengths produce similar highlights | Compare effective shader inputs and linear blue patches against the normal-incidence control. Support inquiry pending. |
 | [Meshopt bearing](#meshopt-bearing-import) | Preview and STL export stop at setMeshoptDecoder | Verify the compressed input loads in both paths and check the seat against the original STL. Record a support warning separately. |
@@ -6825,6 +6826,30 @@ names. The archived OBJ fails. Correcting only its line indices passes.
 
 - GLB SHA-256 `c4447a6878f00e6522fd3ee54b4903b9156ce5d04b2bc061496661cf2ccd8364`
 - ZIP SHA-256 `b31b7e9f3dcb48eb5ab244da75875bbff5da720ff3a6daa05e3339ae799cc511`
+
+### Cable routes in USDZ
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) exported
+the [same harness GLB](#indexed-cable-path-crosses-a-block-in-obj)
+on Chrome 159.0.8154.113 and macOS 27.3. The result indicated that
+preview was unavailable. No warning about omitted lines was observed.
+
+The USDZ passed usdchecker. Both keep-out meshes survived. Under
+`/Root/Scenes/Scene/Object`, direct and indexed are empty transforms.
+Neither cable has measurable geometry. The sequential control also
+disappeared, distinguishing this observation from the OBJ ordering issue.
+
+With OpenUSD Python bindings and Trimesh 5.2.2, run
+`python -m scripts.check_web_harness_usdz harness-paths-001.usdz`.
+The [verifier](../../scripts/check_web_harness_usdz.py) checks both hashes
+and creates linear nonperiodic BasisCurves in a temporary session layer.
+It follows the GLB index accessor when present. Each reconstructed line
+measures 170 mm with 10 mm minimum clearance to its block. Axis-aligned
+segments permit exact segment bounds for this distance calculation.
+The control does not establish viewer compatibility. A manual request
+for an omission warning appeared as New with the GLB attached.
+
+USDZ SHA-256 `5551299393b86044a9e58947464c4c374fdee4679947b2d57b2ee1486fdd5d6c`.
 
 ## Shared bushing seams in OBJ
 
