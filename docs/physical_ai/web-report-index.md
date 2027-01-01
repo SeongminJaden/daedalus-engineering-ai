@@ -9176,3 +9176,30 @@ For each of 10,731 part pairs, take the larger of the two directed
 interval gaps per axis, then the maximum over X, Y and Z. All signs
 agreed, including 193 exact zeros in each file. This screens axis-aligned
 bounding boxes only. A zero gap does not establish surface contact.
+
+### Sorter routing at four pixels per bit
+
+On January 2 KST, Apple Storm rendered the archived
+[sorter camera USDZ](#sorter-camera-projection) through both embedded
+heads at 80 × 60 pixels. The source GLB binary chunk matched the
+[original labels](#sorter-lane-label-storage) byte for byte. For a
+source reference, box-filter each bound 256 × 64 image to 64 × 16
+and place it at column 8 and row 6 or 38. This reference excludes
+lighting. For the delivery, run the following for each head.
+
+```sh
+usdrecord -r Storm --camera OrthoHead -w 80 lane-cameras-001.usdz ortho.png
+usdrecord -r Storm --camera PerspectiveHead -w 80 lane-cameras-001.usdz perspective.png
+```
+
+Read zero-based rows 14 and 46 at columns 10 + 4k for k = 0…15.
+Pack red values above 128 as ones, most significant bit first.
+Both labels decoded to D328 in the reference and both renders.
+The closest rendered sample was 86 levels from threshold.
+Mirroring each frame horizontally produced 14CB on both strips.
+
+Moving the read columns by −2, −1, 0 or +1 pixels retained D328
+in both views. Shifting by −3 yielded 6994 and +2 yielded A650.
+The nominal column is the third pixel in each four-pixel cell.
+The asymmetric limits follow from that sampling choice. This is a
+fixed-grid synthetic reader without registration correction.

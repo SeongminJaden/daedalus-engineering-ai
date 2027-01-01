@@ -27159,3 +27159,9 @@ The [USDZ comparison](web-report-index.md#workcell-usdz-connectivity-and-coordin
 found submicrometre coordinate changes without a split or merge among
 coincident vertices. All part-pair bounding-box gap signs survived.
 No additional service run or report was needed.
+
+### 2027-01-02 — Sorter camera readout
+
+Both embedded cameras in the [archived WEB delivery](web-report-index.md#sorter-routing-at-four-pixels-per-bit)
+preserved the routing word on both labels at four pixels per bit.
+Mirroring reversed the word as expected. No service rerun or report.
