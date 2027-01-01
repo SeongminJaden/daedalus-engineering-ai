@@ -26747,3 +26747,9 @@ them on the source and OBJ only. Keep the existing USDZ report open.
 The [STL stack](web-report-index.md#wafer-fork-insertion-in-stl) matched
 the GLB and OBJ in a rigid fork sweep. The bowed wafer blocked the
 115 mm gap and cleared the 117 mm gap. No discrepancy to report.
+
+### 2027-01-01 — Sorter depth clipping
+
+The [USDZ camera pair](web-report-index.md#orthographic-depth-clipping)
+retained the intended eight versus zero visible label vertices under
+frustum testing. No discrepancy to report.

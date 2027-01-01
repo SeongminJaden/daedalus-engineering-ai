@@ -7046,6 +7046,23 @@ at 1024 pixels. This checks calibration geometry before rasterization.
 GLB SHA-256 `6b12baca982c3de6ad69af254c059b52e7d1cf78e5481c0b0aa47755b9909d7c`.
 USDZ SHA-256 `03f916ff094ddf6e68cc96159ceb3c3cac563fea0c34416a850a7859ad910244`.
 
+#### Orthographic depth clipping
+
+On January 1, Greneta WEB Converter (USDZ, Run Free) retained a zero
+near plane in `sorter-depth-001`. Replace both cameras above with
+copies of OrthoHead at Z = 5 mm, looking along −Z. Set both far planes
+to 20 mm. Set the Flush near plane to zero and the Reject near plane
+to 6 mm. The label vertices lie at Z = 0. Both files passed validation.
+
+OpenUSD frustum intersection accepted all eight label vertices for
+Flush and none for Reject. The view and projection matrices mapped
+the origin to normalized depths −0.500000 and −1.142857 respectively,
+matching 2 × (5 − near) / (20 − near) − 1 in millimetres. This tests
+clipping independently of label decoding. No issue filed.
+
+GLB SHA-256 `fe4820d0269963dd67fdcf26adae3d9d7abeb4a3b73bb34442e98aefcf531fef`.
+USDZ SHA-256 `ea51630709dac4388e9dacec57647974bdd3098f8a9add394d29e2ba2ac27d5e`.
+
 ### Die inspection spotlight
 
 On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) exported
