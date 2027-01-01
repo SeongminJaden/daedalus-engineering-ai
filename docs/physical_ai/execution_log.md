@@ -27000,3 +27000,9 @@ for shading. The proposed tint remains hypothetical. No issue filed.
 The [WEB OBJ](web-report-index.md#encoder-disk-obj-control) preserved
 all 2,048 modeled counts and the home pulse. An independent angular
 intersection check recovered all 512 apertures. No issue filed.
+
+### 2027-01-02 — Yard flag OBJ visibility
+
+The [paired warning signs](web-report-index.md#yard-flag-obj-visibility)
+retained identical artwork. Only a selective material override restored
+the expected rear hit pattern in Three.js. No additional report filed.

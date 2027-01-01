@@ -8639,3 +8639,27 @@ the [read circle](../../scripts/encoder_apertures.py). Compare the sorted
 below 0.00050 µm and maximum width change below 0.00079 µm. The narrowest
 OBJ opening measured 168.737 µm. These are numerical comparisons of
 synthetic meshes. No optical hardware was tested.
+
+### Yard flag OBJ visibility
+
+On January 2 KST the WEB Greneta converter exported [the paired flags](#yard-flags-001)
+as OBJ with Run Free. The input passed validation without errors or warnings.
+ZIP SHA-256 `b2b00fd1a51ccf7d96e7f2ec0164e074f40b22a051b1129a783f1de705074011`.
+Both MTL definitions reference one PNG. Pillow matched its 320 × 160 RGB
+pixels to both GLB images. Only the GLB warning material sets doubleSided.
+
+Load the MTL and OBJ in Three.js r187 with a placeholder Texture. Cast
+one Raycaster ray per square millimetre at cell centres across each
+sheet, from Z = ±2 m toward Z = 0. Count rays hitting the named sheet
+at least once. Every front grid returned 51,200 hits. Rear counts were
+
+| Reader setting | Warning | Control |
+| --- | ---: | ---: |
+| Default FrontSide | 0 | 0 |
+| DoubleSide on warning alone | 51,200 | 0 |
+| DoubleSide on both | 51,200 | 51,200 |
+
+The two materials can be configured independently by name. A global
+override introduces a false rear target on the control. These counts
+measure geometric picking only. Treat this as an OBJ interoperability
+constraint and keep the USDZ report separate.
