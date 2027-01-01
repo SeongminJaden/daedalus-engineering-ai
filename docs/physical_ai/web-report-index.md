@@ -7028,6 +7028,25 @@ python check_web_usdz_identity.py jaw-labels-001.glb jaw-labels-001.usdz
 GLB SHA-256 `ef6bb760214dbf3b0a22b8da5b359cd2ddfd23f61c1661529decc63c2fa8e18e`.
 USDZ SHA-256 `67f52cb0a3e06bd45b865b43cc20574f7e78200e540dc03b73982d7e6b1cd1ab`.
 
+### OBJ fallback for Korean jaw labels
+
+On January 1 KST, WEB Converter (Greneta, OBJ, Run Free) processed
+the same GLB to check whether the names were already lost at import.
+All four UTF-8 object records survived. Resolving the vertex indices
+of each object's faces placed left and right at Y = 0 mm and 왼쪽집게
+and 오른쪽집게 at Y = 80 mm. Both rows retained the 30 mm opening
+between X = −15 and +15 mm. The OBJ route therefore provides a
+static label reference for the USDZ repair.
+
+Trimesh 5.2.2 loaded four watertight parts from the OBJ byte stream
+with `group_material=False` and `force="scene"`, but assigned geometry
+keys left through left_3. The part keyed left occupied the upper
+right position. Read the original OBJ object records and check the
+face coordinates before assigning a jaw by name. The imported keys
+are a local reader observation. No additional report was filed.
+
+ZIP SHA-256 `15dcac5c8ddec8dd34aa49dabe46c4f9fbe5180c99e1bbc5ad1e8e3fa5a4c24f`.
+
 ### Rail gauge with quantized positions
 
 On January 1, WEB Converter (Greneta, USDZ, Run Free) preserved

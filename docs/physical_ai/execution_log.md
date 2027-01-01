@@ -26562,3 +26562,10 @@ retained the texture alpha plane but omitted the material multiplier.
 A local replay isolated the effect over up to four surface crossings.
 Keep this case with the existing inspection guard report for retesting
 after a converter fix.
+
+### 2027-01-01 — Gripper label fallback
+
+The [OBJ control](web-report-index.md#obj-fallback-for-korean-jaw-labels)
+preserved all four English and Korean jaw labels on the USDZ report
+input. Use face indices to recover the correct label at each position.
+Local importer keys alone misidentified the upper right jaw.
