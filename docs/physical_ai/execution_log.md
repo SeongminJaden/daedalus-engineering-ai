@@ -26622,3 +26622,9 @@ appeared as New. Check the binding again after an exporter change.
 Both [WEB OBJ sleeve maps](web-report-index.md#cable-identification-bands)
 retained all sixteen band identities and matched the decoded source.
 The JPEG and PNG inputs shared the same colour reference.
+
+### 2027-01-01 — Desktop source camera reference
+
+The [local workcell frame](app-field-study.md#source-camera-reference)
+matched the archived WEB marker corners after correcting UV indices in
+a local intermediate. The original GLB was unchanged. No Desktop run.

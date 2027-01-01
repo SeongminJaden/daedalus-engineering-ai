@@ -222,6 +222,27 @@ depth](web-report-index.md#camera-registration-at-two-depths). If camera
 settings are unavailable, report marker retention separately and leave
 whole-scene registration unverified.
 
+#### Source camera reference
+
+On January 1, a local Trimesh 5.2.2 OBJ intermediate from the exact
+workcell-002 GLB retained 147 meshes and 499,146 faces. Its four
+texture coordinates were incorrectly referenced by position indices
+249793 through 249796. The initial frame had no detectable tag.
+Changing only the six face-corner UV indices to (1, 2, 3) and
+(1, 3, 4) restored the source UV mapping. Check each delivery's own
+indices before rendering. The source indices are specific to this file.
+
+The corrected SceneKit frame used constant lighting, no antialiasing,
+camera position (0.60, 2.15, 1.10) m, X rotation −45°, horizontal
+field of view 2 atan(18/35) and clip distances 0.01 and 10 m.
+OpenCV 4.11.0 detected only ID 17 at 1920 × 1080. The independent
+[WEB OBJ frame](web-report-index.md#high-detail-obj-marker-detection)
+gave zero centre shift and zero ordered corner RMS error. This is a
+local reference for marker registration. Desktop output is pending.
+
+Source GLB SHA-256 `e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032`.
+Reference PNG SHA-256 `f6d475af835da095abbecb6cc2d46988f32aa5c9990f5d75d53441c13b0ab25a`.
+
 #### Offline verification time
 
 After saving and verifying the delivery, release the Desktop licence
