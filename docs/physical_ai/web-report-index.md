@@ -7347,3 +7347,22 @@ entry without changing the displayed count of 50. The previous first
 Reloading showed no older-page control. The history report appeared
 as New and displaced a second entry. Retain dated receipts separately.
 The observation establishes neither deletion nor a change in scoring.
+
+### Inspection guard opacity in OBJ
+
+On January 1 KST, WEB Converter (Greneta, OBJ, Run Free) exported
+the [same two strips](#inspection-guard-alpha-factor). The unit and
+scaled materials retained dissolve values 1 and 0.7. Both reference
+the same diffuse PNG and the same separate dissolve PNG. All 16,384
+source alpha bytes matched both the diffuse alpha channel and each
+RGB channel of the dissolve map.
+
+To reconstruct the GLB mask, multiply the red byte from map_d by
+the material dissolve value, divide by 255 and apply the source
+cutoff of 0.5. At row 32, columns 32, 96, 160 and 224, the two rows
+recover 0111 and 0011. Multiplying by diffuse alpha a second time
+changes the unit row to 0011 because (160/255)² falls below 0.5.
+This is a local reader control. The cutoff comes from the GLB.
+No duplicate issue was submitted.
+
+ZIP SHA-256 `4441698e58182233a65038f9df6c74d049537ca21cc612227830ea60efe29a75`.

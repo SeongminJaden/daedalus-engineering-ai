@@ -26604,3 +26604,9 @@ The [OBJ map](web-report-index.md#optical-scale-recovery-with-obj)
 preserved both tracks. The [history inquiry](web-report-index.md#issue-history-visibility)
 concerns access to earlier replies. Jobs 339 and 346 left the visible
 list in that order. Keep their recorded dispositions.
+
+### 2027-01-01 — Inspection guard opacity fallback
+
+The [OBJ materials](web-report-index.md#inspection-guard-opacity-in-obj)
+retained both opacity factors. Applying the original cutoff to one
+copy of the alpha data recovered both inspection windows.
