@@ -26533,3 +26533,9 @@ Hold further checks until the importer changes.
 retained the 20 mm slot at all three stations, including 4,097 m.
 Only the local early-rounding control reversed the gauge decision.
 No further conversions are planned for this fixture.
+
+### 2027-01-01 — Inverted PCB assembly
+
+[WEB STL](web-report-index.md#inverted-pcb-assembly-in-stl) preserved
+all 5,956 facet orientations across the nested reflections and the
+rotated reference. Hold until a relevant transform change.

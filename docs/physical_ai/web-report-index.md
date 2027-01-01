@@ -7167,3 +7167,26 @@ float32 spacing is 0.25 mm. The integer offsets in this fixture are
 exactly representable there. No issue filed.
 
 STL SHA-256 `a4f7fbbaecd4b1158b6ea4e474afd3625062b31d684e61ced76ef4483bf2b38f`.
+
+### Inverted PCB assembly in STL
+
+On January 1 KST, WEB Converter → Greneta → STL → Run Free converted
+`pcb-turn-001`. Copy the 138 root nodes of the [inspection board](#pcb-polarity-in-usdz)
+with their original mesh references. Place the first board under a
+Z reflection and its parent under a Y reflection at X = −50 mm. Place
+the copy under one 180° X rotation at X = +50 mm. Both transforms have
+positive determinant. A winding reversal on either board would cause
+an underside inspection to see the wrong face. The source passed
+Khronos validation without errors or warnings.
+
+For each board subtract the X offset and compare against the original
+board mapped from metres to millimetres by 1000(x, z, −y). Nearest
+triangle centroids gave 2,978 distinct matches per board. Allowing
+cyclic corner permutations, the maximum absolute coordinate difference
+was below 0.000004 mm. Every stored STL normal had dot product above
+0.9999999 with its source unit face normal. Both boards extended from
+−5.47 to +1.60 mm along STL Z. This verifies the inverted geometry
+and winding. The STL carries no texture evidence. No issue filed.
+
+GLB SHA-256 `4feb6ba304a362c40a3d49697bbf3596ef9a68f716c7736db281078fae7a8ee9`.
+STL SHA-256 `2eb2f0e5e56acf67090c23a2f89537fa5b64955dfd74693d99e6752bd2b22503`.
