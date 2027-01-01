@@ -27145,3 +27145,10 @@ GLB. No new conversion or issue submission was needed.
 The [USDZ section check](web-report-index.md#machining-bed-interference-footprint-in-usdz)
 matched all sparse heights to the dense control. The source tessellation
 explains the difference from the continuous profile. No issue filed.
+
+### 2027-01-02 — Authored bitangent loss
+
+[WEB USDZ](web-report-index.md#authored-bitangent-direction-on-gripper-pads)
+rendered opposing pad slopes identically while a baked control remained
+distinct. One manual Converter report appeared as New. Await feedback
+or a relevant change before repeating this case.

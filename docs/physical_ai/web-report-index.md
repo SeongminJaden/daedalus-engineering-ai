@@ -9116,3 +9116,40 @@ The source grid already reduces the footprint by 2.91% relative to the
 continuous profile. Both exports fall within 0.0001 mm² of the grid.
 Use the triangulated reference for conversion tests. The footprint
 measures geometric overlap before deformation or load.
+
+### Authored bitangent direction on gripper pads
+
+On January 2 KST, Chrome 159.0.8154.113 on macOS 27.3 converted
+`pad-hand-001.glb` with WEB Converter → Greneta → USDZ (Run Free).
+glTF Validator found zero warnings and errors. The USDZ passed
+usdchecker. SHA-256 in source and delivery order follows.
+
+```text
+3417a43782f5fbbf93db34ec7d2dd1b71b72cf7e7849cbad50cd06d7936a6b42
+06227e82bf468c307daf98f7165f4bc8182c3c432079442fca25839047e23b5e
+```
+
+All pads share UVs, +Z normals and +X tangents. The bitangent is
+w × (N × T). Decode the normal map with 2 RGB / 255 − 1 and apply
+that basis. Reversing w or complementing green gives the same
+world-space Y tilt. The [generator and replay](../../scripts/web_pad_handedness.py)
+read the source attributes and sample the delivery in Apple Storm.
+
+| Pad | w | Green | Source Y tilt | +60° view | −60° view |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Left | −1 | 204 | −36.7355° | 0 | 243 |
+| Middle | +1 | 204 | +36.7355° | 0 | 243 |
+| Control | −1 | 51 | +36.7355° | 243 | 0 |
+
+The two views rotate an orthographic camera about X with the camera
+light enabled. Values are mean 8-bit RGB over the central 10 × 10 pixels
+of each pad. Two replays agreed. Left and Middle share Material_32,
+identical st and no exported tangent sign. Middle should match Control.
+A global green inversion cannot separate Left from Middle. The earlier
+[weld comparison](#weld-tangent-frames-before-rendering) had no
+authored tangents.
+
+Run `python -m scripts.web_pad_handedness pad-hand-001.usdz replay`
+from the repository with NumPy, Trimesh, Pillow and usdrecord installed.
+The manual Converter report appeared as New with the synthetic GLB
+and replay link. It requests per-primitive rebaking or a warning.
