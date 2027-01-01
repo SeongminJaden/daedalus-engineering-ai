@@ -27085,3 +27085,8 @@ No issue filed.
 [WEB USDZ](web-report-index.md#zero-cutoff-guard-colour) changed an
 opaque orange band to grey. Restoring RGB only where alpha was zero
 recovered the band in Storm. Both material alpha factors were one.
+
+Submitted one manual WEB Converter report with the synthetic GLB, the
+two hashes linked in the evidence index and the replay script. The
+issue list showed New. This concerns RGB loss at zero alpha, separate
+from the earlier material multiplier report.
