@@ -4,7 +4,7 @@ import argparse
 import json
 import struct
 from hashlib import sha256
-from math import hypot, tan
+from math import degrees, hypot, radians, tan
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -35,6 +35,28 @@ def spotlight(doc, stage, meshes):
             len(radii),
             sum(r > outer for r in radii),
         )
+
+    # Test the outer cone geometry only. No photometric conversion is implied.
+    mount = next(p for p in stage.Traverse() if p.GetName() == lamp["name"])
+    with Usd.EditContext(stage, stage.GetSessionLayer()):
+        probe = UsdLux.SphereLight.Define(
+            stage, mount.GetPath().AppendChild("ConeProbe")
+        )
+        probe.CreateTreatAsPointAttr(True)
+        shaping = UsdLux.ShapingAPI.Apply(probe.GetPrim())
+        shaping.CreateShapingConeAngleAttr(degrees(light["spot"]["outerConeAngle"]))
+        slope = tan(radians(shaping.GetShapingConeAngleAttr().Get()))
+        world = UsdGeom.XformCache().GetLocalToWorldTransform(probe.GetPrim())
+        for prim, matrix in meshes:
+            local = matrix * world.GetInverse()
+            points = UsdGeom.Mesh(prim).GetPointsAttr().Get()
+            hits = sum(
+                z < 0 and hypot(x, y) < -z * slope
+                for x, y, z in map(local.Transform, points)
+            )
+            name = prim.GetParent().GetName()
+            print(name, "local cone probe", hits, "of", len(points))
+            assert hits == (512 if name == "station_0" else 0)
 
 
 def labels(doc, stage, meshes, path):

@@ -26547,3 +26547,10 @@ reproduced the missing spotlight and two lost Korean labels from the
 submitted file pairs. A deliberately mismatched archive was rejected
 before stage loading. The display-name correction uses a session layer.
 These local checks involved no new submission.
+
+### 2027-01-01 — Local inspection cone recovery
+
+The [spotlight replay](web-report-index.md#die-inspection-spotlight)
+recovered the intended die selection from the retained mount and the
+source cone angle. A 40 mm mount shift failed the test. The original
+WEB archive remains unchanged and contains no light.

@@ -6942,6 +6942,15 @@ the two files. The verifier checks both hashes before reading the stage.
 python check_web_usdz_identity.py die-light-001.glb die-light-001.usdz
 ```
 
+The local replay adds a point-like SphereLight beneath InspectionSpot
+in an anonymous session layer. ShapingAPI stores the source outer
+half angle as 11.30993°. Transforming all vertices into the light
+frame and testing radial distance against axial depth times the cone
+slope selected 512 of 512 vertices on station_0 and zero of 1,536
+elsewhere. A 40 mm X shift of the mount failed the check. This
+reconstructs the geometric selection only. Intensity, falloff,
+occlusion and rendered brightness remain unverified.
+
 GLB SHA-256 `ae8fa8bdea37b3d0e8359565a02362346009265c7ab11229698bd6029edfcfd3`.
 USDZ SHA-256 `b90ef360f6506786e019c6bfd9a401bafb6111789a95163a64524010f8bc4bf6`.
 
