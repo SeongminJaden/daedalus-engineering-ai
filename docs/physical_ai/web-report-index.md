@@ -8211,7 +8211,8 @@ all 8,192 samples. This checks shader inputs before rendering.
 
 ## Facet normals after STL coordinate rounding
 
-A local audit of 21 distinct WEB STL files found no zero-area triangles,
+An initial audit of 21 WEB STL files, before the [solar row](#solar-row-connectivity-in-stl),
+found no zero-area triangles,
 zero stored normals or normals opposing the vertex winding among 2,352,962
 facets. This comparison cannot detect an entire shell wound inside out.
 
@@ -8368,3 +8369,21 @@ to filter or flag strip connectors appeared as New.
 
 - GLB SHA-256 `5c86ec6231be11ae77c41baa7d750f9b065c5d5c5a2762a53637f8b756f52cbf`
 - STL SHA-256 `f1f26285d7fd4a07c5883b19be48959e1a6e0a274d78e410541eacb43caba5a1`
+
+### Exact facet duplicates across WEB STL exports
+
+An independent binary check on January 2 covered the initial
+[21 deliveries](#facet-normals-after-stl-coordinate-rounding) and
+the solar row. All 22 binary record counts matched their headers.
+Within each file, canonicalize signed zeros, sort the three finite
+float32 vertex triples as byte strings and count repeated keys.
+None of the 2,353,150 facets duplicated another facet in its file,
+even allowing reversed winding. This test excludes near matches.
+Removing exact duplicates would leave all 92 collapsed facets intact.
+
+For the solar strip, connect two facets when they share at least
+two distinct vertex positions. This gives 47 groups. Of these,
+24 contain panel surfaces and 23 consist entirely of collapsed
+connectors. With a single shared vertex sufficient for adjacency,
+all 140 facets form one group. The explicit list has 24 groups
+under either rule. Report the adjacency rule when comparing counts.

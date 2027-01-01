@@ -26913,3 +26913,9 @@ The [WEB STL](web-report-index.md#solar-row-connectivity-in-stl)
 retained 92 degenerate strip connectors. Removing them locally recovered
 24 vertex-connected components and matched the explicit list. Verified
 the manual improvement request with the source attached.
+
+### 2027-01-02 — STL duplicate audit
+
+[Exact vertex matching](web-report-index.md#exact-facet-duplicates-across-web-stl-exports)
+found no repeated facets within 22 archived exports. Duplicate removal
+alone would leave the solar connectors intact. No new submission.
