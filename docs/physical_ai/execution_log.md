@@ -26647,3 +26647,10 @@ Use identical culling when comparing inspection sections.
 confirmed a 160,000-pixel change in the rear mask. Changing only the
 material flag reversed the effect. The Optimizer inquiry appeared as New.
 Await clarification before repeating the job.
+
+### 2027-01-01 — Rail gauge placement in OBJ
+
+WEB Converter preserved [both gauge slots](web-report-index.md#rail-gauge-with-quantized-positions)
+after flattening the packed and float rows. All four blocks remained
+closed. The clearance agrees with USDZ to the nearest micrometre.
+Close this comparison without a report.

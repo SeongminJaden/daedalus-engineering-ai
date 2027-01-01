@@ -7086,6 +7086,16 @@ This comparison excludes manufacturing tolerances.
 GLB SHA-256 `3f7a925c49f3a49b9a56009040ef357fc1de71d78011422dd899f0d0971d7f61`.
 USDZ SHA-256 `2a39ce3e1eabeb6def7caafaf439dda8834b0ef32229f85e6c8dc17283ebbe03`.
 
+The January 1 Greneta OBJ conversion (Run Free) flattened both rows.
+The four connected components were closed solids with 12 triangles each.
+Raw vertex extrema and Trimesh component bounds agreed. In millimetres,
+the packed row spanned 114.975 to 135.025 between inner faces and the
+float row spanned 114.975 to 135.02499. Both retained 50 µm clearance
+to the nearest micrometre, centred at 125 and 124.999995 mm respectively.
+This checks placement as well as scale under the source metre convention.
+
+OBJ ZIP SHA-256 `3ba1e03886bf6004174e6a53b78f306cf555150ba677feeed66c288f079a2071`.
+
 ### Repeated fuse modules
 
 On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) processed
