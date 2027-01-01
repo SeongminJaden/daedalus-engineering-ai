@@ -27171,3 +27171,9 @@ Mirroring reversed the word as expected. No service rerun or report.
 [WEB USDZ](web-report-index.md#shared-image-on-two-docking-signs)
 preserved both addressing modes on a single image. Both rendered
 arrow masks matched their references. No issue filed.
+
+### 2027-01-02 — Wafer insertion distance
+
+The [archived WEB wafer stack](web-report-index.md#wafer-blade-insertion-distance)
+reproduced first contact after 91.974 mm of travel. A lower blade
+cleared both meshes in the synthetic control. No new issue filed.

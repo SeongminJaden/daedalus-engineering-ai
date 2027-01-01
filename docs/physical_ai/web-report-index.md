@@ -9227,3 +9227,28 @@ SHA-256 in GLB and USDZ order follows.
 1a6929b262c58363c923764ca4b6c503a2ce0247f267e6b2d55114ddd3a1db69
 f9d15d01ee610f98b34f029fbcb4c83d5bc4a795022ef038d5776bae8709ba18
 ```
+
+### Wafer blade insertion distance
+
+A January 2 local replay of the [archived wafer pair](#wafer-transfer-blade-tilt)
+measured where a level 8.8 mm blade first meets the bowed underside
+of wafer 12. Start the leading edge at Z = 150 mm, centred at Y = 115 mm,
+and move along −Z. The straight edge spans X = 0. Wafer 11 leaves
+0.2125 mm below the blade.
+
+Intersect all edges of wafer 12's 24,576 world-space triangles with
+Y = 119.4 mm. Subtract the largest intersection Z from 150 mm.
+Both meshes first touch at X = 0. The smooth underside has height
+119.6125 − 0.25(1 − r²/150²) mm with r in millimetres.
+
+| Geometry | Travel to first contact (mm) |
+| --- | ---: |
+| Smooth profile | 91.90525 |
+| Source GLB | 91.97367 |
+| WEB USDZ | 91.97366 |
+
+The tessellated source delays contact by about 0.0684 mm. The absolute
+change from GLB to USDZ was below 0.00002 mm. Lowering the blade by
+0.050 mm in the model cleared the full path in both meshes with minimum
+upper and lower margins of 0.0125 and 0.1625 mm. This rigid geometric
+control excludes fork cutouts, positioning error and compliance.
