@@ -7972,3 +7972,24 @@ XZ. Both methods agreed to six decimal places.
 The file difference stayed below the 0.1 mm screen. Moving the guard
 locally changed clearance by 1.853 mm. This comparison covers only
 the initial pose and cannot certify the swept path.
+
+## Coupon sorting in USDZ
+
+On January 1, 2027, WEB Converter (Greneta, Run Free, USDZ) exported
+the [opposed conveyor coupons](#coupon-sort-001-obj). The validated
+GLB had SHA-256 `645cdfbab6d99e34d9d08ceaf85fd40dfae42ab99fd781d2a1bb75f044378fd8`.
+The 37,773,722-byte USDZ passed usdchecker and had SHA-256
+`256d63c4575a194e49508a2906ca3cf78c4e9ae2fb45fd45dd149b67a36f416d`.
+
+OpenUSD 26.11 resolved 149 meshes and 500,218 faces. Compose the world
+transforms of forward and reverse. Both bind Material_42 through an
+identity transform on vertex st to the same diffuse image. Apply the
+[paint and bore probes](../../scripts/web_coupon_sort.py) to those two
+meshes in metres. At Y = 801.5 mm the bore centres in XZ were
+(302, −184) and (798, −216) mm. Both gave 0.093974 mm radial clearance
+for the 9.8 mm pin, against 0.093976 mm in the GLB.
+
+The three red bytes were 79, 236, 236 in each pose and both files.
+Locally replacing U with 1 − U changed both triples to 114, 119, 118
+without moving either bore. The check covers paint registration and
+static fit. It does not test normal-map shading.

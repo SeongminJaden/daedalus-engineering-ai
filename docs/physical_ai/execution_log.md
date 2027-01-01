@@ -26804,3 +26804,9 @@ planar check confirmed the triangle distance. No report filed.
 agreed with independent GLB coverage at all 2,560 sampled pixels. The
 visible gap differed from the centre section in both views. No new
 service operation or defect report.
+
+### 2027-01-01 — Opposed conveyor coupons
+
+The [WEB USDZ delivery](web-report-index.md#coupon-sorting-in-usdz)
+preserved all six paint samples and both bore positions. A local UV
+reflection changed all six samples. No report filed.
