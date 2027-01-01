@@ -27098,3 +27098,10 @@ now checks the eight sample colours and rejects an ineffective override.
 Storm reproduced the isolated change. Three focused tests passed.
 A future corrected export should pass the visual criterion without an
 override and must be assessed separately from this pinned reproduction.
+
+### 2027-01-02 — Desktop comparison references
+
+Verified the [Desktop study](app-field-study.md#next-desktop-comparison)
+input and the archived WEB OBJ, STL and USDZ hashes. The oblique
+reference retained marker 17 and eight merged-section tests passed.
+The Desktop workcell result remains pending.

@@ -214,8 +214,19 @@ heights at the same position. This bound covers the perimeter only.
 
 ### Next Desktop comparison
 
-Use the [high-detail workcell](complex-workcell-002.glb) with the
-[existing WEB reference](web-report-index.md#high-detail-workcell-obj).
+Use the [high-detail workcell](complex-workcell-002.glb), SHA-256
+`e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032`.
+Select the WEB comparison by the property under test.
+
+| Property | Reference | Interpretation |
+| --- | --- | --- |
+| Part identity and camera registration | [OBJ](web-report-index.md#high-detail-workcell-obj) | Check names and marker ID 17. The library preview did not expose the input hash. |
+| Geometry without part names | [STL](web-report-index.md#high-detail-workcell-stl) | All 36 sections retained positive clearance. Maximum paired change was at most 0.03234 µm across both axis conventions. Verify units and axes before applying the WEB transform. |
+| Material bindings and tray seams | [USDZ](web-report-index.md#high-detail-workcell-usdz) | All 147 bindings resolved. Each tray already has six four-face edges when joining by position. Check appearance separately. |
+
+These measurements describe WEB conversion. They do not set Desktop
+compression tolerances or verify the Desktop run.
+
 The local source has 147 meshes and 499,146 triangles. Compare the
 36 signed clearances at Y = 766 mm for a centered 19.960 mm pin,
 the seven 3 mm cable gaps and the 160 × 160 marker. Retain the
