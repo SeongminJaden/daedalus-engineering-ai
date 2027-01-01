@@ -27132,3 +27132,10 @@ without a bit-depth guarantee or demonstrated inspection failure.
 The [high-detail WEB USDZ](web-report-index.md#stereo-inspection-of-the-high-detail-workcell)
 preserved the 60 mm stereo baseline. Both reconstructed target depths
 agreed with the source, and all six sightlines were clear. No issue filed.
+
+### 2027-01-02 — Archived OBJ coverage
+
+The [57-package audit](web-report-index.md#obj-material-and-uv-coverage-across-57-deliveries)
+found no unresolved material names or texture paths. Nine packages
+contained triangles with zero UV area. Each count matched its source
+GLB. No new conversion or issue submission was needed.

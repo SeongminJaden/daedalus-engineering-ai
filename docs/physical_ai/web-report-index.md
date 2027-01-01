@@ -9054,3 +9054,36 @@ e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032
 ce748f43fcbddea8301d06c01ba0aef5154c2916cc78da6c98c8c0f94ced3669
 6b5be1108a7b0d5676b943ef53c2fdbf0b1057d6d5a5f78ebf852a7b96d3e397
 ```
+
+### OBJ material and UV coverage across 57 deliveries
+
+On 2027-01-02, a local audit verified the archived SHA-256 of each
+WEB OBJ ZIP before reading it. All 5,696,738 face records had an active
+`usemtl` matching a unique `newmtl` within the package. All 53 texture
+references resolved with exact spelling and case, keeping spaces in
+the path. This checks archive membership independently of importer
+support for each map directive.
+
+In 28 packages with texture maps, all 130,314 mapped triangles had
+three in-range texture indices. For each triangle, subtract the first
+UV from the other two, then count exact zero determinants in double
+precision. Nine packages accounted for all 32,404 zero results.
+For each corresponding GLB, read indexed TEXCOORD_0 on textured
+primitives once per mesh node. The counts below matched in both formats.
+
+| Asset stem | Mapped triangles | Zero UV area |
+| --- | ---: | ---: |
+| web-instanced-textured-workcell-001 | 40,514 | 10,080 |
+| web-scaled-fixture-001 | 40,514 | 10,080 |
+| workcell-webp-tag-001 | 40,514 | 10,080 |
+| label-roll-texture-motion | 5,122 | 1,024 |
+| coupon-sort-001 | 1,074 | 536 |
+| worn-plate | 536 | 268 |
+| wire-id-001 | 512 | 256 |
+| pallet-access-001 | 108 | 72 |
+| linear-scale-001 | 12 | 8 |
+
+The counts provide no evidence of additional UV collapse during export.
+They cannot detect a swap between faces, a mirrored pattern or an
+incorrect material assignment that still resolves. For subsequent
+reports compare the affected surface directly with the source.
