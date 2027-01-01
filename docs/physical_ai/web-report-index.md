@@ -9252,3 +9252,42 @@ change from GLB to USDZ was below 0.00002 mm. Lowering the blade by
 0.050 mm in the model cleared the full path in both meshes with minimum
 upper and lower margins of 0.0125 and 0.1625 mm. This rigid geometric
 control excludes fork cutouts, positioning error and compliance.
+
+### Textured emission strength on battery indicators
+
+On January 2 KST, WEB Converter → Greneta → USDZ (Run Free) processed
+`pulse-panel-001.glb`. Start with the [battery panel](#battery-indicator-001).
+Set the status mesh's green emissive factor to 0.2 and
+KHR_materials_emissive_strength to 4. Duplicate the panel at Y offsets
+of +40 and −40 mm with green factors 0.8 and 0.2 respectively and omit
+the extension on both copies. Set red and blue factors to zero.
+All three use the same texture. glTF Validator returned zero errors
+and warnings. The 17,426-byte USDZ passed usdchecker.
+
+Materials 50, 51 and 52 read the same sRGB PNG. All 16,384 RGB texels
+matched the source. At a linear green threshold of 0.25 the status
+and bright reference both read 1011. The dim control reads 0000.
+
+| Panel | USD green scale | Third indicator, linear | Storm green at four centres |
+| --- | ---: | ---: | --- |
+| Bright | 0.8 | 0.421692 | 246, 98, 194, 246 |
+| Status | 0.8 | 0.421692 | 246, 98, 195, 246 |
+| Dim | 0.2 | 0.105423 | 153, 98, 131, 153 |
+
+Render in Storm with camera light disabled, looking along −Z from
+(0, −6, 1000) mm. Use a 96 × 120 mm orthographic field at 480 × 600.
+Read columns 120, 200, 280 and 360 at rows 100, 300 and 500.
+These display values include shading. The threshold applies only
+to decoded texture samples multiplied by the shader scale.
+
+This textured export preserved the strength multiplier. The earlier
+[constant beacon](#optical-barrier-emission-strength) lost it.
+The files came from different dates. This comparison cannot establish
+whether the constant case has been fixed. Keep the existing report open.
+
+SHA-256 in GLB and USDZ order follows.
+
+```text
+05ec881d9f3b4a1dc48482dddbd67e379431c20ebada3068732997fdac82dab3
+cda3f388587356f009709d3a456c286d38a829ec2388df07d235b1b46d3ca6fc
+```

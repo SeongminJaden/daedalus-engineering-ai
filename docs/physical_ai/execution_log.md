@@ -27177,3 +27177,10 @@ arrow masks matched their references. No issue filed.
 The [archived WEB wafer stack](web-report-index.md#wafer-blade-insertion-distance)
 reproduced first contact after 91.974 mm of travel. A lower blade
 cleared both meshes in the synthetic control. No new issue filed.
+
+### 2027-01-02 — Textured emission strength
+
+The [WEB battery panel](web-report-index.md#textured-emission-strength-on-battery-indicators)
+retained the emission multiplier and agreed with the bright reference
+within one green level in Storm. Keep this control for the existing
+constant-emission report. No duplicate submission.
