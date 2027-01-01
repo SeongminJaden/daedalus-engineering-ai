@@ -26785,3 +26785,9 @@ GLB and STL for both assumed offsets. Local analysis only.
 gave identical rendered masks for discrete and interpolated contact maps.
 A local image expansion restored the discrete mask at the tested scale.
 Verified a New Converter compatibility request.
+
+### 2027-01-01 — Probe access through paired guards
+
+The [archived OBJ and STL](web-report-index.md#gpu-instanced-guard-panels)
+preserved the transition from clearance at 1° to interference at 2° on
+all eight paths. Local calculation only. No repeat conversion or report.

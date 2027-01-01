@@ -5329,6 +5329,20 @@ distinct X values within each row. All 16 gaps measured 40 mm within
 remains blocked in both rows. ZIP SHA-256
 `ac2843b97fb7d1c62e3b355f06b32e439aa3098a32b7f64c72966c536c15d104`.
 
+**Through both rows, January 1.** A long rigid probe of radius 15 mm
+passes through each aligned pair of openings at zero yaw. Centre its
+axis at mid-height and Z = 0, with X₀ from −175 to 175 mm in 50 mm
+steps. For yaw θ from +Z, project each bar onto the axis normal using
+(X − X₀) cos θ − Z sin θ. In the tested range each bar stays entirely
+on one side of the axis. Subtract 15 mm from the closest absolute
+projection among the 144 corners.
+
+All eight paths in the source, archived OBJ and STL gave 2.274 mm
+clearance at ±1° and 0.457 mm interference at ±2°, rounded to 0.001 mm.
+The first contact angles agreed within 0.000004° with the ideal root
+of 40 cos θ − 312 sin θ = 30 at 1.832957°. This static result assumes
+a centred path and excludes compliance and manufacturing variation.
+
 ## Chain travel after static conversion
 
 The [archived STL](#interlocked-chain-stl) permits 4.400061 mm of
