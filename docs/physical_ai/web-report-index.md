@@ -3669,6 +3669,34 @@ flatShading on the USDZ material and flagging it for update restored
 pixel equality in both light directions. False dark bands could affect
 surface inspection. No physical detector was tested.
 
+**Light direction and threshold sensitivity.** In the archived frames,
+a grazing light alone would miss most of the discrepancy. With the camera
+fixed, position the directional light at (0, 1, 0) for front and (4, 1, 0)
+for grazing, aimed at the origin. For albedo, use MeshBasicMaterial
+with the diffuse map only. Save the source, delivery and flat-shaded
+delivery as low-MODE.png, low-usd-MODE.png and low-flat-MODE.png.
+
+| Maximum absolute channel difference | ≥10 | ≥20 | ≥30 |
+| --- | ---: | ---: | ---: |
+| Albedo | 0 | 0 | 0 |
+| Front | 73,531 | 42,654 | 25,638 |
+| Grazing | 321 | 16 | 0 |
+
+Run in the frame directory. The last column printed checks the local
+flat-shading control against the source. It was zero in all three modes.
+
+```python
+from PIL import Image
+import numpy as np
+
+for mode in ('albedo', 'front', 'grazing'):
+    a, b, c = [np.array(Image.open(f'low-{prefix}{mode}.png').convert('RGB'), int)
+               for prefix in ('', 'usd-', 'flat-')]
+    assert a.shape == b.shape == c.shape == (320, 640, 3)
+    diff = np.abs(a - b).max(axis=2)
+    print(mode, [int((diff >= t).sum()) for t in (10, 20, 30)], np.abs(a - c).max())
+```
+
 One SaaS Converter report appeared as New with the GLB, USDZ and three
 frontal renders submitted. Retest after a relevant fix or reply.
 

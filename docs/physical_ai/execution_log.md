@@ -26823,3 +26823,11 @@ pending.
 [Meshopt import](web-report-index.md#meshopt-bearing-import) failed in
 WEB preview and STL export. A local Three.js decoder control recovered
 the original geometry. Verified a New Converter receipt.
+
+### 2027-01-01 — Lighting sensitivity in the plate report
+
+The [archived plate frames](web-report-index.md#worn-plate-usdz-shading)
+showed 42,654 pixels at or above a 20-level difference under frontal
+light and 16 under grazing light. The unlit and flat controls matched
+throughout. Keep both light directions for a future fix check. No new
+conversion or report.
