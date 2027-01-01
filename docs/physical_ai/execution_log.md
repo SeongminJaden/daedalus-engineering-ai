@@ -26687,3 +26687,9 @@ The [high-detail OBJ](web-report-index.md#full-cable-separation-in-the-high-deta
 preserved 3 mm separation across all seven adjacent pairs. Independent
 bounds extend the previous midspan observation to the entire static run.
 No new service job or report.
+
+### 2027-01-01 — Bushing normals under nonuniform scale
+
+The [WEB OBJ comparison](web-report-index.md#explicit-normals-under-a-scaled-parent)
+found less than 0.005° error across all bushing corners. A direct
+transform control exceeded 3.5°. No report was necessary.

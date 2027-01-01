@@ -4521,6 +4521,25 @@ The rear surfaces rendered black. The comparison establishes matching
 orientation response under this lighting, not removal of back faces.
 No discrepancy between the two representations warranted a report.
 
+## Explicit normals under a scaled parent
+
+On January 1 the WEB Converter (Greneta, OBJ, Run Free) processed the
+[synthetic seating workcell](beta-normal-hierarchy-inputs.md) in the
+browser. The WEB GLB matched the manifest and passed Khronos validation
+with zero errors and warnings. On `bushing-0-0`, all 12,288 ordered face
+triples matched after subtracting the global OBJ position offset. The
+largest displacement among 6,144 vertices was 0.08455 µm or less.
+
+For each face corner, resolve its OBJ normal index independently of the
+position index. Transform the corresponding GLB normal with the inverse
+transpose of the composed linear transform. Measure the angle using
+atan2 of the cross product magnitude and the dot product. The maximum
+across 36,864 corners was 0.00462°. Applying the linear transform directly
+in a local control raised the maximum to 3.547° and put 16,362 corners
+above 1°. This checks stored directions before lighting.
+
+OBJ ZIP SHA-256 `20637fcd4885d1b70f8157f049bb0ca49bbda7960d3d26c7cdfcceeab7d30f06`.
+
 ## Scaled fixture OBJ
 
 On December 30, 2026 KST, WEB Converter (Greneta, Run Free) exported

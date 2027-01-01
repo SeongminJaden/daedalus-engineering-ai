@@ -2,7 +2,7 @@
 
 The [input manifests](beta-normal-hierarchy-inputs-v1.json) identify two independently generated synthetic GLBs. The WEB input contains the full seating workcell with a rotated bushing under a nonuniformly scaled parent. The APP candidate contains the hollow grating forearm with the same hierarchy. Each target mesh is cloned before adding area-weighted vertex normals. A composed world transform is checked through a separate GLB importer. Both outputs retain explicit unit normals.
 
-The scale and child rotation deliberately produce a general affine transform. This creates a useful comparison between inverse-transpose normal handling and an incorrect direct transform. The [surface-normal controls](beta-surface-normals.md) quantify the face-level difference. These files are source fixtures. Their behavior in AeroPyle remains untested.
+The scale and child rotation deliberately produce a general affine transform. This creates a useful comparison between inverse-transpose normal handling and an incorrect direct transform. The [surface-normal controls](beta-surface-normals.md) quantify the face-level difference. These files are source fixtures. The [WEB OBJ check](web-report-index.md#explicit-normals-under-a-scaled-parent) covers browser conversion. Optimizer and Desktop remain untested on these inputs.
 
 Generate one new file at a time. The exporter refuses to overwrite an existing path.
 
