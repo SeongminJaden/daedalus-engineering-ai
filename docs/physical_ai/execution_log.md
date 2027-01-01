@@ -26900,3 +26900,9 @@ The [replay script](../../scripts/check_web_specular.py) regenerated the
 submitted source byte for byte and rejected the unrelated IOR export.
 Swapping the outer control indices reversed the highlight order in
 Storm. The archived WEB export and the existing inquiry remain unchanged.
+
+### 2027-01-02 — Optical fork direction sensing
+
+The [USDZ and OBJ geometry](web-report-index.md#optical-fork-direction-sensing)
+preserved station order and spacing. A simulated flag reversed the pulse
+order at constant speed in both exports and the GLB. No report filed.

@@ -7022,6 +7022,35 @@ with the downloaded ZIP alongside it to check the four bodies.
 - GLB SHA-256 `083262ae7472e156dcee4a1ba0e312a52775ab1c5d1f82992d2e5ef994625ded`
 - ZIP SHA-256 `6333f189755624b5555d606277e3deade2dc2d36cd877dc79df70b055637d48b`
 
+### Optical fork direction sensing
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) exported
+the [same optical forks](#optical-fork-sensor-triangle-lists).
+The package passed usdchecker. Applying OpenUSD world transforms and
+merging coincident vertices recovered four closed 12-triangle bodies.
+At both stations the emitter at negative X retained red and the
+receiver at positive X retained blue.
+
+For a local timing simulation, join the centres of the opposing faces
+at each station. The beams cross Y = 0 and 39.999999 mm to six decimal
+places in the GLB, OBJ and USDZ. Move a centred opaque flag 9.5 mm
+wide and 12 mm long along Y through the beam plane. Start at −20 mm
+for +200 mm/s and at 60 mm for −200 mm/s. At times (i + 0.5) ms for
+i = 0 through 399, mark each beam blocked when its distance along Y
+from the flag centre is below 6 mm.
+
+| Travel | First blocked index, mixed | First blocked index, control | Blocked samples per station |
+| --- | ---: | ---: | ---: |
+| +Y | 70 | 270 | 60 |
+| −Y | 270 | 70 | 60 |
+
+All three files reproduced the 60 ms pulse predicted by flag length
+and the 200 ms delay predicted by station pitch. Reversing travel
+reversed the edge order. The model excludes beam width, electronics
+and motion uncertainty. No issue filed.
+
+USDZ SHA-256 `12a2560794d7a2ea77179d3beef7ec4e4d44d63638515ad76be1517fa4b20939`.
+
 ## Riser direction in USDZ
 
 On January 1, 2027 KST, WEB Converter (Greneta, Run Free, USDZ)
