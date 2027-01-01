@@ -26994,3 +26994,9 @@ unverified, so no issue was filed.
 [Trimesh and Three.js](web-report-index.md#packed-channels-in-the-obj-ambient-map)
 both loaded the tag diffuse binding and skipped the packed ambient image
 for shading. The proposed tint remains hypothetical. No issue filed.
+
+### 2027-01-02 — Encoder disk OBJ
+
+The [WEB OBJ](web-report-index.md#encoder-disk-obj-control) preserved
+all 2,048 modeled counts and the home pulse. An independent angular
+intersection check recovered all 512 apertures. No issue filed.

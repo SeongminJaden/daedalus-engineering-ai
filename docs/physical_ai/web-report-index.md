@@ -8616,3 +8616,26 @@ map nor aoMap. Changing only map_Ka to map_Kd in memory made the loader
 request both PNGs and bind the second to map. This control isolates
 keyword handling. Using the packed image as diffuse would misrepresent
 the material. Neither result demonstrates a rendered tint.
+
+### Encoder disk OBJ control
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) converted the
+[original disk](encoder-disk-001.glb) after zero validation errors or
+warnings. The ZIP measured 1,051,786 bytes with SHA-256
+`56d91fb79c7f8a43242465a08f10e1ed7f3308cb75c75aa47815241abfccc716`.
+This direct conversion bypassed job 615. Loading with Trimesh and
+processing disabled gave closed volumes with 100,356 triangles and
+Euler characteristic −1,026 in both files.
+
+The [optical model](../../scripts/check_encoder_disk.py) sampled 16,384
+angles at each radius. All samples agreed at 27.5 mm (512 pulses) and
+22 mm (one index pulse). A quarter-pitch delay yielded 2,048 forward
+counts with zero reverse or invalid transitions in both files.
+
+To detect changes between samples, intersect projected triangles with
+the [read circle](../../scripts/encoder_apertures.py). Compare the sorted
+512 intervals from openings(mesh) and multiply period differences by
+2π × 27,500 / 512 for arc length in µm. Maximum absolute edge shift was
+below 0.00050 µm and maximum width change below 0.00079 µm. The narrowest
+OBJ opening measured 168.737 µm. These are numerical comparisons of
+synthetic meshes. No optical hardware was tested.
