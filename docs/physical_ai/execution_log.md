@@ -26974,3 +26974,10 @@ checker now accepts the WEB STL frame. No issue filed.
 The [WEB USDZ](web-report-index.md#high-detail-workcell-usdz) matched
 the original contact edges on all four trays. Combining touching parts
 can flag 24 seams that already exist in the source. No issue filed.
+
+### 2027-01-02 — Partial normal inversions
+
+A [corner audit](web-report-index.md#opposing-corner-normals-in-usdz)
+found 1,544 affected triangles in three archived WEB USDZ files.
+Source area weighting reproduced the exported normals on all 11 static
+controls. Kept this evidence with the existing shading issue.

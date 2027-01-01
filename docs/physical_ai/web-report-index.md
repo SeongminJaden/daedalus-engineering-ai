@@ -8555,3 +8555,32 @@ each tray gave 78 two-face edges and six four-face edges, four measuring
 80 mm and two measuring 240 mm. All four trays matched the
 [source and OBJ seam pattern](#tray-seams-before-desktop-compression).
 Preserve part boundaries when checking for non-manifold edges.
+
+### Opposing corner normals in USDZ
+
+On January 2, 70 archived WEB USDZ files supplied 2,194 mesh instances
+and 6,633,462 triangles at default time. The [three-corner check](#indexed-normal-checks)
+misses a shading discontinuity when only part of a triangle faces away.
+Of these triangles, 772 had one opposing corner and 772 had two. None
+had three. Counts include repeated instances.
+
+| Assembly | Affected triangles | Lowest corner cosine |
+| --- | ---: | ---: |
+| Four screw and nut pairs | 1,152 | −0.9420 |
+| Two elbow weld beads | 384 | −0.0707 |
+| Weighted and baked leaf strips | 8 | −0.0180 |
+
+Transform positions to world space and normals by the inverse transpose.
+Correct the ordered face cross product for negative transform determinant
+and left-handed orientation. Count each corner with normalized dot product
+below −0.000001. Replacing each corner normal with the oriented unit face
+normal gives cosine one by construction.
+
+All 12 affected meshes retained the GLB triangle indices and lacked
+source NORMAL attributes. For the 11 without morph targets, sum the
+unnormalized incident triangle cross products at each source vertex
+and normalize once. These area-weighted vectors matched exported local
+normals within 0.00000016 per component. The weighted strip was excluded
+from this reconstruction. The result supports the existing
+[plate shading report](#worn-plate-usdz-shading). It does not indicate
+reversed geometry or establish how a renderer handles back-facing normals.
