@@ -27126,3 +27126,9 @@ control for future changes to the converter.
 preserved four control bands and reduced a narrow 16-bit roughness
 ramp to four 8-bit values. Record as a precision limit. No issue filed
 without a bit-depth guarantee or demonstrated inspection failure.
+
+### 2027-01-02 — Shared stereo camera definition
+
+The [high-detail WEB USDZ](web-report-index.md#stereo-inspection-of-the-high-detail-workcell)
+preserved the 60 mm stereo baseline. Both reconstructed target depths
+agreed with the source, and all six sightlines were clear. No issue filed.

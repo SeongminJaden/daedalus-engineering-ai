@@ -9016,3 +9016,41 @@ Check the shader connection with `usdcat --flatten` before interpreting
 the codes. Retain the source map for fine finish comparisons. This
 measures stored precision only. The stage of quantization and any
 effect on camera inspection remain undetermined.
+
+### Stereo inspection of the high-detail workcell
+
+On 2027-01-02 KST the WEB Converter (Greneta, USDZ, Run Free)
+retained three camera poses and 147 meshes in `stereo-cell-001`.
+The GLB passed glTF Validator with zero errors and warnings. The
+USDZ passed usdchecker.
+
+Keep the binary chunk of `workcell-high-detail.glb` unchanged. Add
+Left and Right scene roots sharing one perspective camera definition
+and Center referencing a second identical definition. Place them at
+X = 970, 1030 and 1000 mm respectively, Y = 1250.1 mm and Z = −620 mm.
+Rotate −90° about X. Use a 4:3 aspect ratio, vertical field of view
+2 atan(0.375) and clipping distances of 10 and 2000 mm.
+
+At 1280 × 960, project the tag centre and the centre of the top face
+of rim-x-3-1 using the exported OpenUSD frustum matrices. Each target
+lies on row 480. A Möller–Trumbore test against all 499,146 exported
+triangles found the intended surface first on all six rays.
+
+| Target | Left x (px) | Center x (px) | Right x (px) | Disparity (px) | Depth (mm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tag 17 | 972.800 | 896.000 | 819.200 | 153.600 | 500.0 |
+| Bin rim | 691.309 | 600.764 | 510.219 | 181.089 | 424.1 |
+
+The independent centre view bisects each pair. Dividing the source
+focal length (1280 px) times baseline (60 mm) by disparity recovered
+both design depths within 0.001 mm. This tests calibrated projection
+and line of sight with known correspondences. Image matching and
+physical depth accuracy remain untested.
+
+SHA-256 in base GLB, stereo GLB and USDZ order follows.
+
+```text
+e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032
+ce748f43fcbddea8301d06c01ba0aef5154c2916cc78da6c98c8c0f94ced3669
+6b5be1108a7b0d5676b943ef53c2fdbf0b1057d6d5a5f78ebf852a7b96d3e397
+```
