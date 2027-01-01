@@ -26554,3 +26554,11 @@ The [spotlight replay](web-report-index.md#die-inspection-spotlight)
 recovered the intended die selection from the retained mount and the
 source cone angle. A 40 mm mount shift failed the test. The original
 WEB archive remains unchanged and contains no light.
+
+### 2027-01-01 — Curved bushing opacity
+
+The [WEB USDZ result](web-report-index.md#blended-bushing-alpha-factor)
+retained the texture alpha plane but omitted the material multiplier.
+A local replay isolated the effect over up to four surface crossings.
+Keep this case with the existing inspection guard report for retesting
+after a converter fix.

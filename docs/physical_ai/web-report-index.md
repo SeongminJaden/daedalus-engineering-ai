@@ -2566,7 +2566,7 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 
 [Local tilt finding](beta-bushing-axis-tilt.md#local-clearance-finding) selects one margin-qualified clearance-sign witness from a bound review. Synthetic controls only. No service finding was submitted.
 
-[Blended visibility control](beta-blend-visibility.md) measures synthetic straight-alpha background contribution through an isolated bushing. No service output was evaluated.
+[Blended visibility control](beta-blend-visibility.md) establishes the source baseline for the [USDZ bushing comparison](#blended-bushing-alpha-factor).
 
 [Blended return comparison](beta-blend-visibility.md#return-comparison) distinguishes synthetic alpha-mode changes from geometric hit changes. No service return was evaluated.
 
@@ -7215,3 +7215,33 @@ and winding. The STL carries no texture evidence. No issue filed.
 
 GLB SHA-256 `4feb6ba304a362c40a3d49697bbf3596ef9a68f716c7736db281078fae7a8ee9`.
 STL SHA-256 `2eb2f0e5e56acf67090c23a2f89537fa5b64955dfd74693d99e6752bd2b22503`.
+
+## Blended bushing alpha factor
+
+On January 1, 2027, Greneta WEB Converter exported the synthetic
+[workcell source](beta-blend-visibility.md) as USDZ using Run Free.
+The GLB passed validation without errors or warnings.
+
+| File | SHA-256 |
+| --- | --- |
+| bushing-blend-001.glb | `7ad596258ce2b7fc11c15ad497a4f42b0d86b17f167a1baba2f8b9a05edb3b8a` |
+| bushing-blend-001.usdz | `4eec8f7c084f199072c03f69d195602b25f8b83c67c303ac66b60053e949ea87` |
+
+Both the archived USDA and OpenUSD's resolved material binding on
+`bushing37` point to Material_51. Opacity reads the alpha output of
+Texture_38_diffuse. The 256 × 128 alpha plane matches the GLB exactly,
+but the shader scales alpha by 1 instead of 0.5.
+
+To isolate the effect, repeat the [source calculation](../../scripts/screen_beta_blend_visibility.py)
+with the archived alpha plane and change only the factor passed to
+`transmission`. Each view uses 576 rays. Means exclude rays that miss.
+
+| View | Rays hitting part | Mean background at 0.5 | Mean at 1 | Hits with zero background at 1 |
+| --- | ---: | ---: | ---: | ---: |
+| Axial | 388 | 0.32244 | 0.00000 | 388 |
+| Side | 418 | 0.37792 | 0.22545 | 308 |
+
+Restoring 0.5 leaves zero fully occluded hits in either view. These
+are local estimates on fixed source intersections, independent of USD
+rendering and sorting. This extends the [guard observation](#inspection-guard-alpha-factor)
+to BLEND without a cutoff. No duplicate report was submitted.
