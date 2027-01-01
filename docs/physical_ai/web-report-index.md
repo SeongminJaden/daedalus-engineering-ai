@@ -7881,3 +7881,38 @@ negative in each file. The ideal cross-check is 30° − acos((7 − d)/8)
 in degrees for offset d in mm. The assumed offset reduces angular
 allowance by about 0.73°, far more than the file difference. This
 rigid fit calculation excludes chamfers, tool walls and insertion force.
+
+## Tactile contact grid sampling
+
+On January 1, 2027, WEB Converter (Greneta, Run Free, USDZ) processed
+[pressure-grid-001](../../scripts/web_pressure_grid.py) in Chrome
+159.0.8154.113 on macOS 27.3. The GLB passed validation without warnings
+or errors. Two 40 mm panels share a 5 × 5 emission map with one red
+centre cell. The left sampler uses NEAREST and the right uses LINEAR.
+The USDZ passed usdchecker and preserved the image and both UV squares.
+The two texture shaders carry no distinct filtering instructions.
+
+| SHA-256 | File |
+| --- | --- |
+| `784436df1cfb25b46a902bf1dea2e7a4873520223079e23d02f8fda4920f5300` | pressure-grid-001.glb |
+| `656603b3e8371981ece5447f2b6985b6da02e62123398abb3a62a5829ec23048` | pressure-grid-001.usdz |
+
+Apple usdrecord (Storm, camera light off) viewed a 120 × 60 mm field
+orthographically from (0, 0, 1) m along −Z at 480 × 240. Count red
+bytes ≥225 in 160 × 160 crops centred at (120, 120) and (360, 120).
+Nearest sampling predicts a 32 × 32 square. For linear sampling, multiply
+max(0, 1 − |x|/32) by the corresponding Y term at pixel centres relative
+to each crop centre. Thresholding at 0.75 in linear space gives 144 pixels.
+
+| Contact mask | Left | Right |
+| --- | ---: | ---: |
+| Source prediction | 1,024 | 144 |
+| Storm on WEB output | 144 | 144 |
+| Local left texture expansion | 1,024 | 144 |
+
+The original rendered crops matched in every RGB channel. Replacing
+only the left image with a nearest-neighbour expansion to 160 × 160
+restored the expected footprint at this scale. The result concerns
+a synthetic display and depends on renderer and magnification. A manual
+request for an export warning appeared as New. Await compatibility
+guidance before further testing.

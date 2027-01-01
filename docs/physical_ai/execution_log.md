@@ -26778,3 +26778,10 @@ active indicators. Verified a New manual Converter receipt.
 The [archived workcell comparison](web-report-index.md#socket-alignment-at-the-four-screw-heads)
 found less than 0.001° difference in worst-station yaw allowance between
 GLB and STL for both assumed offsets. Local analysis only.
+
+### 2027-01-01 — Tactile display filtering
+
+[WEB USDZ sampling](web-report-index.md#tactile-contact-grid-sampling)
+gave identical rendered masks for discrete and interpolated contact maps.
+A local image expansion restored the discrete mask at the tested scale.
+Verified a New Converter compatibility request.
