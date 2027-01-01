@@ -27031,3 +27031,9 @@ panel rays hit. No duplicate report filed.
 Both [wheel tracks](web-report-index.md#wet-ramp-obj-wheel-tracks)
 preserved the 6% grade and diffuse registration. The two central gap
 rays missed as expected. No issue filed.
+
+### 2027-01-02 — Mixed OBJ vertex records
+
+Four uncoloured marker vertices suppressed the [Trimesh colour array](web-report-index.md#mixed-obj-vertex-records-in-trimesh)
+on import. Padding those records recovered vertex colours on 146 meshes
+without moving any position. No converter issue filed.

@@ -8743,3 +8743,23 @@ consistent with the 20 mm central gap.
 Pillow decoded the shared diffuse PNG identically to both GLB base
 images. The OBJ package contains no roughness map. Use the USDZ
 comparison for wet and dry shading. Neither test measures traction.
+
+### Mixed OBJ vertex records in Trimesh
+
+In the [high-detail workcell](#high-detail-workcell-obj), 249,792 OBJ
+positions carry RGB. Only the four positions on the textured tag17
+have XYZ alone. Trimesh 5.2.2 clips mixed vertex records to the shortest
+width in exchange.obj._parse_vertices, so the returned colour array was
+absent before any colour-space conversion.
+
+To isolate the reader, load the OBJ from BytesIO with file_type='obj',
+process=False, skip_materials=True and group_material=False. Count meshes
+with visual.kind equal to 'vertex'. Repeat after appending ` 1 1 1` only
+to the four XYZ-only vertex lines in memory. The count rose from zero
+to 146 of 147. Both passes retained 499,146 triangles and identical
+parsed position arrays. The padded colour array contained the five
+original colours and white.
+
+This control tests attribute loading without materials. Preserve the
+original tag texture for camera tests and check that colours are present
+before applying the [palette test](#workcell-obj-vertex-colour-interpretation).
