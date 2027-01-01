@@ -26717,3 +26717,9 @@ were already present after welding coincident source vertices. No report filed.
 The [USDZ workcell](web-report-index.md#explicit-normals-under-a-scaled-parent)
 retained the scaled parent and rotated child. World normal directions
 matched the GLB within 0.000006°. Close this comparison without a report.
+
+### 2027-01-01 — Dense surface indexing
+
+The [WEB STL export](web-report-index.md#dense-surface-indices-in-binary-stl)
+preserved all 164,950 faces that exceeded the 16-bit index range.
+A local truncation control detected every affected face. No APP run.

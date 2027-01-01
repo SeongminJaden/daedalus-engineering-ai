@@ -7641,3 +7641,26 @@ near cavity wall. Restoring back-face culling on the same triangles
 selects −8.0156 mm. This approximately 40 mm change in visible depth
 depends on the chosen cutaway and culling convention. It does not
 represent displacement of the wall. No new service run or report.
+
+### Dense surface indices in binary STL
+
+On January 1 WEB Converter (Greneta, Run Free) exported the synthetic
+[384-interval surface](app-stress-inputs-001.json) as a 14,745,684-byte
+STL. The GLB passed validation. A single primitive referenced 148,225
+vertices with unsigned 32-bit indices. Of 294,912 triangles, 164,950
+used at least one index above 65,535.
+
+Read the three float32 positions starting at byte 96 with a 50-byte
+facet stride. Map each STL point to (X, Z, −Y) in millimetres and
+compare in order with the indexed GLB positions scaled by 1,000.
+All corner errors were below 0.000001 mm. Trimesh recovered one
+connected surface with 148,225 vertices and Euler characteristic 1.
+
+As a local control, reduce every input index modulo 65,536. The face
+count stays constant but 164,950 faces exceed the same error threshold.
+At zero-based face 64,981, the triple (65150, 65151, 65536) then refers
+to vertex zero at its third corner, displacing it by 496.135 mm.
+The delivered STL retained that corner. No issue filed.
+
+GLB SHA-256 `1ed83ab7d50785b9c35455dab556fa0d6f0fafb4d10afd99b455df26948a74ce`.
+STL SHA-256 `1865ce7e967ad9fc9ed9b696a3ca4f1a359ec64b835a6e9471a5f0fb031f4409`.
