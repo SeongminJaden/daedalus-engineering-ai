@@ -8,16 +8,28 @@ control. A 60° rotation preserves the sampled head silhouette. It does not
 establish a WEB defect or detector performance.
 
 The [execution log](execution_log.md) distinguishes manual reports from
-automatic attachments and local controls. At 16:05 KST on December 29,
-six reports were in progress. The inspection guard and weld impressions
-joined the three earlier USDZ reports and the encoder summary. All six
-reply fields were empty.
+automatic attachments and local controls. On January 1 KST, five USDZ
+reports and the job 615 encoder summary remained in progress with empty
+reply fields. The [visible history](#issue-history-visibility)
+covers only the latest 50 entries. Absence from this list cannot establish
+resolution. The table below links each observation to its verification
+criteria. An export warning can clarify a limitation without restoring
+the omitted data.
+
 [Draft restoration and the 3DGS Editor](#december-28-resolution-checks)
 were marked Resolved. Only draft restoration worked on December 28. The [editor import screen](web-3dgs-editor.md#current-status) opened on December 30.
 Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Fuse banks](#repeated-obj-labels-and-bank-selection) | Five OBJ name lookups select the bank 120 mm away | Resolve all 15 parts by name and verify the upper red caps at X = −72 and +48 mm. |
+| [Relief atlas](#independent-uv-sets-for-colour-and-relief) | OBJ applies the diffuse UVs to the station normal map | Both signs should stay green with +36.7355° tilt at interior texel centres. Check any fallback warning separately. |
+| [388 sidedness](#web-388-reverse-side-visibility) | The Digital Twin export makes the open scan visible from below | Confirm the preset policy. With source culling, expect 160,000 front pixels and zero rear pixels in the paired views. |
+| [Pad binding](#gripper-normal-maps-in-obj) | Three.js r187 reads RGB normals as height | Check all three normalMap slots without editing the MTL. Use the full pad to isolate binding from strength. |
+| [Issue history](#issue-history-visibility) | Older replies move beyond the visible list | Retrieve the earlier reports for jobs 339 and 346 and their replies after a reload. |
+| [Optical scale](#optical-scale-texture-resampling) | USDZ reduces 8,190 fine transitions to one | At threshold 128 recover 8,190 fine and 1,023 coarse transitions. Record any resize notice separately. |
+| [Jaw labels](#korean-gripper-labels-in-usdz) | USDZ replaces both Korean part names | Resolve all four labels to the correct jaw transforms by name or explicit mapping. Verify inner pads at X = ±15 mm. |
+| [Die illumination](#die-inspection-spotlight) | USDZ keeps the camera but omits the spotlight | Verify the 10 cd spot, with 256 upper vertices inside the inner cone and 768 outside the outer cone. Check for an omission warning if unsupported. |
 | [Stencil](#stencil-vertex-opacity) | A texture-free vertex mask becomes opaque | Recover the left 160 columns on all three strips without an override. |
 | [Riser signs](#riser-direction-in-usdz) | USDZ reverses flow on the scaled, rotated sign | Require both transformed masks to match the baked sign without overrides. Direction alone misses a shifted shaft. |
 | [Gripper pads](#gripper-pad-normal-strength) | USDZ ignores reduced normal strength | Match the baked pad at ±13.9705° while preserving the full pad at ±36.7355°. |
