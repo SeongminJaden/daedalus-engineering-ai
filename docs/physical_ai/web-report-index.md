@@ -8094,3 +8094,25 @@ The 9.5 mm gauge first contacted a blade between 0.0716182° and
 cleared at 0.08°. For ideal rectangular blades and a pivot at Y = 0,
 the one-sided margin in mm is 5 cos θ − 200 sin |θ| − 4.75. This gives
 +0.04056 mm and −0.02926 mm respectively. The test assumes rigid blades.
+
+## Shared interleaved panel attributes
+
+On January 1, 2027, WEB Converter (Greneta, Run Free, USDZ) processed
+the [curved finish panels](#packed-finish-maps-on-curved-panels) after
+a glTF Transform 4.5.1 NodeIO round trip with VertexLayout.INTERLEAVED.
+The first panel stores position, normal and UV at byte offsets 0, 12
+and 24 in a 32-byte record. The other two share these normals and UVs
+but use their own 12-byte position records. Readback matched the original
+indices, attribute arrays and packed texture bytes. GLB validation and
+usdchecker passed.
+
+OpenUSD found identical points, normals, UVs and face indices at all
+three mesh paths across the original and repacked USDZ deliveries.
+Each panel had 514 vertices and 512 triangles. Texture filenames changed.
+Resolving each material binding and applying the raw channel scales
+gave identical results at all 49,152 roughness and metallic samples.
+As a control, comparing scaled roughness with unit roughness changed
+all 8,192 samples. This checks shader inputs before rendering.
+
+- GLB SHA-256 `e335b19f98d0c087e78e84c4c1203774af9a5586086067a2388147f6c9001214`
+- USDZ SHA-256 `e12333498d6711081488c2100da459ac312302b3344cbfcaf3753f5484c6cb1a`

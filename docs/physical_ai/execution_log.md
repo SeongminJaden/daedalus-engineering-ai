@@ -26843,3 +26843,9 @@ GLB independently of Optimizer job 350. No issue filed.
 The [WEB STL](web-report-index.md#stl-jig-revision-selection) selected
 the same 60 mm pitch as OBJ and USDZ. The 58 mm control interfered.
 No report filed.
+
+### 2027-01-01 — Interleaved finish panels
+
+The [WEB USDZ comparison](web-report-index.md#shared-interleaved-panel-attributes)
+retained geometry, normals, UVs and both finish channels when panels
+shared only part of a vertex record. No report filed.
