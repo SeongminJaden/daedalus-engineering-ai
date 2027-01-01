@@ -27139,3 +27139,9 @@ The [57-package audit](web-report-index.md#obj-material-and-uv-coverage-across-5
 found no unresolved material names or texture paths. Nine packages
 contained triangles with zero UV area. Each count matched its source
 GLB. No new conversion or issue submission was needed.
+
+### 2027-01-02 — Machining bed interference footprint
+
+The [USDZ section check](web-report-index.md#machining-bed-interference-footprint-in-usdz)
+matched all sparse heights to the dense control. The source tessellation
+explains the difference from the continuous profile. No issue filed.

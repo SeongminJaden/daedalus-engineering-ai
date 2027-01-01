@@ -9087,3 +9087,32 @@ The counts provide no evidence of additional UV collapse during export.
 They cannot detect a swap between faces, a mirrored pattern or an
 incorrect material assignment that still resolves. For subsequent
 reports compare the affected surface directly with the source.
+
+## Machining bed interference footprint in USDZ
+
+On 2027-01-02 KST, WEB Converter → Greneta → USDZ (Run Free)
+processed the [machining bed GLB](#machining-bed-high-spot).
+The regenerated source matched byte for byte and passed glTF Validator
+without warnings or errors. The 11,385,711-byte USDZ passed usdchecker.
+Its SHA-256 was `0abbf8c6ca810c06cb8f8972d20af2b6b4d7db9ee99421096b7b4a7b7447dc7f`.
+
+OpenUSD returned two unsubdivided meshes of 98,304 triangles each.
+After sorting by grid row and column, all 193 raised heights and 49,408
+flat heights matched exactly between the sparse and dense surfaces.
+To measure the area above a rigid plane at Z = 0.100 mm, clip each
+triangle to the upper half-space and sum its XY projected area.
+A second calculation used the shoelace formula on the closed Trimesh
+section. Both methods agreed within 0.00000001 mm².
+
+| Surface | Projected interference area (mm²) |
+| --- | ---: |
+| Continuous paraboloid, π × 64 / 6 | 33.510322 |
+| Ideal 1 mm grid with source diagonal | 32.535026 |
+| USDZ sparse | 32.535013 |
+| USDZ dense | 32.535092 |
+| Flattened local control | 0 |
+
+The source grid already reduces the footprint by 2.91% relative to the
+continuous profile. Both exports fall within 0.0001 mm² of the grid.
+Use the triangulated reference for conversion tests. The footprint
+measures geometric overlap before deformation or load.
