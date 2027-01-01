@@ -6429,6 +6429,29 @@ One SaaS Converter report appeared as New with the title “USDZ omits
 the entire KHR_materials_unlit bin display while retaining the printed
 QR control”. The form listed the GLB. Recipient access is unverified.
 
+### Warehouse QR labels in OBJ
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) retained
+both labels from the [USDZ omission case](#warehouse-qr-display-omitted-from-usdz).
+Both materials bind the same 232 × 232 PNG through map_Kd. The MTL
+assigns both surfaces illum 2. The OBJ supports diffuse inspection
+but does not distinguish the unlit display from the printed label.
+
+For each file, load the two quads with Trimesh 5.2.2. Rotate about Y
+by −40°, 0° and +40°. Project each source-plane point (x, y) in mm to
+(419.5, 199.5) + 1200 (x cos θ, −y) / (300 + x sin θ). Use the four
+UV corners at (232u − 0.5, 232(1 − v) − 0.5) to fit each homography.
+Warp the bound grayscale images onto white 840 × 400 frames with
+OpenCV 4.11 bilinear sampling and combine by pixelwise minimum.
+
+All three OBJ frames matched the GLB frames pixel for pixel.
+QRCodeDetector decoded BIN-17 from each half at every angle. Blanking
+the left half removed only its detection in all three views. This
+isolates projected artwork from illumination. The USDZ report remains
+open and was not resubmitted.
+
+OBJ ZIP SHA-256 `f442642a24edc714729aa1ba82087fceeae5961d39bb86af7293289abad7ccc3`.
+
 ## Sorter lane label storage
 
 On 31 December 2026, WEB Converter (Greneta, Run Free, USDZ) processed

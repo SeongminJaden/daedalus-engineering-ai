@@ -26925,3 +26925,9 @@ alone would leave the solar connectors intact. No new submission.
 The [OBJ export](web-report-index.md#interlocked-chain-obj) preserved
 11 linked pairs and positive separation. Moving one reconstructed end
 loop clear reduced the numerical count to ten. No issue filed.
+
+### 2027-01-02 — Warehouse label fallback
+
+The [WEB OBJ](web-report-index.md#warehouse-qr-labels-in-obj) preserved
+both QR labels at three simulated viewing angles. Both use the same
+lighting model. Keep the source for unlit display behaviour.
