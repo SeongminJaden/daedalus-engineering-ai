@@ -26503,3 +26503,10 @@ in both integer and float rows. No issue filed.
 [WEB USDZ](web-report-index.md#repeated-fuse-modules) retained both
 module groups and matched the separate control for all twelve cap
 colours and positions. No issue filed.
+
+### 2027-01-01 — Workcell registration texture
+
+[WEB USDZ](web-report-index.md#lossless-webp-on-the-workcell-registration-target)
+preserved AprilTag 17 under lossless WebP encoding. The unused texture
+control and the active tag case both matched all 150 reference archive
+members. No issue filed.

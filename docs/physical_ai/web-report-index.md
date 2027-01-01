@@ -7049,3 +7049,32 @@ checks part selection by group and colour assignment before lighting.
 
 GLB SHA-256 `655c844213e4b578c2fe7caac195ad4ff1db1148b275cbfb5f38eb4e2e4306b3`.
 USDZ SHA-256 `76b6eea7cb376274452aba14049c9ae928baafb4b8fa4554869ad47cbf26f4c0`.
+
+### Lossless WebP on the workcell registration target
+
+January 1 KST, Chrome 159.0.8154.113 on macOS 27.3. WEB Converter →
+Greneta → USDZ → Run Free. Both GLBs passed Khronos validation with
+zero errors and warnings. The reference is the 147-mesh
+[workcell with tag 17](#oblique-workcell-registration).
+
+The first conversion changed only image 1, the unused angular scale.
+No primitive referenced its material. This controls for the presence
+of EXT_texture_webp but cannot test decoding on a visible part.
+The second conversion also changed image 0, which supplies the base
+colour of tag17. In each case encode the selected RGB images as lossless
+WebP, update buffer offsets and MIME types, move each texture's source
+to extensions.EXT_texture_webp.source and mark the extension required.
+Leave the packed material PNG unchanged.
+
+OpenCV 4.11 detected AprilTag 36h11 ID 17 in the embedded 74-byte WebP
+and the delivered PNG. All 25,600 grayscale samples matched. The ordered
+corners in both images were (16,16), (143,16), (143,143), (16,143) px.
+For each output, compare ZIP member names and uncompressed bytes against
+the original PNG-based USDZ. All 150 members matched, including the
+material bindings. This checks the stored images and scene description.
+No new camera render was measured. Revisit only after a codec change.
+
+| Case | GLB SHA-256 | USDZ SHA-256 |
+| --- | --- | --- |
+| workcell-webp-001 | `4ad651b09ab843e755c288ac4710e2c38609ef186fb8f103715d38e2759ad010` | `609fb17df3d13e8a4fba7ce89a467c854ac076fcf39fb8c65f2264520747a693` |
+| workcell-webp-tag-001 | `7669007c0ef2163f37941f2bc46a2111f4a95fdd9a01d8f64a5c5a0ee4460210` | `ced86bbf3d190358e1343b9bccd9ed6dc683804f2e2368cdbef44adacb7abd9a` |
