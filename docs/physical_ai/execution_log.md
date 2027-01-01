@@ -27105,3 +27105,10 @@ Verified the [Desktop study](app-field-study.md#next-desktop-comparison)
 input and the archived WEB OBJ, STL and USDZ hashes. The oblique
 reference retained marker 17 and eight merged-section tests passed.
 The Desktop workcell result remains pending.
+
+### 2027-01-02 — Inspection probe USDZ
+
+The [WEB USDZ](web-report-index.md#probe-sample-membership-in-usdz)
+retained the table but omitted all four accepted probe points. A local
+session layer restored both sets. Grouped with the existing non-triangle
+omission evidence to avoid a duplicate report.

@@ -8940,3 +8940,28 @@ python -m scripts.check_guard_cutoff guard-cutoff-001.usdz new-check
 
 Preserve straight RGB when decoding the texture, or create a separate
 opaque copy from the original RGB for the zero-cutoff material.
+
+### Probe sample membership in USDZ
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) exported the
+[same inspection table](#excluded-probe-samples-in-obj). The GLB passed
+validation without warnings or errors. The result showed a preview
+limitation and no observed warning about omitted points. The 3,309-byte
+USDZ passed usdchecker. SHA-256
+`ce6e5a64f1ae530b082b45f5588c89ab081944b01f424f10fda44ec538cfc88c`.
+
+OpenUSD traversal found one geometric primitive, the 12-triangle table.
+Both direct and selected under /Root/Scenes/Scene/Object were empty
+transforms. Neither row retained its two accepted samples. The missing
+direct row rules out index selection alone as an explanation.
+
+In a local session layer, define UsdGeom.Points under each transform.
+Read the [GLB](../../scripts/web_probe_samples.py) position arrays,
+applying indices 0 and 3 only to selected. Both rows then have X = ±50 mm
+at Y = 10 mm, with Z = −25 mm for direct and +25 mm for selected.
+Using 1 mm display widths and a fresh UsdGeom.BBoxCache raised the upper
+world Y bound from 0 to 10.5 mm. The local width is a visualization choice.
+
+Track both point rows alongside the [missing cable paths](#cable-routes-in-usdz)
+when testing support for non-triangle primitives. The OBJ failure instead
+included two unselected positions.
