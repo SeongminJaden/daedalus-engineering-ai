@@ -27049,3 +27049,9 @@ with the analytical visibility limit. No issue filed.
 The [local frame calculation](web-report-index.md#weld-tangent-frames-before-rendering)
 predicted the existing Storm reversal at all six impressions with
 unchanged texel addresses. No repeat conversion or duplicate report.
+
+### 2027-01-02 — Guarded indexer OBJ
+
+The [WEB OBJ](web-report-index.md#guarded-indexer-obj-pose) retained the
+initial pose as disclosed. Two independent methods measured 48.544945 mm
+between witness and guard. No issue filed.

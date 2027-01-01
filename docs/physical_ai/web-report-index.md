@@ -8815,3 +8815,23 @@ All six welds agreed to four decimals. The local correction reduced
 the maximum component discrepancy to below 0.00000155. This calculation
 uses per-face derivatives. Neither file supplies explicit tangents,
 so the result depends on how a reader constructs its shading frame.
+
+### Guarded indexer OBJ pose
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) warned that
+only the current pose would be saved. The [same guarded source](#guarded-indexer-in-usdz)
+passed GLB validation without warnings or errors. The ZIP contained
+152 OBJ objects and 500,182 triangles. Size 5,254,824 bytes, SHA-256
+`cdd3052cf90e8d85518824b30fb68095dcede97e3ee9ef091c96c3b7d79a546c`.
+
+At Y = 762 mm the nearest guard corner was (1449, −412.5) mm in XZ.
+Project it onto each segment of the convex hull of indexer-witness in
+XZ, clamping the projection to the segment endpoints. The minimum
+distance was 48.544945 mm. Trimesh closest_point_naive on the 3D
+triangles agreed to six decimals. Translating the guard locally by
++2 mm in Z reduced both estimates to 46.692351 mm.
+
+The witness centre (1470, 762, −360) mm matches the initial pose.
+The same shift in the [final sampled pose](web-indexer-guard-clearance-v1.json)
+changes the nominal cylinder gap from +1.199 to −0.801 mm. The static
+export therefore cannot establish clearance over the motion.
