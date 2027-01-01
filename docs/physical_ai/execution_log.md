@@ -26765,3 +26765,10 @@ retained all 768 sampled clearance signs. A local phase shift exposed
 [WEB OBJ material lookup](web-report-index.md#painted-flange-obj-material-lookup)
 preserved both face assignments and the diffuse texture across filenames
 with spaces in Trimesh. No new issue filed.
+
+### 2027-01-01 — Battery indicator emission
+
+The [WEB OBJ handoff](web-report-index.md#battery-indicator-emission-in-obj)
+preserved the entire emission image. Three.js r187 assigned a black
+multiplier. Adding the source coefficient locally restored all three
+active indicators. Verified a New manual Converter receipt.

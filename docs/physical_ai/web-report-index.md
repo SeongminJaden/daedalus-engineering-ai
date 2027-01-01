@@ -7820,3 +7820,41 @@ normal map interpretation remains separate.
 | --- | --- |
 | Painted weld flange.glb | `8a5d1e8b041a75ddc18f8876b1cef28a638d4fa36464c1efc7835e627558e8b4` |
 | Painted weld flange.zip | `0f3c1e7bd80c19465bc7c222fe6055c192d46cb4e7f4a65d660db02173eb74fb` |
+
+## Battery indicator emission in OBJ
+
+On January 1, 2027 at 21:22 KST, WEB Converter (Greneta, Run Free,
+OBJ) processed the [battery panel](#battery-indicator-001) in Chrome
+159.0.8154.113 on macOS 27.3. The source passed glTF validation with
+zero errors and warnings. The browser returned a 2,264-byte ZIP with
+SHA-256 `fba420f20b73cdb5e4aa127bf3e66291fe8512cad89fb0c16fe50d9ea94dbf63`.
+
+Object `status` uses `material_5`. Its MTL specifies `map_Ke` without
+`Ke`. Pillow matched all 16,384 RGB texels to the embedded GLB image.
+The OBJ retained the unit UV square. The four green samples across the
+centre row were 255, 0, 192 and 255. The GLB uses a unit emission
+factor without an intensity extension.
+
+To reproduce in Three.js r187, read the OBJ and MTL as text. The local
+test supplied an empty Texture for image loading and checked PNG samples
+separately. The loader assigned sRGB in both passes.
+
+```js
+for (const text of [mtl, mtl.replace('map_Ke', 'Ke 1 1 1\nmap_Ke')]) {
+  const library = new MTLLoader().parse(text, '')
+  library.loadTexture = () => new Texture()
+  const scene = new OBJLoader().setMaterials(library).parse(obj)
+  const m = scene.getObjectByName('status').material
+  console.log(m.emissive.toArray(), m.emissiveMap.colorSpace)
+}
+```
+
+The first pass returned black and the second returned white. Multiplying
+the decoded image by these coefficients gives **0000** and **1011**
+respectively at the original 0.25 green threshold. This is a material
+calculation. The previous USDZ render preserved **1011**. Exporting the
+corresponding coefficient would retain the signal for this reader.
+
+The manual SaaS Converter report appeared as New with the source GLB,
+output ZIP and calculated comparison selected for submission. Retest
+after a relevant change using the unmodified MTL.
