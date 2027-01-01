@@ -96,6 +96,10 @@ consumer relying on those lists alone cannot recover the authored
 coefficients from the original descriptors. Runtime friction, Isaac Sim
 behaviour and the solver used by Desktop remain unverified.
 
+The App / SimReady report appeared as New on January 2 KST. It included
+the original GLB and a link to the verifier. This was an offline follow-up
+to the December 30 job.
+
 #### Conveyor mass accounting
 
 Archived Desktop USDZ SHA-256

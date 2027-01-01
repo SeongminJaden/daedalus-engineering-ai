@@ -6520,6 +6520,27 @@ actually wrote. The [missing bin display](#warehouse-qr-display-omitted-from-usd
 illustrates the limit of this test. Its remaining assets all resolve,
 even though one source mesh is absent.
 
+### Material resolution across WEB packages
+
+On January 2 we compared the ZIP inventory with OpenUSD 26.11 stage
+traversal, including instance proxies. For every mesh, call
+`UsdShade.MaterialBindingAPI(mesh).ComputeBoundMaterial()` and repeat
+with the preview and full purposes. All three returned the same material
+path per mesh. Every binding came from an ancestor with MaterialBindingAPI.
+Every material had a connected surface shader.
+
+| Counting rule | Packages | Meshes | Materials |
+| --- | ---: | ---: | ---: |
+| One per archived SHA-256, excluding the earlier heat sink download | 69 | 2,047 | 167 |
+| One per distinct set of member names and uncompressed bytes | 67 | 1,753 | 161 |
+
+The [two heat sink packages](#thermal-fins-001) had identical contents.
+The packed workcell and its [two WebP inputs](#lossless-webp-on-the-workcell-registration-target)
+also yielded identical package contents, each with 147 meshes and three
+materials. The second row counts this workcell once. These counts
+describe delivered geometry only. They cannot establish source coverage,
+shader fidelity or [physics reader compatibility](app-field-study.md#conveyor-physics-material-resolution).
+
 ## Closed gripper reflection in USDZ
 
 On December 31, WEB Converter (Greneta, Run Free, USDZ) converted the

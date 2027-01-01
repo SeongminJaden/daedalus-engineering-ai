@@ -26944,3 +26944,9 @@ restored both routes. Verified the manual support request receipt.
 resolved eight bindings through UsdShade but returned empty material
 lists on all eight mesh shapes. A schema-only control recovered all eight
 paths in both packages and both physics variants. No GPU session.
+
+### 2027-01-02 — WEB material binding audit
+
+[OpenUSD and ZIP counts](web-report-index.md#material-resolution-across-web-packages)
+agreed on 2,047 meshes across 69 archived exports. Grouping identical
+contents left 67 packages. All visual bindings resolved. No new issue.
