@@ -11327,3 +11327,12 @@ Every indexed position and normal remained identical. Each rendered
 RGBA array matched the original at every pixel. The warning follows
 the unused array tails in this reader. The diagnostic did not identify
 which attribute triggered it. No visible defect or new report.
+
+## Lamp repeat control
+
+On 2027-01-03 KST, WEB Converter exported `lamp-repeat-001` to USDZ. The synthetic station lamp samples an emissive atlas at U = 0.25 with a −0.5 offset and repeat wrapping. Its center should match the reference at U = 0.75 (green). Ignoring the offset selects amber (255, 154, 0). Both lamps use TEXCOORD_0.
+
+The export retained the negative translation and repeat mode. In a 480 × 480 orthographic Storm render, both centers measured RGB (25, 255, 25). Green exceeded red in all 1,600 pixels per 40 × 40 crop centered at (115, 240) and (365, 240). This result covers translation on the emissive texture only. The rotated base-color case remains open. No report filed.
+
+- GLB SHA-256 `679bfc9b9c4d9278bb7d9353bf1713ed8cd4de724df02bbce8722d589925ba54` (zero validator errors or warnings)
+- USDZ SHA-256 `07f99fce11ab34f28b77b733729c87b51185e90b14322b65e4a104977b0f3a18` (usdchecker passed)

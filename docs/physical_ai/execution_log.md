@@ -27798,3 +27798,7 @@ the warnings without changing any pixels. No new conversion.
 The [WEB STL rail gauge](web-report-index.md#tilted-insertion-through-the-rail-gauge)
 cleared at 0.04° and interfered at 0.05° in both rows. Direct GLB
 decoding gave the same decisions. No report filed.
+
+### 2027-01-03 — Emissive atlas wrapping
+
+The WEB [lamp repeat control](web-report-index.md#lamp-repeat-control) preserved the green status indication across a negative U offset. Retain this passing control for comparison if the organizer revises texture rotation.
