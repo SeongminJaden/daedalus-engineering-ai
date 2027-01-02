@@ -27723,3 +27723,9 @@ The [WEB USDZ tray](web-report-index.md#thin-film-inspection-tray)
 lost the coating thickness distinction. Centred Storm views separated
 the matte control only. Wait for documented iridescence support before
 retesting.
+
+### 2027-01-02 — Dielectric carousel replay
+
+The [strict OBJ check](web-report-index.md#checking-optical-density-on-each-face)
+rejected the archived delivery and accepted the local Ni repair.
+Five tests passed. No repeat upload or report.

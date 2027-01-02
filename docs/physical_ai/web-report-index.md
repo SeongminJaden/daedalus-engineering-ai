@@ -10649,6 +10649,22 @@ ZIP and a standard-library verifier. Check for explicit optical density
 or a loss warning on a future revision. A reader may ignore Ni even
 when the file records it.
 
+### Checking optical density on each face
+
+Run the [strict verifier](../../scripts/check_web_carousel_obj.py)
+with the original carousel GLB and a single root-level OBJ and MTL
+in the delivery ZIP.
+
+```sh
+python3 scripts/check_web_carousel_obj.py gloss-carousel-001.glb gloss-carousel-001.zip
+```
+
+The archived ZIP exits 1 for all three missing densities. In a local
+copy, adding only Ni 1.33, 1.50 and 2.00 under low, reference and high
+respectively gives exit 0. A second material with the wrong density on
+even one face fails. Record any export warning separately. This check
+evaluates explicit values in the file and excludes renderer behaviour.
+
 ## Square insert yaw at the tray rim
 
 We compared the [high-detail OBJ](#high-detail-workcell-obj) with
