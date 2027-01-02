@@ -9684,3 +9684,32 @@ a plane. The section maxima ranged from 25.186503 to 25.186510 mm,
 consistent with the polygon apothem 25.2 cos(π / 96) mm. A 50.42 mm
 bore clears every vertex. This calculation assumes concentric placement
 around each bead in isolation. It excludes flange access and weld strength.
+
+## Battery probe clearance in STL
+
+On January 2 KST, WEB Converter (Greneta, Run Free, STL) preserved the
+[terminal assembly's](#rigid-probe-registration-at-the-battery-terminals)
+change from interference to clearance. The four closed components each
+contained 1,024 triangles. Insulator centres were 30 file units apart
+to five decimal places. Map STL (x, y, z) to source (x, z, −y) in mm.
+
+| Shared shift (mm) | Left lug clearance (mm) | Right lug clearance (mm) |
+| ---: | ---: | ---: |
+| 0 | 0.249020 | −0.100873 |
+| −0.175 | 0.074074 | 0.074074 |
+
+We used the [segment distance method](../../scripts/web_terminal_access.py)
+at 1 mm on either side of the interface. Across four bores and four
+settings, the maximum difference from GLB was below 0.000001 mm.
+The two additional settings were 0.001 mm outside the source window
+at either end. Each produced interference on the expected side.
+
+The original exact endpoint membership check rejected this STL.
+Nearest interface vertices differed from end vertices by up to
+0.000000239 mm in the transverse plane. Independently, fit a convex
+hull to the 128 bore vertices on each outer end face at Z = ±2 mm.
+Offset each edge inward by 3 mm and solve the 512 inequalities for
+the common X shift at fixed pitch. The end faces admit −0.24909659
+to −0.10090379 mm. No geometry repair was applied.
+
+STL SHA-256 `db3c7990bcfa64383796e7b9f9ef919d96a350d8c7e120756f2b95d3546441e0`.

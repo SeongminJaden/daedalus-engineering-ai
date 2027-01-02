@@ -27288,3 +27288,10 @@ grayscale frame pixel for pixel. The original report remains New.
 The [external gauge check](web-report-index.md#external-gauge-clearance-at-the-elbow-welds)
 found the same interference in the source and WEB USDZ. Mid-facet
 sections alone missed the weld peaks in both. No converter issue filed.
+
+### 2027-01-02 — Battery terminal STL
+
+The [WEB terminal STL](web-report-index.md#battery-probe-clearance-in-stl)
+preserved the rigid probe fit at all four tested offsets. Small coordinate
+differences defeated exact vertex matching. Sections and a separate
+end-face calculation confirmed the fit without repair. No issue filed.
