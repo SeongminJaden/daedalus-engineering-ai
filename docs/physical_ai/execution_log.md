@@ -27710,3 +27710,9 @@ The [archived OBJ and USDZ](web-report-index.md#threaded-station-marker-registra
 preserved marker pixels and corner mapping. A one-column local shift
 retained the ID while moving the marker by 0.625 mm on the part.
 No new conversion or issue report.
+
+### 2027-01-02 — PCB payload geometry
+
+The [translation control](web-report-index.md#separating-pcb-artwork-from-solid-components)
+isolated an open artwork sheet on each source and archived WEB board.
+All 274 closed shells retained positive volume. No service issue filed.

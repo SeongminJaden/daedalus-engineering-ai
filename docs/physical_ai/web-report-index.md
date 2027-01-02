@@ -11018,3 +11018,24 @@ with wraparound. Exactly 576 pixels changed. OpenCV 4.11 with
 moved from (16, 143, 143, 16) to (17, 144, 144, 17) pixels. At 100 mm
 per 160 texels that shift represents 0.625 mm on the plane. The shift
 was introduced only in memory. Neither delivery exhibited it.
+
+## Separating PCB artwork from solid components
+
+On January 2 we checked whether the [inverted PCB STL](#inverted-pcb-assembly-in-stl)
+could supply a volume estimate for a robot payload model. Each source
+board includes an open 80 × 50 mm sheet named `Mask and legends`.
+Splitting the archived STL by shared edges without repair recovered
+137 closed shells and one two-triangle sheet per board.
+
+Summing oriented tetrahedra over every facet gave 7,280.878 mm³ per
+board. Translating the same geometry by +10 mm along STL Z changed
+the result to −6,052.455 mm³. The downward-facing sheet alone predicts
+the change of −4,000 × 10 / 3 mm³. Its presence in the source rules
+out a new opening introduced by conversion.
+
+Excluding the sheet gave 7,272.878 mm³ before and after translation.
+All 137 shells on each board had consistent winding and positive
+volume. Trimesh integration and the tetrahedral sum agreed within
+0.000001 mm³. Both results were within 0.0003 mm³ of the corresponding
+source shell sum. Estimating actual payload mass would also require
+material densities and accounting for any overlapping solids.
