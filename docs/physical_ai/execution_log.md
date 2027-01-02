@@ -27349,3 +27349,9 @@ were supplied externally. No new optimizer job or issue filed.
 The [WEB USDZ cable textures](web-report-index.md#linear-colour-thresholds-on-cable-sleeves)
 preserved all 32 linear threshold decisions. Only a deliberate raw
 override changed eight. No converter issue or new upload.
+
+### 2027-01-02 — Keyed hub conversion control
+
+The [direct USDZ export](web-report-index.md#keyed-drive-hub-in-direct-usdz)
+preserved bidirectional interference at 0.60° and 0.70°. The asymmetry
+in archived job 339 did not recur on this route. No repeat optimizer run.

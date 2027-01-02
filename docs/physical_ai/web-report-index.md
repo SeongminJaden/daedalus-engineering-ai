@@ -9915,3 +9915,31 @@ on both sleeves. The two sleeves agreed exactly at every sampled
 centre in each render, so comparing the twins alone would miss this
 change. This test isolates texture interpretation under a local shader
 override. It does not measure classification under factory lighting.
+
+## Keyed drive hub in direct USDZ
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) processed the
+original hub from the [shaft-axis test](#shaft-axis-clocking-of-the-seated-key).
+The GLB passed validation with zero errors and warnings. The 103,169-byte
+USDZ passed usdchecker. Both files contained 1,776 triangles. After
+applying the OpenUSD world transform, the largest absolute difference
+between corresponding triangle coordinates was below 0.00466 µm.
+
+Rotate the hub by the negative key angle about X and apply the
+[uncapped clipping calculation](../../scripts/check_hub_key.py) with
+zero offset and 0.1 µm inset. The direct export matched the GLB at
+all seven poses to six decimal places.
+
+| Key angle | Hub surface inside inset key (mm²) |
+| --- | ---: |
+| 0° and ±0.55° | 0 |
+| ±0.60° | 12.127894 |
+| ±0.70° | 52.913182 |
+
+The direct conversion retained symmetric interference. The archived
+optimizer output from job 339 showed interference only in the positive
+direction at 0.60° and 0.70°. The two routes use different processing.
+This comparison does not establish a fix for the optimizer.
+
+- GLB SHA-256 `e5cb81ef3f329405598ac43954c0be5f7fef2d2d827686613b533ff3a84be7a8`
+- USDZ SHA-256 `62c30daa6c938bf7bb8775af7c81a3efa35b7e417984536c57f7a7a71d2d8a50`
