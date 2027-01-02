@@ -10754,3 +10754,26 @@ only the raised sparse pad preserves all indices and triangle counts
 but displaces six face corners. The intact pair passes. This comparison
 assumes unchanged triangle order. Inspect reordered geometry separately
 before attributing a mismatch to a changed surface.
+
+## Fastener seating area in the threaded workcell
+
+On January 2 we compared the [archived OBJ](web-threaded-fixture.md#web-obj-delivery)
+with the source at all four stations. Apply the GLB world transforms
+and use [obj_parts](../../scripts/check_web_threaded_obj.py) for the ZIP.
+Select downward head faces and upward nut faces with all three vertices
+within 1 µm of Y = 759 mm. Require opposing planes within 1 µm of
+each other. Project into XZ and intersect the two polygon unions.
+
+| Station | GLB overlap (mm²) | OBJ overlap (mm²) |
+| --- | ---: | ---: |
+| 0 | 95.213329 | 95.212726 |
+| 1 | 95.213429 | 95.213505 |
+| 2 | 95.213328 | 95.212824 |
+| 3 | 95.213428 | 95.213603 |
+
+Summing pairwise triangle intersections agreed with the union method
+within 10⁻⁸ mm². Lifting head 0 by 0.10 mm in a local OBJ copy left
+its projected footprint unchanged but excluded it from seating.
+The other three axial gaps remained zero. The overlap measures
+geometric registration only. It does not estimate preload or contact
+pressure.

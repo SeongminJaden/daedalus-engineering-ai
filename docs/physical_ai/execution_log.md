@@ -27629,3 +27629,9 @@ the dense control retained the 80 µm shim. One report appeared as New.
 The [updated verifier](web-report-index.md#contact-strip-retest-controls)
 rejects the archived spike and a local flattened shim. The intact
 control passes. No repeat conversion or report.
+
+### 2027-01-02 — Fastener seating area
+
+All four [WEB OBJ head and nut pairs](web-report-index.md#fastener-seating-area-in-the-threaded-workcell)
+retained projected overlap within 0.00061 mm² of the source.
+An axial lift excluded the intended station. No repeat submission.
