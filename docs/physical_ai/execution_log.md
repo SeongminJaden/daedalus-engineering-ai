@@ -27363,3 +27363,9 @@ now accepts an explicitly recorded candidate digest. A local ZIP comment
 change left every member unchanged. The default check rejected that
 copy, while its own digest reproduced both original Storm measurements.
 No new WEB delivery or fix was inferred.
+
+### 2027-01-02 — Metering bank in OpenUSD
+
+The [WEB USDZ delivery](web-report-index.md#metering-bank-usdz-inspection-planes)
+preserved all three plunger positions. Two rods crossed the 22 mm plane,
+one crossed 28 mm and none crossed 32 mm. No issue was filed.

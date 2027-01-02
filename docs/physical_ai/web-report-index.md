@@ -9957,3 +9957,24 @@ This comparison does not establish a fix for the optimizer.
 
 - GLB SHA-256 `e5cb81ef3f329405598ac43954c0be5f7fef2d2d827686613b533ff3a84be7a8`
 - USDZ SHA-256 `62c30daa6c938bf7bb8775af7c81a3efa35b7e417984536c57f7a7a71d2d8a50`
+
+## Metering bank USDZ inspection planes
+
+On 2027-01-02, GRENETA WEB Converter (Run Free, GLB to USDZ) returned
+three geometry layers for the [shared metering mesh](#metering-bank-node-weights).
+The input SHA-256 was `434470bdf4873c41e2381d29cdfab0a3a0e1489d4d23bd14dae5f0b978d16504`.
+The USDZ SHA-256 was `960d634ae87bfb02c56685e7d8bf13de39ebbe04815da218c2a1d26baa5a5394`.
+
+OpenUSD composed three meshes of 512 triangles each. After applying
+each mesh's local-to-world transform and converting metres to millimetres,
+the maximum Z coordinates agreed with the GLB within 0.001 mm.
+
+| Centre X (mm) | GLB weight | GLB tip Z (mm) | USDZ tip Z (mm) | Section segments at Z = 22 / 28 / 32 mm |
+| ---: | ---: | ---: | ---: | ---: |
+| −30 | 0 | 19 | 19 | 0 / 0 / 0 |
+| 0 | 0.5 (inherited) | 25 | 25 | 128 / 0 / 0 |
+| 30 | 1 | 31 | 31 | 128 / 128 / 0 |
+
+Trimesh plane intersections reproduced the [STL result](#metering-bank-stl-inspection-planes).
+The 32 mm plane cleared every rod. `usdchecker` passed. This verifies the
+static pose only. The check does not establish editable morph targets.
