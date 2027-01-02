@@ -27685,3 +27685,9 @@ Added the section check to the Desktop plan. No new service run.
 preserved the ordered routing IDs despite repeated texture names.
 A local swap changed two destinations while preserving the count.
 No issue filed. Revisit if texture packaging changes.
+
+### 2027-01-02 — Harbor camera range
+
+The [WEB USDZ camera check](web-report-index.md#harbor-beacon-beyond-the-far-plane)
+clipped the 2.4 km beacon only in the 1 km view, matching source
+playback. No issue filed. Revisit if camera export changes.

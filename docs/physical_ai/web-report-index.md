@@ -10925,3 +10925,27 @@ sampling scale. Perspective and camera noise were excluded.
 
 - GLB SHA-256 `eab518d4f57bcd7424a546d8613a04ed38f64dd8cd7528719f5b438478796f9f`
 - ZIP SHA-256 `dd5fff243a67f110c482685fea228dc9b10ad5564f15aa27f5c6c73b12b3a19e`
+
+## Harbor beacon beyond the far plane
+
+January 2, WEB Converter, Greneta Run Free to USDZ. In the synthetic
+`port-range-001` scene three co-located perspective cameras look along
+−Z with a 0.5 m near plane, 2:1 aspect ratio and vertical field of view
+2 atan(0.125). Box centres lie at (−2, 0, −20), (0, 0, −500) and
+(240, 0, −2400) m. The last box represents a distant beacon.
+
+| Camera | GLB far plane (m) | USDZ far plane (m) | Beacon corners inside | Beacon centre depth |
+| --- | ---: | ---: | ---: | ---: |
+| Open | omitted | 2,000,000 | 8/8 | 0.999584 |
+| Harbor | 1,000 | 1,000 | 0/8 | 1.000584 |
+| Long | 3,000 | 3,000 | 8/8 | 0.999917 |
+
+Three.js and OpenUSD projected the same centre depths to six decimals.
+OpenUSD frustum tests included all 16 nearer corners in every view.
+Only Harbor clipped the beacon. Both readers used a finite upper bound
+for Open. The agreement covers these targets through 2.4 km and does
+not establish unlimited range or rendered detectability. Both validators
+passed.
+
+- GLB SHA-256 `b3bbf452a2ae53c571298f9e38ba61266f97a14a2e8d39a26b1e3669e573b937`
+- USDZ SHA-256 `6f3af1a46d9bdb2e904b3ab39bae9e400c0627588d62eb5f22a0a12397913d17`
