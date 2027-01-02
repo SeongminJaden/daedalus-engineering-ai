@@ -3629,3 +3629,27 @@ Only 0.0263% of projected area exceeded 10% scale deviation. The local
 extreme therefore gives little information about the visible error
 over the full surface. These thresholds describe the distribution
 and carry no product acceptance requirement.
+
+### Surface-following direction at matched positions
+
+For the [textured surface](#textured-surface) from Desktop job
+`JOB-20261230-035545-002`, compare the geometric normal at each of
+294,912 source triangle centroids with the normal at the same XY
+position on the two 6,450-face meshes. Form unit normals from the
+ordered triangle edges. Test containment in projected XY using
+barycentric weights of at least −10⁻¹⁰. Every centroid matched exactly
+one triangle in each mesh. No source area was excluded.
+
+| Mesh compared with source | Median | 95th percentile | Maximum | Area above 1° |
+| --- | ---: | ---: | ---: | ---: |
+| Uncompressed master | 0.541° | 1.232° | 3.343° | 13.10% |
+| Draco delivery | 0.551° | 1.257° | 7.832° | 14.02% |
+
+Weight each sample by the 3D area of its source triangle. Compute the
+angle as atan2 of the cross-product magnitude and dot product. Taking
+the arccosine of the clamped dot product agreed within 0.000001°.
+The largest delivered deviation occurred at (858.507, 998.264) mm,
+near the boundary. The 95th percentile changed by only 0.025° between
+the two comparisons. These statistics describe a simulated tool axis
+aligned to individual facets. They exclude smoothed shading normals,
+controller filtering and physical tracking error.

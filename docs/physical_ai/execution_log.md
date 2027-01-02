@@ -27457,3 +27457,10 @@ edges. The original delivery still fails. No new service run or report.
 The [WEB STL measurement](web-report-index.md#scaled-fixture-bore-in-stl)
 matched 3,376 bushing triangles by position. All 48 radial changes were
 below 0.036 µm. No issue was filed.
+
+### 2027-01-02 — Desktop surface-following direction
+
+The [offline comparison](app-field-study.md#surface-following-direction-at-matched-positions)
+matched all 294,912 source centroids to the archived Desktop master
+and delivery. The area-weighted 95th percentile reached 1.257° in the
+delivery. This measurement adds no new Desktop session or issue.
