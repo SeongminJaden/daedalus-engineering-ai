@@ -27847,3 +27847,10 @@ The [indexed bounds audit](web-report-index.md#indexed-bounds-across-web-usdz-de
 identified two planar markings whose unused positions span the full
 ring thickness. Removing only trailing entries cleared warnings in
 the earlier render but did not correct the thickness estimate.
+
+### 2027-01-03 — Rail shim thickness loss
+
+The [WEB OBJ rail shims](web-report-index.md#solid-rail-shims-in-obj)
+lost all thickness at three stations. The origin alone reproduces
+the collapse. A manual report with three attachments appeared as New.
+Wait for a relevant fix or organizer request.

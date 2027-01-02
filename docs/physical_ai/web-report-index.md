@@ -22,6 +22,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Rail shims](#solid-rail-shims-in-obj) | Three 80 µm solids become flat in OBJ. | Check all three thicknesses, signed volumes and zero-area face counts before casting to float32. |
 | [Gantry camera](#gantry-camera-scale-in-storm) | Storm projects a 300 mm target span to 150 px under a scaled camera parent. | Render both cameras without overrides. Require centres within 2 px of columns 350 and 650 in each view. Check the world positions separately. |
 | [Foil normals](#foil-inspection-with-a-normal-only-morph) | The default normal-only morph loses its 30° tilt. | Compare all six normals per panel against the baked 30° twin and the flat 0° control. |
 | [Filtered scan](#filtered-point-membership-in-obj) | OBJ restores a rejected point 30 mm above the scan line. | Check four filtered and five raw returns, then [count all referenced points](#whole-scene-scan-replay) to catch stray objects. |
@@ -11488,3 +11489,29 @@ The GLB already shares the full ring position array across primitives.
 Use indexed corners for marking thickness. The full ring remains
 4 mm thick. This is a measurement precaution, with no evidence of
 displaced faces in the export.
+
+## Solid rail shims in OBJ
+
+January 3 KST, Chrome 159.0.8154.113 on macOS 27.3. WEB Converter →
+Greneta → `track-slot-001.glb` → OBJ → Run Free → Download .zip.
+The synthetic GLB passed validation without errors or warnings.
+Each box measures 0.08 × 40 × 60 mm. Translate the three centres
+to X = 0, 64 and 4096 m. All three use dense float positions.
+
+The preview listed three meshes and 36 faces. Reading the GLB position
+buffers gave 79.999998 µm thickness per shim. In each OBJ object,
+all eight X coordinates equal the station centre, including the origin
+where the faces should be at ±0.00004 m. Y and Z spans survived.
+Parsing decimal coordinates at the face indices found eight triangles
+with coincident corners per shim. Trimesh with material grouping off
+independently returned 24 zero-area triangles and zero volume for all
+three solids. Each source volume was approximately 192 mm³.
+
+The origin control excludes a large offset as a necessary condition.
+Unlike the [rail slot reader test](#rail-survey-coordinates-in-obj),
+the loss is visible in the downloaded text before any float32 cast.
+The internal cause is unknown. One Converter report appeared as New
+with the original GLB, ZIP and standard-library verifier attached.
+
+- GLB SHA-256 `c8fdb1a1ba92092cda5511b85a2625191ca23d9818c6e4476cd3a10ca2daec58`
+- ZIP SHA-256 `cd127f25f1645247ffe76f4b1db44234a7ce4a1a09fb1ea8a812538a502a3489`

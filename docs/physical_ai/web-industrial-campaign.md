@@ -34,6 +34,13 @@ Optimizer tab. Check other tools independently.
 Hold Meshy Print Analyze at the [file transfer consent step](execution_log.md#2026-12-31--mirrored-jaw-print-analysis).
 Keep the browser-local Greneta converter available independently.
 
+### January 3 reply queue
+
+[Solid rail shims](web-report-index.md#solid-rail-shims-in-obj) appeared
+as New. On a fix or request, inspect the origin first. Require the two
+X planes to remain distinct in the OBJ text before measuring the other
+stations. Keep this case separate from the sparse accessor spike.
+
 ### January 2 reply queue
 
 The seven latest reports below appeared as New on January 2 KST. They
