@@ -10257,3 +10257,30 @@ segments fail. This tests coverage independently of traversal direction.
 The archived OBJ still fails with zero, four and two complete sides
 respectively. The local correction passes, as does a reversed split
 side in the [regression tests](../../tests/test_web_seam_loop.py).
+
+## Scaled fixture bore in STL
+
+On January 2, WEB Converter (Greneta, Run Free, STL) displayed a current
+pose notice and returned 392,202 triangles for the [scaled fixture](#scaled-fixture-obj).
+The input passed glTF validation with zero errors and warnings.
+
+Map STL coordinates to (X, Z, −Y) and divide by 1,000 to obtain metres.
+Match the source world-space centroids of bushing-3-7 to nearest neighbours
+across the entire STL. All 3,376 matches were distinct. Comparing the best
+cyclic corner permutation per face gave a peak displacement of 0.05167 µm
+rounded up. No object labels or source face order were needed.
+
+Using the [same radial rays](../../scripts/check_web_scaled_obj.py)
+against the matched triangles gave the following absolute errors.
+
+| Local axial station (mm) | Finite ray pairs | Maximum radial change (µm) |
+| ---: | ---: | ---: |
+| −15 | 16 | 0.03536 |
+| 0 | 16 | 0.03327 |
+| +15 | 16 | 0.03100 |
+
+The largest change was below 0.036 µm, compared with 259.807 µm when
+shear was removed locally. This checks the static bore at the sampled
+directions. It does not verify animation or the other fixture components.
+
+STL SHA-256 `3892c21c5415b69e7ec3d983d7a0a19edabd973087c0e9be16aeca4d97c36c59`.
