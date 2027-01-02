@@ -27445,3 +27445,9 @@ The [WEB OBJ delivery](web-report-index.md#closed-weld-paths-in-obj)
 lost a 200 mm loop while preserving an explicitly closed strip. One
 manual Converter report appeared as New. A local change to the line
 records restored all twelve edges without moving vertices.
+
+### 2027-01-02 — Weld path verifier controls
+
+The [retest](web-report-index.md#retesting-subdivided-weld-paths)
+now accepts straight subdivisions and rejects gaps, overlaps and extra
+edges. The original delivery still fails. No new service run or report.

@@ -10244,3 +10244,16 @@ as New with the GLB, ZIP and verifier attached. Wait for feedback or a fix.
 
 - GLB SHA-256 `27ba203979a5c4b651b120601ce06e456beef9e8ade8f1fa50ae173e68c3f17e`
 - ZIP SHA-256 `ed83e08ec62840138a131c7b85b39b5486b6dbe7d61524f97d604b85ea738b2b`
+
+### Retesting subdivided weld paths
+
+The verifier attached to the report compared exact segment endpoints.
+That rule would reject a valid exporter splitting a 60 mm side into two
+30 mm segments. The repository verifier now checks coverage of each
+axis-aligned side after rounding coordinates to 0.0001 mm. Sorted pieces
+must join end to end exactly once. Extra, overlapping and off-path
+segments fail. This tests coverage independently of traversal direction.
+
+The archived OBJ still fails with zero, four and two complete sides
+respectively. The local correction passes, as does a reversed split
+side in the [regression tests](../../tests/test_web_seam_loop.py).
