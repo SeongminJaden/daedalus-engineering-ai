@@ -27389,3 +27389,9 @@ The [archive review](web-report-index.md#whole-shell-orientation-across-web-stl-
 found no negative signed volume among the closed, nonzero-volume components
 in 22 indexed deliveries. A reversed housing provided the negative control.
 No new upload or report.
+
+### 2027-01-02 — AVIF workcell marker in OBJ
+
+The [WEB OBJ return](web-report-index.md#avif-workcell-marker-in-obj)
+preserved the marker pixels and binding. A simulated 40° view recovered
+ID 17. A vertically flipped control failed detection. No issue was filed.

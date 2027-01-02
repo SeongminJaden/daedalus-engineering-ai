@@ -10038,3 +10038,23 @@ its signed volume from +176461.34 to −176461.34 cubic file units while
 preserving watertightness and winding consistency. The sign test detects
 this reversal. It does not establish the intended orientation of nested
 cavities or whether separate parts overlap.
+
+## AVIF workcell marker in OBJ
+
+On January 2, WEB Converter (Greneta, Run Free, OBJ) returned 147 objects
+and 499,146 faces for the [AVIF workcell](#avif-marker-in-the-high-detail-workcell).
+Both tag17 triangles use material_2 with unit diffuse gain. Its map_Kd
+PNG matched all 25,600 RGB pixels decoded from the source AVIF. The OBJ
+UVs increase with X and decreasing Z on the 100 mm square at Y = 750.1 mm.
+OpenCV 4.11 read AprilTag 36h11 ID 17 in both images at identical corners.
+
+For a simulated oblique view, centre X and Z on the marker in metres.
+Project the four vertices to (320, 240) plus
+`800 (X cos 40°, Z) / (0.5 + X sin 40°)`. Map the OBJ texture corners
+`(160u − 0.5, 159.5 − 160v)` to those positions with a homography.
+Use bilinear sampling on a 640 × 480 grey canvas of intensity 180.
+The detector read ID 17 at (269,173), (366,179), (366,301) and (269,307).
+Flipping the PNG vertically before projection prevented detection.
+This isolated marker test excludes workcell occlusion and lighting.
+
+OBJ ZIP SHA-256 `9674d898637686311f58f25ad81d8bbf8a14cba88d5570fe32ebb99aeda343dc`.
