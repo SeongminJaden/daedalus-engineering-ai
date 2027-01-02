@@ -4537,6 +4537,16 @@ mesh into two connected components and subtracting their inner X bounds
 confirmed the gaps. Both reject the 16 mm gauge. The zero-weight pose
 would admit it. This checks the static geometry only.
 
+**STL default pose.** On January 2 the WEB Converter (Greneta, Run Free)
+returned 2,484 bytes, SHA-256
+`f173fbade47c3e797bd4bf0252bc9157bc2941a8095b4bdaf9424c5dd168ef00`.
+The known 84 mm overall width sets the scale. Reading binary triangle
+coordinates directly gave inner X faces at −36, −24, 24 and 36 mm.
+Trimesh independently recovered four closed solids of 12 triangles
+each. Both 12 mm apertures reject a centred 16 mm gauge by 2 mm per
+side. Ignoring the weight would leave 2 mm clearance per side on the
+left. The STL therefore preserves the default opening.
+
 **WEB 3D Editor width control.** Open the original GLB in Front view.
 Change whole-model width from 84 to 126 mm and press Tab, leaving
 height and depth at 30 and 12 mm. At the vertical midpoint, the visible

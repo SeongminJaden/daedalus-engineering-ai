@@ -27560,3 +27560,9 @@ Desktop verification remains pending. No additional WEB conversion.
 Three.js confirmed four open endpoints on the archived indexed pairs.
 The [corrected local paths](web-report-index.md#retesting-subdivided-weld-paths)
 had none. The original report remains New. No repeat submission.
+
+### 2027-01-02 — Gripper opening after STL conversion
+
+The [weighted jaws and baked control](web-report-index.md#jaw-pose-001)
+both rejected the 16 mm gauge in the WEB STL. Direct binary parsing
+and connected component bounds agreed. No issue filed.
