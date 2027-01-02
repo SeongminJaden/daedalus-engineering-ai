@@ -27840,3 +27840,10 @@ All [60 archived WEB packages](web-report-index.md#obj-package-dependencies-acro
 resolved their material and texture references. Nine shared images
 account for the difference between map references and packaged images.
 No new upload or report.
+
+### 2027-01-03 — Per-mesh bounds in archived USDZ
+
+The [indexed bounds audit](web-report-index.md#indexed-bounds-across-web-usdz-deliveries)
+identified two planar markings whose unused positions span the full
+ring thickness. Removing only trailing entries cleared warnings in
+the earlier render but did not correct the thickness estimate.

@@ -11467,3 +11467,24 @@ or UV set. To identify this snapshot, sort the 60 lowercase ZIP
 SHA-256 strings lexicographically and append LF to each. The SHA-256
 of the resulting ASCII sequence is
 `1f3e9967e271dfe06a78ad174110b780673babaf5ab3fa9cf5e4b12f3884426a`.
+
+## Indexed bounds across WEB USDZ deliveries
+
+On January 3 KST, 3 of 2,834 mesh prims across 97 archived packages
+contained unreferenced positions. Compare the componentwise extrema
+of all local points with those addressed by faceVertexIndices at
+default time. The back of `weld-flange-001` had 527 unused points
+with identical extrema. Only the two [phase ring](#optical-phase-ring-with-shared-vertices)
+marking meshes had larger bounds.
+
+For both markings, OpenUSD BBoxCache.ComputeUntransformedBound
+followed by ComputeAlignedRange gave a local Z interval of −2 to
++2 mm. Every indexed corner lies at +2 mm. Trimming the array tails
+as in the [renderer check](#phase-ring-renderer-warnings) left the
+4 mm span unchanged. In a temporary layer, retaining only referenced
+points and remapping the face indices reduced both spans to zero.
+
+The GLB already shares the full ring position array across primitives.
+Use indexed corners for marking thickness. The full ring remains
+4 mm thick. This is a measurement precaution, with no evidence of
+displaced faces in the export.
