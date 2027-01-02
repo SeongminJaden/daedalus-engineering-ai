@@ -27826,3 +27826,10 @@ the crests to within 0.00002 mm. Desktop comparison remains pending.
 The [WEB USDZ padded RGB check](web-report-index.md#padded-rgb-inspection-strips)
 matched the opaque RGBA control at all eight marks in both test rows.
 No issue filed.
+
+### 2027-01-03 — Scan membership regression
+
+The [OBJ replay](web-report-index.md#whole-scene-scan-replay) previously
+accepted a merged cloud with no separate filtered scan. Seven tests
+now pass, including merged and exchanged rows. The archived delivery
+still fails and the local index correction passes. No new service issue.

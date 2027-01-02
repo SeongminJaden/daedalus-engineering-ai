@@ -11026,8 +11026,12 @@ python3 scripts/check_web_range_gate.py range-gate-001.zip
 
 This second check counts all point references by world coordinate,
 including those outside the named scan objects. It accepts unused
-vertices and relative indices. It checks the combined cloud only.
-Retain the per-object comparison above to catch exchanged labels.
+vertices and relative indices. It also requires distinct named
+objects or groups matching the four and five expected coordinates.
+Renaming is allowed. When present, the point-bearing labels Filtered
+and Raw must agree with their respective rows. Moving all four
+filtered references into Raw preserves the global counts but fails
+this membership check. This mutation is a local regression control.
 
 The archived ZIP exits 1 with one extra point at (0, 30, 0) mm.
 The corrected local copy exits 0. Adding a separate object with
