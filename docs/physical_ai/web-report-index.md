@@ -10949,3 +10949,27 @@ passed.
 
 - GLB SHA-256 `b3bbf452a2ae53c571298f9e38ba61266f97a14a2e8d39a26b1e3669e573b937`
 - USDZ SHA-256 `6f3af1a46d9bdb2e904b3ab39bae9e400c0627588d62eb5f22a0a12397913d17`
+
+## Filtered point membership in OBJ
+
+January 2 KST, Chrome 159.0.8154.113 on macOS 27.3. WEB Converter →
+Greneta → `range-gate-001.glb` → OBJ → Run Free → Download .zip.
+The synthetic GLB passed validation with zero errors and warnings.
+Three.js read two POINTS primitives sharing a five-position accessor.
+Raw draws all five at Z = 50 mm. Filtered draws indices 0, 1, 3, 4
+at Z = 0. A separate deck triangle remains in the OBJ.
+
+Filtered's OBJ record `p 1 2 3 4 5` explicitly includes (0, 30, 0) mm.
+The extra return changes a simulated Y > 10 mm obstacle flag from
+clear to occupied. Raw retains all five expected points. A direct
+binary GLB and OBJ coordinate comparison reproduced the mismatch
+independently of ordering. In a local copy, changing only the first
+record to `p 1 2 4 5` restored both point sets.
+
+One SaaS Converter report appeared as New with GLB, ZIP and Python
+verifier attached. On a fix or request, compare the coordinates
+referenced by each object's p records. Require four filtered and five
+raw points, allowing vertex renumbering. The internal cause is unknown.
+
+- GLB SHA-256 `500cfaeb74079f6c04ce9484f3de74fb7e163c3dc9fddfe67da03e97735975b3`
+- ZIP SHA-256 `7d145f77ce31c2662911b270daa5d687a495727b49dfc44edef1f64b7f18bbe1`

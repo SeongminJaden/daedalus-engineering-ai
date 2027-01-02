@@ -27691,3 +27691,9 @@ No issue filed. Revisit if texture packaging changes.
 The [WEB USDZ camera check](web-report-index.md#harbor-beacon-beyond-the-far-plane)
 clipped the 2.4 km beacon only in the 1 km view, matching source
 playback. No issue filed. Revisit if camera export changes.
+
+### 2027-01-02 — Filtered range scan
+
+[WEB OBJ](web-report-index.md#filtered-point-membership-in-obj)
+restored a 30 mm outlier excluded by the source point indices.
+The raw control matched. Confirmed one New receipt with three files.
