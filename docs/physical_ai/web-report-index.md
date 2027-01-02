@@ -5381,6 +5381,23 @@ changed the Surfacing heading from `shared_left` to `shared_right`
 despite both material labels reading `cap`. This checks visual identity
 and selection only. No material edits or exports were made.
 
+### Independent fuse colour edits in USDZ
+
+On January 2 WEB Converter (Greneta, Run Free) returned a 17,138-byte
+USDZ that passed usdchecker. SHA-256
+`a949798c069f922dab1df735f6775e2e0cd123f4273f3bef8a42875a4092d832`.
+
+Open the package directly with OpenUSD. Locate the four caps by world
+bounding-box centre and resolve each surface with ComputeBoundMaterial.
+At Y = +16 mm the two identically named source materials resolved to
+Material_44 (red) and Material_45 (blue). The lower row resolved to
+Material_46 and Material_47 in the same colour order.
+
+In a temporary session layer, set the upper left surface diffuseColor
+to green to mark one fuse for replacement. Only that cap changed.
+The lower red cap retained its colour despite matching the original
+upper left value. This checks shader inputs in the standalone package.
+
 ## Threaded station registration
 
 The [full assembly check](web-threaded-fixture.md#whole-assembly-registration)

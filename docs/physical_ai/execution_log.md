@@ -27573,3 +27573,9 @@ The [archived checker render](web-report-index.md#neutral-reference-for-checker-
 preserved the expected channel ratios. A neutral target corrected a
 classification reversal induced by simulated channel gains. No new
 conversion or issue submission.
+
+### 2027-01-02 — Selective fuse marking
+
+The [WEB USDZ fuse bank](web-report-index.md#independent-fuse-colour-edits-in-usdz)
+retained four independently editable cap materials. A local override
+changed one cap without affecting the other three. No issue filed.
