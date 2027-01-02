@@ -27747,3 +27747,10 @@ clears the analytic holes. The difference predates conversion.
 Published the original scan and a [second OBJ check](web-report-index.md#whole-scene-scan-replay)
 that catches stray points outside both named rows. Five tests passed.
 The archive failed and its local correction passed. No new upload.
+
+### 2027-01-02 — Gantry camera calibration
+
+The [WEB USDZ camera pair](web-report-index.md#gantry-camera-scale-in-storm)
+gave identical frustum predictions but different Storm images. Cancelling
+the inherited scale restored the reference span. Confirmed one New
+interoperability request with five files.

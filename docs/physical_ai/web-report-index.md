@@ -11151,3 +11151,34 @@ Solving each mesh gap for zero between 0° and 0.02° gave first contact
 at 0.0094954° in GLB and 0.0094949° in STL. The source tessellation
 already reversed the CAD decision at 0.00955°. No WEB issue filed.
 These rigid geometric thresholds exclude manufacturing variation.
+
+## Gantry camera scale in Storm
+
+January 2 KST, Chrome 159.0.8154.113 on macOS 27.3. WEB Converter →
+Greneta → USDZ → Run Free. Both the synthetic GLB and USDZ passed
+validation. Two cameras look down −Z from (0.1, 0, 1) m with vertical
+field of view 2 atan(0.25) and aspect ratio 2. Scaled inherits X scale
+2 with local X = 0.05 m. Rigid has no scaled parent. Target centres
+on Z = 0 lie at X = −50 and 250 mm.
+
+Three.js r187 projected the GLB targets at columns 350 and 650 for
+both cameras. OpenUSD GfFrustum agreed on the exported stage. Render
+each camera with Apple USD Tools 0.25.11 using
+`usdrecord -r Storm --camera Scaled -w 1000 gantry-view-001.usdz Scaled.png`
+and repeat with Rigid. Average pixel centres with alpha above 128
+on row 250 separately in each half of the 1000 × 500 PNG.
+
+| Storm view | Left (px) | Right (px) | Span (px) |
+| --- | ---: | ---: | ---: |
+| Rigid | 350.5 | 649.5 | 299 |
+| Scaled | 425 | 575 | 150 |
+| Scaled with local X scale 0.5 | 350.5 | 649.5 | 299 |
+
+The last row uses a local session layer to cancel inherited scale
+while retaining the world position. Applying the nominal 1 mm per pixel
+calibration to Scaled would halve the measured span. This result
+depends on the renderer. One interoperability request appeared as New
+with the GLB, USDZ, both original renders and verifier attached.
+
+- GLB SHA-256 `72b72d98f216f0d6f5cd9413c635f060e5eda368979c1daa7273fb4aa1a4fcc8`
+- USDZ SHA-256 `aa4279c0851774262fd3320ab33217a1cdc2cf0bc7918a9a000fa59c6152272e`
