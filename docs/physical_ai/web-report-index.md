@@ -9470,3 +9470,21 @@ the duplicate alpha multiplication. Maximum absolute error against GLB
 alpha times material opacity fell from 0.233756 to below 0.0000001.
 This local test covers single-layer blending only. It does not establish
 a converter fix or predict sorting of overlapping transparent parts.
+
+## Encoder readout during rotation
+
+We applied the [exposure model](../../scripts/encoder_exposure.py) to
+the [direct conversion pair](#encoder-disk-usdz-control) at 4,800 rpm.
+During a 10 µs exposure the 27.5 mm track moves 138.23 µm beneath a
+120 µm uniform beam. At half transmission all 512 openings remained
+visible in each file. The narrowest detected pulse exceeded a quarter
+pitch by 84.368 µm in GLB and 84.360 µm in USDZ.
+
+At both 32 and 128 samples per pitch, each of 64 clock offsets returned
+2,048 forward counts per revolution. A separate decoder mapped the
+states 00 → 10 → 11 → 01 to successive integers modulo four and found
+zero reverse or simultaneous transitions. In the [job 615 archive](encoder-web-615-exposure.json)
+the same simulated exposure yielded six pulses shorter than a quarter
+pitch and 2,024 signed counts. Direct conversion therefore preserved
+the source readout at this operating point. The comparison uses
+synthetic geometry and excludes sensor noise and mechanical runout.

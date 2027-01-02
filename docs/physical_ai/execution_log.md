@@ -27238,3 +27238,9 @@ A [two-background render](web-report-index.md#rendered-opacity-control-for-the-i
 reproduced excessive transmission on both archived OBJ strips. Clearing
 only the diffuse texture's transparency restored all 32,768 samples
 within absolute error 0.000001. No new conversion or duplicate report.
+
+### 2027-01-02 — Encoder conversion under motion
+
+The [direct USDZ control](web-report-index.md#encoder-readout-during-rotation)
+retained 2,048 counts per revolution at the simulated operating point
+where optimizer job 615 yielded 2,024. No repeat upload or issue filed.
