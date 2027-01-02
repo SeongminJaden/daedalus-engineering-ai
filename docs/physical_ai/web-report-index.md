@@ -10848,3 +10848,23 @@ All 192 samples in each file followed the expected red sequence from
 shifted every reading by one sector while preserving the histogram.
 The delivered OBJ had no sector shifts. These centre samples do not
 resolve smaller angular errors or measure camera performance.
+
+## Bore area at the elbow midpoint
+
+Section the [archived USDZ pipe](#process-elbow-usdz) and its GLB
+source perpendicular to the centreline at the 45° bend. Project onto
+the radial and Z axes. Retain the 96 segments with both endpoints
+within 22 mm of the centreline. The projected convex hull area agreed
+with the sum of triangle areas from each segment to the centre within
+0.000001 mm².
+
+| Section | Source area (mm²) | WEB USDZ area (mm²) |
+| --- | ---: | ---: |
+| Midpoint | 1255.740090 | 1255.740246 |
+| Local 5% radial stretch | 1318.527095 | 1318.527259 |
+
+The regular 96-sided reference gives 48 × 20² × sin(π/48) =
+1255.740081 mm². A centred 19 mm radius gauge cleared every section,
+including the stretched controls. The minimum centre-to-edge distance
+exceeded 19.989 mm throughout. The area measurement distinguishes
+ovalization that the single gauge misses. No flow model was used.

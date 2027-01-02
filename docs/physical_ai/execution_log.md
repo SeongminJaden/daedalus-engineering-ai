@@ -27660,3 +27660,9 @@ transforms in a local control erased all 27 positive gaps.
 The [WEB textured bank](web-report-index.md#angular-registration-of-twelve-textured-bushings)
 retained 192 sector labels. A local one-sector shift changed every
 reading without changing the histogram. No issue filed.
+
+### 2027-01-02 — Process pipe cross-section
+
+The [midpoint bore area](web-report-index.md#bore-area-at-the-elbow-midpoint)
+changed by less than 0.00016 mm² in the archived WEB USDZ. Both local
+stretch controls remained passable to the gauge. No new report.
