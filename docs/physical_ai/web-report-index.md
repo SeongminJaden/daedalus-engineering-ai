@@ -22,6 +22,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [OBJ carousel](#dielectric-carousel-in-obj) | Three different refractive indices yield identical MTL properties. | Inspect Ni per binding. Track a warning separately from retained indices. |
 | [Closed weld paths](#closed-weld-paths-in-obj) | The loop is missing, the strip covers 200 mm and the indexed pairs cover 120 mm. | On a fresh OBJ require [exactly one traversal of each side](#retesting-subdivided-weld-paths) in all three encodings, allowing subdivisions and reversed segments. Check for open endpoints in the reader. |
 | [Workcell USDZ reference](#material-scope-when-referencing-a-workcell) | Direct open resolves all 147 visual bindings. A default-prim reference resolves none and loses [AprilTag 17](#marker-detection-after-placement). | Reference the untouched package under /Cell. Require 147 bound meshes and the same ordered marker corners as direct open. Confirm 8/8 bindings on the conveyor control. |
 | [Pad tangent sign](#authored-bitangent-direction-on-gripper-pads) | Two pads with opposite bitangent signs give identical shading. | Under both camera lights require Middle to match Control and Left to respond in the opposite direction. Keep the original normal maps and material bindings for the test. |
@@ -10624,3 +10625,25 @@ The four corresponding corners gave disparities of 153.6123 to
 baseline, the depth estimates were 499.892 to 499.960 mm against
 500 mm nominal. This isolated projection excludes occlusion and
 lighting. It does not compare full-scene renderers.
+
+## Dielectric carousel in OBJ
+
+On January 2 WEB Converter (Greneta, Run Free) converted the
+[three standards](#dielectric-inspection-carousel) to OBJ. The source
+passed validation with no errors or warnings. The 40,578-byte ZIP had
+SHA-256 `41f7755e06d3e75be2136c363a5def37e245923abbd62e8b17f1af7d9954d9d5`.
+
+Resolve each object's usemtl against its newmtl block. Low, reference
+and high kept distinct names but shared identical properties. All
+three omitted Ni and specified zero Ks and Ns 10. Three.js r187
+MTLLoader returned the same diffuse, specular and shininess values
+for all three. In air, the ideal normal-incidence reflectance
+((n − 1)/(n + 1))² for n = 1.33, 1.50 and 2.00 is 2.006%, 4.000%
+and 11.111%, respectively. These are calculated reference values.
+The [USDZ control](#dielectric-carousel-highlight-response) retained
+the distinction.
+
+One Converter interoperability request appeared as New with the GLB,
+ZIP and a standard-library verifier. Check for explicit optical density
+or a loss warning on a future revision. A reader may ignore Ni even
+when the file records it.

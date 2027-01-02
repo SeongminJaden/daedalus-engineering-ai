@@ -27586,3 +27586,10 @@ The [paired report check](web-report-index.md#checking-a-partial-report-fix)
 distinguishes a WEB-only correction from an update to both surfaces.
 The archived GLB result was unchanged. No fresh PDF or service fix was
 observed in this local test.
+
+### 2027-01-02 — Dielectric standards in OBJ
+
+The [carousel MTL](web-report-index.md#dielectric-carousel-in-obj)
+omitted all three optical densities. Direct parsing and Three.js found
+one set of material properties. One interoperability request appeared
+as New with three attachments.

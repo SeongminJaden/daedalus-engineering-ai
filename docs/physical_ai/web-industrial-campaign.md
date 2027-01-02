@@ -36,13 +36,14 @@ Keep the browser-local Greneta converter available independently.
 
 ### January 2 reply queue
 
-The two latest reports below appeared as New on January 2 KST. They
+The three latest reports below appeared as New on January 2 KST. They
 are separate from the five USDZ reports marked In progress. Match the
 receipt title and date before sending any follow-up. Wait for a relevant
 fix or organizer request before converting either input again.
 
 | Report title | First check on a fresh, unmodified delivery |
 | --- | --- |
+| OBJ export omits Ni for three dielectric inspection standards with different IOR | [Resolve each MTL binding](web-report-index.md#dielectric-carousel-in-obj) and compare optical density with 1.33, 1.50 and 2.00. |
 | OBJ drops all four edges of an unindexed LINE_LOOP weld path | [Check coverage](web-report-index.md#retesting-subdivided-weld-paths) of all three 200 mm paths. Allow straight subdivisions. Reject gaps, overlaps and extra segments. |
 | USDZ default-prim reference drops all 147 workcell material bindings | [Reference the default prim](web-report-index.md#material-scope-when-referencing-a-workcell) without the local wrapper. Compare all 147 bindings with direct open, then check ID 17 and ordered corners. |
 
