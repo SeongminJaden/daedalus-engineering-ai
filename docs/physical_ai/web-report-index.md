@@ -10284,3 +10284,25 @@ shear was removed locally. This checks the static bore at the sampled
 directions. It does not verify animation or the other fixture components.
 
 STL SHA-256 `3892c21c5415b69e7ec3d983d7a0a19edabd973087c0e9be16aeca4d97c36c59`.
+
+## Wrist gripper silhouette in STL
+
+On January 2, WEB Converter (Greneta, Run Free, STL) returned 11,520
+triangles from the [rotated wrist GLB](#camera-on-a-rotated-wrist).
+Supply the source camera externally. Convert STL coordinates to metres
+using (X, Z, −Y) / 1000. Subtract (0.600, 0.230, −0.112) m and project
+each relative vertex (x,y,z) to (639.5 + 1280z/x, 479.5 + 1280y/x).
+
+For each projected triangle, intersect its edges with integer scanlines
+including the lower row number and excluding the upper. Fill the integer
+columns between the intersections, including both endpoints. Union all
+triangles in the 1280 × 960 image. The source and STL each covered
+172,794 pixels with zero differing pixels. The openings at rows 63 and
+127 matched the independent [OBJ ray test](#wrist-camera-replay-on-obj).
+
+Moving the external camera to Z = −0.100 m changed the total by only
+26 pixels but flipped 208,998 occupancy decisions. Intersection over
+union fell to 0.2463. This compares projected geometry without lighting,
+surface colour or depth ordering.
+
+STL SHA-256 `0b7142c5ce8b10809ee0d812cc500d852d8df491dcc3c1c80dd521402f5e1c48`.

@@ -27464,3 +27464,9 @@ The [offline comparison](app-field-study.md#surface-following-direction-at-match
 matched all 294,912 source centroids to the archived Desktop master
 and delivery. The area-weighted 95th percentile reached 1.257° in the
 delivery. This measurement adds no new Desktop session or issue.
+
+### 2027-01-02 — Wrist gripper silhouette in STL
+
+The [full-frame comparison](web-report-index.md#wrist-gripper-silhouette-in-stl)
+found no source-to-STL silhouette change. The 12 mm camera offset control
+changed 208,998 pixel classifications. No issue was filed.
