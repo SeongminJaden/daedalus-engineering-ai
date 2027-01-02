@@ -27343,3 +27343,9 @@ conversion or report.
 The [WEB hinge export](web-report-index.md#offset-cover-sweep-from-the-web-stl)
 retained the intermediate interference when the pivot and cover selection
 were supplied externally. No new optimizer job or issue filed.
+
+### 2027-01-02 — Cable colour thresholds
+
+The [WEB USDZ cable textures](web-report-index.md#linear-colour-thresholds-on-cable-sleeves)
+preserved all 32 linear threshold decisions. Only a deliberate raw
+override changed eight. No converter issue or new upload.

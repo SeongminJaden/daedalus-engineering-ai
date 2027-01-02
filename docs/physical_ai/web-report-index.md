@@ -9888,3 +9888,30 @@ bounded the peak height at 200.062492 mm, below the 200.100 mm
 control stop. This result requires prior knowledge of the assembly.
 
 STL SHA-256 `7c0971ac16850636a43b2d35f78a6b6352c978b0bebd2d76c3075bbeeab561ac`.
+
+## Linear colour thresholds on cable sleeves
+
+The [WEB USDZ sleeves](#cable-band-boundaries-in-usdz) retained the
+source decisions at all 32 band centres for an illustrative linear
+green threshold of 0.2. A local override interpreting the same bytes
+as raw data changed eight decisions. Nearest-palette classification
+still returned the correct 16 symbols per sleeve under both settings.
+
+For this Storm diagnostic, connect each existing texture RGB output
+to emission, disconnect diffuse colour, set diffuse to black and
+metallic to one. Disable the camera light and colour correction.
+Use an orthographic camera at (10, 1000, 0) mm rotated −90° about X
+with a 40 × 80 mm field. Read the linear 400 × 800 EXR at columns
+100 and 300 and rows floor(60 + 42.5(j + 0.5)) for j = 0 through 15.
+Compare with the sRGB-decoded GLB texels at the band centres.
+
+| Texture interpretation | Maximum absolute channel error | Green above 0.2 |
+| --- | ---: | ---: |
+| Source sRGB in the delivery | 0.002635 | 16/32 |
+| Local raw override | 0.279644 | 24/32 |
+
+The raw override moved blue bands 1, 4, 10 and 15 above threshold
+on both sleeves. The two sleeves agreed exactly at every sampled
+centre in each render, so comparing the twins alone would miss this
+change. This test isolates texture interpretation under a local shader
+override. It does not measure classification under factory lighting.
