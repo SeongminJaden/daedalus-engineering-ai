@@ -9769,3 +9769,25 @@ Solving for contact between 1° and 2° gave 1.71994° in both files.
 The independent nominal gap 49 − 800 sin θ − 25 cos θ mm agreed
 within 0.00001 mm at 0°, 1° and 2°. This rigid geometry calculation
 excludes mast flex, deck deformation and vehicle motion.
+
+## Solar reflector direction in OBJ
+
+On January 2 KST, WEB Converter (Greneta, OBJ, Run Free) displayed the
+current-pose notice for the [reflector pair](#solar-reflector-normals-after-joint-rotation).
+The 2,884-byte ZIP had SHA-256
+`90e0a8f78f6891bd46e5feb5afa47032cb23583f084c70a5564448d9814d90a7`.
+
+Reading the position and normal indices separately at all 384 face
+corners recovered 66 vertices per panel. After translating the tracker
+80 mm along X, the largest coordinate difference from the baked twin
+was 0.00001 mm. Both panels had a maximum normal direction error of
+0.002799° or less relative to the analytic rotation. Neither retained
+the original joint orientation.
+
+For an incident unit vector i = (0, √3/2, −1/2), normalize each OBJ
+normal n and compare i − 2(i · n)n with the analytic reflected ray.
+At equal travel of one metre from a common origin the largest endpoint
+difference was 0.09768 mm. Trimesh 5.2.2 reproduced this result using
+each loaded geometry's vertex normals before scene concatenation.
+This compares sampled directions, without modelling a receiver plane
+or measuring a physical focus.

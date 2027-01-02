@@ -27307,3 +27307,9 @@ orthogonal brush directions in Storm. No separate defect claim.
 The [pallet sections](web-report-index.md#fork-pitch-at-full-pallet-insertion)
 gave the same first deck contact angle in GLB and WEB OBJ. Both showed
 interference at 2° in either direction. No new upload or report.
+
+### 2027-01-02 — Solar reflector OBJ
+
+The [WEB OBJ](web-report-index.md#solar-reflector-direction-in-obj)
+preserved the rotated tracker normals. The largest simulated reflected
+ray deviation was below 0.1 mm after one metre. No issue filed.
