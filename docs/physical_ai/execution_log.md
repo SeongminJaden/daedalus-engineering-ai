@@ -27697,3 +27697,9 @@ playback. No issue filed. Revisit if camera export changes.
 [WEB OBJ](web-report-index.md#filtered-point-membership-in-obj)
 restored a 30 mm outlier excluded by the source point indices.
 The raw control matched. Confirmed one New receipt with three files.
+
+### 2027-01-02 — Gear blank insertion
+
+The [WEB STL sweep](web-report-index.md#gear-blank-shaft-insertion-after-stl-conversion)
+preserved all three shaft fit decisions. The largest absolute change
+was below 0.00066 µm. No report filed. Keep the coarse control local.

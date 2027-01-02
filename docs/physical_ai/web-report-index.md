@@ -10973,3 +10973,30 @@ raw points, allowing vertex renumbering. The internal cause is unknown.
 
 - GLB SHA-256 `500cfaeb74079f6c04ce9484f3de74fb7e163c3dc9fddfe67da03e97735975b3`
 - ZIP SHA-256 `7d145f77ce31c2662911b270daa5d687a495727b49dfc44edef1f64b7f18bbe1`
+
+## Gear blank shaft insertion after STL conversion
+
+January 2, Greneta WEB Converter → STL → Run Free. The synthetic
+[gear pilot](gear-clearance-pilot-001.zip) supplied `input.glb` under
+the name `gear-blank-001.glb`. Validation returned zero errors and
+warnings. Only the fine mesh went through the converter. The 1,512
+returned triangles formed a closed, consistently wound surface after
+merging coincident vertices.
+
+Use (X, Z, −Y) from STL in millimetres and divide by 1,000 for the
+pilot's metre frame. Apply the packaged sweep to an X-parallel shaft
+of radius 19.382398139 mm. Positive values indicate radial clearance.
+
+| Y offset (µm) | Source (µm) | WEB STL (µm) | Local coarse control (µm) |
+| ---: | ---: | ---: | ---: |
+| 0 | 18.96643 | 18.96709 | −20.24381 |
+| 10 | 8.96775 | 8.96714 | −30.24279 |
+| 30 | −11.03225 | −11.03286 | −50.24279 |
+
+An independent point-to-segment check at X = 15 mm reproduced all nine
+minima to five decimal places. The WEB return retained all three fit
+decisions. The coarse control failed even at zero offset. This test
+covers rigid shaft insertion before teeth are cut.
+
+- GLB SHA-256 `439c1dd2e7e14cbc21f2a649101caf2f98efcaf96aef3aa76d4c00258a62ee32`
+- STL SHA-256 `72cb6ec7eb62c12b1355dae366d91ad2d4c77107475e0fe257448f8588105df2`
