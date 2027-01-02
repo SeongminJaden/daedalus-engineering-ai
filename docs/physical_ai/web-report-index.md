@@ -9629,3 +9629,33 @@ and uniform scale of 100 mapped all 249,796 workcell points to the
 expected positions within 10⁻¹⁵ m. This corrected placement left the
 binding count at zero. The test concerns visual material composition,
 independent of the Desktop physics material reader.
+
+### Marker detection after placement
+
+The [reference scope report](#material-scope-when-referencing-a-workcell)
+appeared as New with the synthetic GLB attached. To measure the effect
+on registration, we rendered the archived workcell with the same
+[oblique camera](#oblique-workcell-registration) in Storm for all four
+placements. The host stages used metres and Y up. OpenCV 4.11.0 read
+the 1920 × 1080 PNGs in grayscale before [detection](../../scripts/check_workcell_frames.py).
+
+| Placement | AprilTag 36h11 | Pixels differing from direct open |
+| --- | --- | ---: |
+| Direct open | 17 | 0 |
+| Default reference under /Cell | None | 865,609 |
+| Whole package as sublayer | 17 | 0 |
+| Reference to local wrapper under /Cell | 17 | 0 |
+
+The three detections had identical ordered corners at (1344, 327),
+(1410, 327), (1422, 369) and (1354, 369) px. The missing tag in the
+bare reference prevents registration from this marker in that view.
+
+For the wrapper, create an Xform /Part as the default prim of a fresh
+layer. Reference the original package twice, targeting /Root under
+/Part/Root and /Materials under /Part/Materials. For each of the 147
+direct material:binding relationships in the original stage, prepend
+/Part to both the owning prim path and its target. Author the resulting
+relationship in the wrapper. Referencing this wrapper under /Cell
+resolved 147 bindings to two distinct materials. This local workaround
+leaves the download intact and assumes one direct target per binding.
+It has not been tested on material collections or animated scenes.

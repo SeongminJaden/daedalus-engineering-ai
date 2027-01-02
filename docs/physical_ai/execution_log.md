@@ -27276,3 +27276,9 @@ crossings. No issue filed.
 OpenUSD resolved [no visual bindings](web-report-index.md#material-scope-when-referencing-a-workcell)
 on either referenced assembly. Opening the same packages directly or as
 sublayers recovered all 155 bindings. The check used archived deliveries.
+
+### 2027-01-02 — Workcell marker after USDZ placement
+
+A bare reference lost AprilTag 17 in the [oblique image](web-report-index.md#marker-detection-after-placement).
+A local wrapper restored all 147 bindings and reproduced the direct
+grayscale frame pixel for pixel. The original report remains New.
