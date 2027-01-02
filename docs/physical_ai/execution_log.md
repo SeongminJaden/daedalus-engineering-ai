@@ -27490,3 +27490,10 @@ filtering. Applying both OBJ maps changed 32 side-view rays by over
 The [WEB converter output](web-report-index.md#cable-terminal-fit-after-direct-usdz-conversion)
 preserved positive clearance at both ends of the synthetic cable.
 The earlier Optimizer results remain separate. No issue was filed.
+
+### 2027-01-02 — Dense stereo on the workcell target
+
+The [two-baseline comparison](web-report-index.md#dense-stereo-on-the-registration-target)
+used 38,416 pixels from the archived workcell views. Both pairs stayed
+within one pixel of reference disparity, with different depth errors.
+No new service operation or issue.

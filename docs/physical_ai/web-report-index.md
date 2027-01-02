@@ -10356,3 +10356,25 @@ recur on this separate conversion route. No optimizer rerun was made.
 
 - GLB SHA-256 `839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790`
 - USDZ SHA-256 `f91f2271760e169393cd52b97de5be08c25d06c4abc44462e84882e5f6442c36`
+
+### Dense stereo on the registration target
+
+Use the [three archived Storm frames](#stereo-depth-from-detected-tag-corners)
+to compare two baselines without changing the left image. Run OpenCV
+4.11 StereoSGBM on the full grayscale frames with mode SGBM, minimum
+disparity 0, 256 disparities, block size 5, P1 = 200, P2 = 800,
+uniqueness ratio 10, disp12MaxDiff = 1 and preFilterCap = 31.
+Divide the signed result by 16. Evaluate columns 875 through 1070 and
+rows 382 through 577 inclusive, inside the detected border of tag 17.
+
+| Pair | Baseline (mm) | Disparity range (px) | Median absolute depth error (mm) | Within 1 mm of 500 mm |
+| --- | ---: | ---: | ---: | ---: |
+| Left and Right | 60 | 153–154 | 0.894 | 22,351 / 38,416 |
+| Left and Center | 30 | 76.1875–77.0625 | 1.299 | 12,972 / 38,416 |
+
+All estimated disparities were within one pixel of the projected values
+153.6 and 76.8. Reusing Left as both inputs produced zero disparity at
+every sampled pixel. At a fixed focal length of 1,280 pixels, the shorter
+baseline reduced the number of estimates within the illustrative 1 mm
+depth tolerance. The comparison measures stereo matching on one rendered
+plane. It cannot attribute the depth errors to the WEB conversion.
