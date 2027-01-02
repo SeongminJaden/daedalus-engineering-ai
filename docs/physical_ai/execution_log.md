@@ -27414,3 +27414,9 @@ A [second illumination azimuth](web-report-index.md#two-light-inspection-of-brus
 confirmed the archived WEB USDZ could distinguish the roughness controls
 but gave no brush-direction contrast. The material support question remains
 open. No repeat conversion or report.
+
+### 2027-01-02 — Machining bed interference volume in STL
+
+The [WEB STL delivery](web-report-index.md#machining-bed-interference-volume-in-stl)
+preserved the high spot in both position encodings. Both yielded
+0.314648 mm³ of overlap above the 0.100 mm plane. No issue was filed.

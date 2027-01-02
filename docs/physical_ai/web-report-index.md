@@ -10129,3 +10129,23 @@ of 20.20 under the first light and its reciprocal under the second.
 This ideal directional calculation excludes environment lighting and
 finite light diameter. It is a source-model prediction, not a camera
 measurement or evidence of a new export failure.
+
+## Machining bed interference volume in STL
+
+On January 2, GRENETA WEB Converter (Run Free, STL) returned 196,608
+triangles from the [matched sparse and dense beds](#machining-bed-high-spot).
+The regenerated GLB matched the validated input byte for byte. Map STL
+coordinates to (X, Z, −Y) in millimetres and separate the beds by X sign.
+For counting raised samples only, treat heights below 10⁻⁸ mm in absolute
+value as zero. Nominally flat points had residuals around 10⁻¹⁴ mm.
+Each bed retained 193 raised vertices with 37 above 0.100 mm.
+
+Clip the unrounded triangles at 0.100 mm. Triangulate each remaining
+polygon and multiply each projected triangle area by its mean excess
+height. Both beds yielded 0.314648 mm³ above the plane over 32.535025 mm².
+The shoelace area from the plane intersection agreed within 10⁻⁸ mm².
+The [USDZ results](#machining-bed-interference-footprint-in-usdz) differed
+by less than 0.0001 mm². This measures geometric overlap with an ideal
+rigid plane, without modelling pressure or deformation.
+
+STL SHA-256 `c622bd38c72b6d66a591105f90e874909008bb568a550c0442e0ae98c24409fa`.
