@@ -9488,3 +9488,26 @@ the same simulated exposure yielded six pulses shorter than a quarter
 pitch and 2,024 signed counts. Direct conversion therefore preserved
 the source readout at this operating point. The comparison uses
 synthetic geometry and excludes sensor noise and mechanical runout.
+
+## Label roll STL visibility
+
+On January 2 KST, WEB Converter (Greneta, Run Free, STL) warned that
+the export would retain only the current pose. The synthetic
+[label roll GLB](#label-roll-obj-delivery) passed validation with zero
+errors and warnings. Trimesh and a direct binary STL reader agreed on
+all 505,338 triangles in the 25,266,984-byte delivery.
+
+- GLB SHA-256 `34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020`
+- STL SHA-256 `44906cde7f879605e174488413bc3e8bc6a5bd858f60d44515e835164b4dbedd`
+
+Map STL coordinates to (x, z, −y) / 1000 in source metres. Selecting
+triangles with all three x coordinates above 1.30 m isolated 6,192
+fixture triangles. The rest ended at 1.24 m. Against the 1 s GLB pose
+the largest coordinate difference on the fixture was 0.0611 µm or less.
+
+Repeat the [seven yaw views](#label-roll-camera-yaw) with the 32 spool
+face centroids recomputed in each mesh. All 224 visibility decisions
+agreed. The largest difference in first-hit distance was 0.468 µm at
++30°. The two extreme views exposed probes 23–28 and 18–24 respectively.
+The STL preserves those sight lines. It carries no artwork for deciding
+which visible probes show the direction of rotation.

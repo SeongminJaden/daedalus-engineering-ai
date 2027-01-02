@@ -27244,3 +27244,10 @@ within absolute error 0.000001. No new conversion or duplicate report.
 The [direct USDZ control](web-report-index.md#encoder-readout-during-rotation)
 retained 2,048 counts per revolution at the simulated operating point
 where optimizer job 615 yielded 2,024. No repeat upload or issue filed.
+
+### 2027-01-02 — Label roll STL delivery
+
+The [WEB STL export](web-report-index.md#label-roll-stl-visibility)
+preserved all 224 sampled visibility decisions across seven camera
+views of the label roll. The check covers static geometry only.
+No issue filed.
