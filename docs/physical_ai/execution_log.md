@@ -27205,3 +27205,10 @@ interference throughout. No resubmission or duplicate report.
 The [archive audit](web-report-index.md#usdz-package-integrity-across-industrial-scenes)
 matched 161 stored files to documented digests. All 80 USDZ packages
 resolved their internal references. No service operation was needed.
+
+### 2027-01-02 — Pipe flange gauge tilt
+
+The [exit margin check](web-report-index.md#tilted-gauge-through-the-pipe-flanges)
+matched the source decisions across three archived WEB formats at all
+16 bolt holes. The input polygon explains the 1.6° interference.
+No new report or conversion was needed.

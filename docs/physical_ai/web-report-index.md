@@ -9332,3 +9332,31 @@ bushing meshes with one primitive each, containing 415 to 1,105 triangles
 apiece versus 3,072 each in the source. The local merge therefore
 reproduces the decision without reproducing the delivered structure
 or magnitude. WEB encoder settings remain unknown.
+
+### Tilted gauge through the pipe flanges
+
+The [clocking check](#elbow-flange-alignment) rotates the pin pattern
+in the entry plane. This January 2 replay instead centres a single
+6.5 mm cylindrical gauge at each entrance and tilts it toward the
+nearest edge normal. Use the same local coordinates on both faces
+of each 8 mm flange. In all 16 holes the two 40-point profiles agreed
+within 0.000001 mm per coordinate in each file.
+
+For each convex opening let d be the minimum distance from its nominal
+centre to a supporting edge line. At tilt θ the exit ellipse has
+semimajor axis 3.25 / cos θ and its centre moves 8 tan θ in mm.
+The worst heading aligns both contributions with the nearest edge
+normal. Subtract their sum from d to obtain the signed exit margin.
+Each hole is evaluated independently using its own worst heading.
+
+| Geometry | Minimum d (mm) | 1° (µm) | 1.6° (µm) | 2° (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| Circular design | 3.500000 | 109.86 | 25.27 | −31.35 |
+| Source GLB | 3.465085 | 74.95 | −9.64 | −66.26 |
+| WEB OBJ | 3.465083 | 74.95 | −9.65 | −66.26 |
+| WEB STL | 3.465086 | 74.95 | −9.64 | −66.26 |
+| WEB USDZ | 3.465063 | 74.93 | −9.66 | −66.28 |
+
+At 1.6° the circular design clears but every tessellated opening
+interferes under its worst heading. The sign change is present in
+the source. This rigid model excludes chamfers, deformation and force.
