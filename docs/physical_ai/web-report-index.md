@@ -11227,3 +11227,26 @@ a material naming change or a failure in an unmodified reader.
 
 - GLB SHA-256 `b82c9d94a8c0eca12df1f14bc6640fb3e8b0a8ceb2e51f430ea7c03f1c6bc15b`
 - ZIP SHA-256 `451334d48e85f000141feca6326abae1d958e2eba18a28eaf8bce46ade8e913a`
+
+## Sealed fixture cavity in STL
+
+January 3 KST, WEB Converter → Greneta → STL → Run Free. We used
+the original [two-shell block](#sealed-cavity-in-print-analysis).
+The GLB validator reported no errors or warnings. The 1,284-byte
+binary STL contained 24 triangles. Each stored facet normal had a
+positive dot product with the ordered edge cross product.
+
+Map STL coordinates to (X, Z, −Y) in mm. Weld coincident vertices
+and split by edge connectivity without repairing orientation.
+Both shells closed. The outer shell contributed +192 cm³ and the
+inner shell −24 cm³. Direct summation of triangle determinants
+divided by six independently recovered 168 cm³. The nearest wall
+was 8 mm thick at X = 32 to 40 mm.
+
+The cavity centre lies 12 mm along +X. Uniform density predicts
+a mass centre at X = −24 × 12 / 168 = −1.714286 mm, matching the
+STL. Reorienting both shells outward would instead give a signed
+sum of 216 cm³ and a positive centroid. Keep the inner winding
+when estimating a gripper payload. No converter issue observed.
+
+STL SHA-256 `e65775bb9a6405760535341b7f689a404b7082ad8cecac06f8a750d297a1a3c9`.

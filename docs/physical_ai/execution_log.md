@@ -27774,3 +27774,9 @@ Pricing remained unresolved. No new upload or optimization.
 Both readers preserved three [WEB OBJ cap assignments](web-report-index.md#numbered-valve-caps-in-obj).
 Only the local comment-stripping control changed the selected valve.
 No defect reported.
+
+### 2027-01-03 — Sealed fixture cavity
+
+The [WEB STL export](web-report-index.md#sealed-fixture-cavity-in-stl)
+kept both shell orientations and the 8 mm minimum wall. The signed
+volume and uniform-density centroid matched the analytic block.
