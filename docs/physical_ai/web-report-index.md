@@ -7334,6 +7334,25 @@ The centre highlights remained distinguishable in the delivered
 scene. These intensities depend on the renderer and camera light.
 No physical gloss measurement or defect claim follows.
 
+### Clearcoat width under a roughness swap
+
+On January 2 we repeated the local Storm render with the camera above.
+Average linear red over rows 195–204, subtract the clearcoat-disabled
+profile column by column and locate each peak within its 400-column
+panel. Count contiguous columns at or above half the local peak.
+The projected scale was 0.2 mm per pixel.
+
+| Roughness | Centre panel width | Right panel width |
+| --- | ---: | ---: |
+| 0.12 | 6 px delivered | 6 px after swap |
+| 0.55 | 136 px after swap | 135 px delivered |
+
+The swap exchanged only the two clearcoat roughness values in a session
+layer. The bare profile was identical in all three renders. On the right
+panel the narrow highlight occupied local columns 171–176, missing the
+centre samples at 199–200. A fixed centre probe would underestimate that
+peak. Width distinguished the finishes in both positions.
+
 - GLB SHA-256 `b9a612d0912521c909ec8ee43b248a927bdc9f278035eab6f1097f5b5938bd27`
 - USDZ SHA-256 `185fc8ecb21b1909774ceece32c938897c49f2728b1d7650973c4323c1a7d1ab`
 

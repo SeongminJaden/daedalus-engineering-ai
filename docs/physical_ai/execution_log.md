@@ -27534,3 +27534,10 @@ code for the source. No additional conversion or issue submission.
 The [WEB USDZ plate](web-report-index.md#filleted-plate-in-usdz) retained
 both bore profiles and all four fillets within the 1 µm midplane limit.
 The coarse chord control exceeded the limit. No issue filed.
+
+### 2027-01-02 — Automotive paint inspection
+
+A [local roughness swap](web-report-index.md#clearcoat-width-under-a-roughness-swap)
+separated highlight width from panel position in the archived USDZ.
+The narrow peak moved outside the centre probe on the right panel.
+No new conversion or issue submission.
