@@ -27432,3 +27432,9 @@ when identified by position alone. No issue was filed.
 The [two-cell replay](web-report-index.md#independent-marker-edits-in-two-workcells)
 resolved all 294 visual bindings. Blanking the first marker left the second
 camera frame unchanged. The original reference-scope report remains open.
+
+### 2027-01-02 — Optical fork clearance and timing in STL
+
+The [WEB STL delivery](web-report-index.md#optical-fork-clearance-and-timing-in-stl)
+preserved both 10 mm openings. The simulated trigger order reversed with
+travel direction. The 3° interference control is local. No issue was filed.

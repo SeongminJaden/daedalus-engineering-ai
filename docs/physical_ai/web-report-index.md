@@ -10192,3 +10192,25 @@ single placement exactly. The local wrapper therefore allows one cell's
 registration target to change independently in this scene. The original
 WEB package remains unchanged. This is a workaround test, with no evidence
 of a service update.
+
+## Optical fork clearance and timing in STL
+
+On January 2, GRENETA WEB Converter (Run Free, STL) processed the
+[paired optical forks](#optical-fork-sensor-triangle-lists). Map the STL
+coordinates to (X, Z, −Y) in millimetres and weld coincident vertices.
+Both the mixed and fully indexed stations retained two closed bodies
+of 12 triangles and 3,456 mm³ each. The inner faces at X = ±5 mm span
+18 mm along travel and leave a 10 mm gap.
+
+In the [flag simulation](#optical-fork-direction-sensing), the recovered
+station centres at Y = 0 and 40 mm gave 60 blocked samples each. The first
+blocked indices were 70 and 270 going forward and 270 and 70 in reverse.
+This reproduces the 200 ms delay at 200 mm/s without using material labels.
+
+For a centred rectangular flag yawed by θ about Z at the station centre,
+the total lateral margin in millimetres is
+`10 − 9.5 cos θ − 12 |sin θ|`. It falls from +0.0870 mm at 2° to
+−0.1150 mm at 3°. This is a rigid interference control. The timing
+calculation assumes zero yaw and does not predict motion through contact.
+
+STL SHA-256 `ecb00904f36c8ffa71e51c91698f5e0bd7c5186e2abc57b862d5ef5288f0612f`.
