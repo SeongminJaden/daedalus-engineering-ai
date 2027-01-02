@@ -10306,3 +10306,31 @@ union fell to 0.2463. This compares projected geometry without lighting,
 surface colour or depth ordering.
 
 STL SHA-256 `0b7142c5ce8b10809ee0d812cc500d852d8df491dcc3c1c80dd521402f5e1c48`.
+
+## Blended bushing visibility in OBJ
+
+On January 2, WEB Converter (Greneta, Run Free, OBJ) returned the
+[blended bushing workcell](#blended-bushing-alpha-factor) in its current
+pose. For bushing-3-7, synthetic-angular-fiducials_2 specifies d = 0.5.
+Both map_Kd alpha and map_d green matched every source alpha byte.
+The texture contains only 0 and 255, so checking texel centres alone
+cannot reveal a second multiplication.
+
+Read positions and UVs through the OBJ face indices. Subtract the GLB
+node translation and invert V before using the [registered rays](../../scripts/screen_beta_blend_visibility.py).
+Compare a single bilinear sample a at each crossing with the
+[dual-map calculation](#continuous-guard-opacity-in-obj) using 0.5 a².
+Filter each texture before multiplying. Composite all crossings and
+exclude misses from the mean background coefficient.
+
+| View | Hits | GLB mean | OBJ single map | OBJ dual map | Dual-map rays differing from GLB by over 0.01 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Axial | 388 | 0.322440 | 0.322440 | 0.322701 | 8 |
+| Side | 418 | 0.377920 | 0.377921 | 0.384867 | 32 |
+
+The largest side-view change was 0.20313 with both maps and below
+0.000051 with only dissolve green. These are local compositing estimates
+on the delivered geometry. The effect depends on the reader. The existing
+dual-alpha report covers this mechanism.
+
+OBJ ZIP SHA-256 `ac552e43fcc82cb9334c6f1b651c6491be36752d972b92598776c79d49cf7ae1`.

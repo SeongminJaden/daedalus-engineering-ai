@@ -27477,3 +27477,10 @@ Revalidated the local tag-turn GLB against the recorded candidate hash
 with zero validator errors or warnings. The [campaign queue](web-industrial-campaign.md#first-optimizer-check-after-maintenance)
 now separates draft identification, price confirmation and motion checks.
 The maintenance notice remained visible. No optimization was started.
+
+### 2027-01-02 — Blended bushing visibility in OBJ
+
+The [workcell ray comparison](web-report-index.md#blended-bushing-visibility-in-obj)
+showed how a binary alpha image can produce fractional values after
+filtering. Applying both OBJ maps changed 32 side-view rays by over
+0.01. The existing report covers this behaviour. No duplicate was filed.
