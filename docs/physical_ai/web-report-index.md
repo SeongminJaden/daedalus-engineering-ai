@@ -11336,3 +11336,28 @@ The export retained the negative translation and repeat mode. In a 480 × 480 or
 
 - GLB SHA-256 `679bfc9b9c4d9278bb7d9353bf1713ed8cd4de724df02bbce8722d589925ba54` (zero validator errors or warnings)
 - USDZ SHA-256 `07f99fce11ab34f28b77b733729c87b51185e90b14322b65e4a104977b0f3a18` (usdchecker passed)
+
+## Inverted PCB header sections
+
+The archived [two-board assembly](#inverted-pcb-assembly-in-stl) retained
+all six gaps in each of four headers in both WEB exports. This check
+measures the free space between exposed pins along the row. It does
+not model a mating connector.
+
+Apply world transforms, then map GLB and USDZ coordinates to STL
+millimetres as 1000(x, −z, y). Intersect triangle edges with Z = −5.25,
+−4.00 and −2.60 mm. Within each header, split sorted X intersections
+at jumps over 1 mm. Each plane produced seven intervals per header.
+Measure width between interval endpoints, pitch between midpoints
+and gap between adjacent intervals. Each format yielded 84 widths
+and 72 gaps across the three planes.
+
+| Format | Width (mm) | Pitch (mm) | Minimum gap (mm) |
+| --- | ---: | ---: | ---: |
+| GLB source | 0.650000 | 2.540000 | 1.890000 |
+| WEB USDZ | 0.650000 | 2.540000 | 1.890000 |
+| WEB STL | 0.649994–0.650002 | 2.539997–2.540001 | 1.889999 |
+
+The [board generator](../../scripts/web_pcb_cell.py) predicts a gap
+of 2.54 − 0.65 = 1.89 mm. All measured gaps agree within 0.000001 mm.
+USDZ SHA-256 `dc03024edb71b95867c8ddfd4d42cf7da7d77e3852b1e4b2a355ca0969d9c9ae`.

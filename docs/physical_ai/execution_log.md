@@ -27802,3 +27802,9 @@ decoding gave the same decisions. No report filed.
 ### 2027-01-03 — Emissive atlas wrapping
 
 The WEB [lamp repeat control](web-report-index.md#lamp-repeat-control) preserved the green status indication across a negative U offset. Retain this passing control for comparison if the organizer revises texture rotation.
+
+### 2027-01-03 — Inverted PCB header sections
+
+The [archived WEB STL and USDZ](web-report-index.md#inverted-pcb-header-sections)
+preserved all 24 inter-pin gaps at three depths on the inverted boards.
+No new conversion or issue report.
