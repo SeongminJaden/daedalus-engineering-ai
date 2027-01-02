@@ -11361,3 +11361,33 @@ and 72 gaps across the three planes.
 The [board generator](../../scripts/web_pcb_cell.py) predicts a gap
 of 2.54 − 0.65 = 1.89 mm. All measured gaps agree within 0.000001 mm.
 USDZ SHA-256 `dc03024edb71b95867c8ddfd4d42cf7da7d77e3852b1e4b2a355ca0969d9c9ae`.
+
+## Textile sheen in USDZ
+
+On January 3 KST, WEB Converter → Greneta → USDZ → Run Free
+converted `sling-webbing-001`. Three.js GLTFLoader read red (0.9, 0, 0)
+and blue (0, 0, 0.9) KHR_materials_sheen factors at sheen roughness
+0.55. Both 40 mm coupons and a plain control share linear RGB
+(0.06, 0.06, 0.06), metallic 0 and roughness 0.78. A fourth coupon
+raises only the base blue channel to 0.5.
+
+The four Preview Surface bindings retained the base colours. The two
+sheen materials had no distinct sheen inputs. The central 10 × 10
+pixels of each Storm PNG were uniform.
+
+| Camera and light angle | Red sheen | Blue sheen | Plain | Blue dye |
+| --- | --- | --- | --- | --- |
+| 0° | 90,90,90 | 90,90,90 | 90,90,90 | 90,90,206 |
+| 70° | 48,48,48 | 48,48,48 | 48,48,48 | 48,48,125 |
+
+Aim a 10 × 30 mm orthographic field at each centre from 1 m.
+Rotate the view and distant light together around Y from +Z.
+Use intensity 10,000, angular diameter 0.53°, camera light off
+and 128 × 384 output. Values are encoded RGB bytes. A simulated
+inspection relying on fibre sheen alone would lose the colour cue
+in these views. Base dye remained distinguishable. Treat this as
+a material translation limitation pending evidence of extension
+support. No issue filed.
+
+- GLB SHA-256 `70668df2e955cf9a1c5e4cd115926e26bcfbb91481b91200d92f0cf2b152fc47` (zero validator errors and warnings)
+- USDZ SHA-256 `beda3a10650144e820cfba438712b1b228174be11401fbf71148d01f338d243c` (usdchecker passed)
