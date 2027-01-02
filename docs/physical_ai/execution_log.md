@@ -27219,3 +27219,9 @@ No new report or conversion was needed.
 returned tag 17 in all three frames. Subpixel refinement reduced the
 absolute stereo depth error from 1.961 to 0.263 mm in this scene.
 No conversion rerun or issue submission was needed.
+
+### 2027-01-02 — Blended conveyor gate
+
+The [WEB USDZ](web-report-index.md#two-joint-conveyor-lip) preserved
+the two-joint pose. The gate and baked reference both closed on a
+24 mm gauge at 25 mm of travel. No issue filed.

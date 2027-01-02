@@ -9387,3 +9387,32 @@ within 0.080 px per coordinate of the stereo midpoints. Integer corners
 gave zero vertical mismatch yet overestimated depth by 1.961 mm.
 The same USDZ produced all three estimates. This isolates sensitivity
 to corner localization and does not measure physical camera accuracy.
+
+### Two-joint conveyor lip
+
+On January 2 KST, WEB Converter → Greneta → USDZ (Run Free) displayed
+the static pose notice for `diverter-flex-001.glb`. The GLB passed
+glTF Validator with zero errors and warnings. The USDZ passed usdchecker.
+
+Start with the [single-joint gate](../../scripts/web_diverter.py).
+Add a stationary parent joint with identity inverse bind. Store joint
+indices (slider, parent) and normalized unsigned byte weights (85, 170)
+at Z = −65 mm and (170, 85) at Z = −15 mm. The slider's net 12 mm
+translation gives 4 and 8 mm of X displacement. Bake those displacements
+into the comparison gate 80 mm farther along Z. No clip is required.
+
+Three.js GLTFLoader with updateMatrixWorld(true) and getVertexPosition
+placed the moving edge at X = 9 and 13 mm. OpenUSD returned the same
+endpoints in both lanes, with rail faces at X = 35 mm. The opening
+therefore narrows from 26 to 22 mm. A 24 mm wide gauge travelling along
++Z against the rail reaches zero clearance 25 mm from entry in both
+lanes, within 0.00001 mm. A rigid assignment to either joint would
+instead leave a constant 30 or 18 mm opening. This checks the exported
+pose only.
+
+SHA-256 in GLB and USDZ order follows.
+
+```text
+4d392e137cba7489b6052cff864e894e5edac52fc8276a0b060625d05c34f395
+3173292940aafbae9981c4272b417d6194ca0ffbe8e4fbb2580e9479f4a1098e
+```
