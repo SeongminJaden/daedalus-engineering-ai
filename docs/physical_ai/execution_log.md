@@ -27263,3 +27263,10 @@ within 0.36 ppm at uniform density. No new service run or issue filed.
 A [symmetric camera and light sweep](web-report-index.md#angle-dependence-of-the-specular-correction)
 showed that the frontal IOR correction loses contrast at both 60° views.
 This offline result qualifies the existing report. No duplicate filed.
+
+### 2027-01-02 — Metering bank inspection planes
+
+The [WEB STL](web-report-index.md#metering-bank-stl-inspection-planes)
+preserved both instance overrides and the inherited centre position.
+Independent sections confirmed the expected two, one and zero rod
+crossings. No issue filed.

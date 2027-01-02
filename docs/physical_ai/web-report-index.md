@@ -9571,3 +9571,25 @@ gave identical means in both passes at every angle.
 These ratios include diffuse light and interpolated normals. They are
 renderer measurements, not pure Fresnel coefficients. No GLB reference
 render was used to estimate an angular error.
+
+## Metering bank STL inspection planes
+
+On January 2 KST, WEB Converter (Greneta, Run Free, STL) exported the
+[three shared plunger instances](#metering-bank-node-weights). The
+76,884-byte binary STL contained six closed bodies of 256 triangles
+each. The outer rod centres were 60 file units apart, corresponding
+to 60 mm in the source. Source Z maps to negative STL Y.
+
+Within 10 mm of each nominal X centre, the maximum extension read
+directly from the binary vertices was 19.000000, 24.999998 and
+31.000000 mm from left to right. These values matched the float32
+[GLB accessor calculation](../../scripts/web_metering_bank.py).
+
+As an independent check, intersect the Trimesh import with Y = −22,
+−28 and −32 mm. The first plane cut the centre and right rods, the
+second cut only the right rod and the last missed all three. Every
+intersected rod spanned 8 mm along X. Applying the centre weight to
+all instances would instead yield three, zero and zero crossings.
+This tests the exported pose only.
+
+STL SHA-256 `5ca5cd364cf9240576b3b093a6dd24e7a1b8889765aed680d91273de87640b2a`.
