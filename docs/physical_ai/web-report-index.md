@@ -10103,3 +10103,29 @@ below 0.000008 mm. Locally reversing alternate triangles produced
 control tests sensitivity to strip parity independently of the bounds.
 
 USDZ SHA-256 `48b142642775c9bfeed2ba51a49c825fa08e0fe4ec46a80ed4e73c4407a75748`.
+
+## Two-light inspection of brushed metal
+
+For the [archived brushed panels](#brushed-metal-direction-in-usdz),
+rotate the distant light by −20° about X instead of +20° about Y. This
+changes the illumination azimuth by 90° at fixed incidence. In Storm,
+both brushed panels and the smooth control measured 24.4878 linear blue
+under each light. The matte control measured 0.8599 under each. Thus the
+two exposures distinguish roughness but give no cue to the brush axis.
+
+For an independent source prediction, use the Three.js r187 anisotropic
+GGX distribution and correlated Smith visibility at normal view. With
+θ = 20°, let a be the slope parameter along the light azimuth and b the
+orthogonal parameter. The direct specular response is proportional to
+
+```
+1 / (a b ((sin(θ/2)/a)² + cos²(θ/2))²
+     (cos θ + sqrt((a sin θ)² + cos² θ)))
+```
+
+Fresnel and incident irradiance cancel in the ratio for these identical
+metals. Swapping (a,b) = (0.6724,0.09) gives an along-to-across ratio
+of 20.20 under the first light and its reciprocal under the second.
+This ideal directional calculation excludes environment lighting and
+finite light diameter. It is a source-model prediction, not a camera
+measurement or evidence of a new export failure.

@@ -27407,3 +27407,10 @@ channel-selection issue emerged. This was an offline review.
 The [WEB USDZ result](web-report-index.md#spiral-feed-track-orientation-in-usdz)
 preserved the orientation of all 4,096 contact triangles. The strip and
 list agreed with the source and the earlier STL check. No issue was filed.
+
+### 2027-01-02 — Two-light inspection of brushed metal
+
+A [second illumination azimuth](web-report-index.md#two-light-inspection-of-brushed-metal)
+confirmed the archived WEB USDZ could distinguish the roughness controls
+but gave no brush-direction contrast. The material support question remains
+open. No repeat conversion or report.
