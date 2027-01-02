@@ -7679,6 +7679,28 @@ This checks placement as well as scale under the source metre convention.
 
 OBJ ZIP SHA-256 `3ba1e03886bf6004174e6a53b78f306cf555150ba677feeed66c288f079a2071`.
 
+### Tilted insertion through the rail gauge
+
+On January 3 KST, Greneta WEB Converter exported the same validated
+rail GLB to STL via Run Free. Four closed solids remained. Map STL
+coordinates to (X, Z, −Y) in millimetres. Hold the gauge axis at
+X = 125 mm at mid-depth and tilt it toward +X about Y. For each row,
+minimize |(X − 125) cos θ − Z sin θ| over the block vertices and
+subtract the 10 mm half-width. Each block stays on one side of the
+axis, so this gives the minimum normal clearance over the 60 mm depth.
+
+| Tilt | Packed GLB (µm) | Float GLB (µm) | Both STL rows (µm) |
+| --- | ---: | ---: | ---: |
+| 0° | 25.000 | 24.995 | 24.994 |
+| 0.04° | 4.054 | 4.048 | 4.048 |
+| 0.05° | −1.184 | −1.189 | −1.190 |
+
+The nominal corner calculation, 10.025 cos θ − 30 sin θ − 10 mm,
+agreed with the packed row. Both encodings preserved the transition
+from clearance to interference. No issue filed.
+
+STL SHA-256 `24a074ee82fa8fa90aad006517f8ebf9cd7a0d3e628a6f41d37523d73f0c8bad`.
+
 ### Repeated fuse modules
 
 On January 1 KST, WEB Converter (Greneta, USDZ, Run Free) processed

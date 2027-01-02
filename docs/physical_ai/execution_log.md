@@ -27792,3 +27792,9 @@ emitted warnings without identifying an affected attribute.
 [Six local Storm renders](web-report-index.md#phase-ring-renderer-warnings)
 isolated the four warnings to unused array tails. Trimming them cleared
 the warnings without changing any pixels. No new conversion.
+
+### 2027-01-03 — Rail insertion angle
+
+The [WEB STL rail gauge](web-report-index.md#tilted-insertion-through-the-rail-gauge)
+cleared at 0.04° and interfered at 0.05° in both rows. Direct GLB
+decoding gave the same decisions. No report filed.
