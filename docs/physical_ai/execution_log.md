@@ -27420,3 +27420,9 @@ open. No repeat conversion or report.
 The [WEB STL delivery](web-report-index.md#machining-bed-interference-volume-in-stl)
 preserved the high spot in both position encodings. Both yielded
 0.314648 mm³ of overlap above the 0.100 mm plane. No issue was filed.
+
+### 2027-01-02 — Die bore identity in OBJ
+
+The [WEB OBJ export](web-report-index.md#die-bore-identity-in-obj)
+used unique station labels. Both rows retained the source gauge decisions
+when identified by position alone. No issue was filed.

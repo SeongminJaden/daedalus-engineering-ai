@@ -10149,3 +10149,22 @@ by less than 0.0001 mm². This measures geometric overlap with an ideal
 rigid plane, without modelling pressure or deformation.
 
 STL SHA-256 `c622bd38c72b6d66a591105f90e874909008bb568a550c0442e0ae98c24409fa`.
+
+## Die bore identity in OBJ
+
+On January 2, GRENETA WEB Converter (Run Free, OBJ) exported the
+[four-die GLB](#die-bore-identity-in-usdz) with object labels station_0
+through station_3. These match the unique node names. The source mesh
+names die-1 and die1 therefore do not compete for an OBJ label.
+
+After welding coincident positions and splitting by face connectivity,
+each file yielded four watertight components of 1,024 triangles each,
+all with Euler characteristic zero. Identify each die by its bounding-box
+centre rounded to millimetres. For a centred 10 mm diameter gauge, the
+[128-edge bore calculation](../../scripts/web_die_pair.py) gave −1.0012 mm
+radial clearance at X = 0 and +0.9982 mm at X = 40 mm in both rows.
+The nearest section endpoint at Z = 0 independently reproduced both
+values on the GLB and OBJ. The test rules out bore substitution in this
+fixture. It does not test repeated node names.
+
+OBJ ZIP SHA-256 `32b0aa5412e6ea4688152cba802da559f1d2fede00a266f334ce13e0153506d3`.
