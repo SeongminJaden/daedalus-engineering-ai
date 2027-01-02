@@ -9172,6 +9172,20 @@ from the repository with NumPy, Trimesh, Pillow and usdrecord installed.
 The manual Converter report appeared as New with the synthetic GLB
 and replay link. It requests per-primitive rebaking or a warning.
 
+For an independent replay, run `python -m scripts.web_pad_handedness`
+without arguments to build `artifacts/beta/pad-hand-001/pad-hand-001.glb`.
+Check the source digest above. After a relevant converter change, save
+the new USDZ separately, confirm the three pads still occupy the sampled
+locations and record its SHA-256. Run the following with that digest.
+
+```sh
+python -m scripts.web_pad_handedness new.usdz new-frames --candidate-sha256 "$DIGEST"
+```
+
+The default command accepts only the original delivery. A candidate
+digest identifies a different file and does not certify a correction.
+Compare the two pad responses against the control in both views.
+
 ### Workcell USDZ connectivity and coordinate drift
 
 A local replay of the [high-detail USDZ](#high-detail-workcell-usdz)

@@ -27355,3 +27355,11 @@ override changed eight. No converter issue or new upload.
 The [direct USDZ export](web-report-index.md#keyed-drive-hub-in-direct-usdz)
 preserved bidirectional interference at 0.60° and 0.70°. The asymmetry
 in archived job 339 did not recur on this route. No repeat optimizer run.
+
+### 2027-01-02 — Gripper replay for subsequent exports
+
+The [pad verifier](web-report-index.md#authored-bitangent-direction-on-gripper-pads)
+now accepts an explicitly recorded candidate digest. A local ZIP comment
+change left every member unchanged. The default check rejected that
+copy, while its own digest reproduced both original Storm measurements.
+No new WEB delivery or fix was inferred.

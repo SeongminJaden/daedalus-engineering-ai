@@ -34,13 +34,18 @@ def build():
     return encode(doc, data)
 
 
-def replay(archive, out):
-    """Measure paired Storm views of the archived WEB delivery."""
+ARCHIVE_SHA256 = '06227e82bf468c307daf98f7165f4bc8182c3c432079442fca25839047e23b5e'
+
+
+def replay(archive, out, expected=ARCHIVE_SHA256):
+    """Measure paired Storm views of one digest-pinned WEB delivery."""
     import hashlib
     import subprocess
 
-    if hashlib.sha256(archive.read_bytes()).hexdigest() != '06227e82bf468c307daf98f7165f4bc8182c3c432079442fca25839047e23b5e':
-        raise ValueError('Review bindings for a different delivery')
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if digest != expected:
+        raise ValueError('Delivery digest mismatch. Review the archive before rendering.')
+    print('Original' if digest == ARCHIVE_SHA256 else 'Candidate', digest)
     out.mkdir(exist_ok=False)
     for angle in (60, -60):
         layer = out / f'camera{angle}.usda'
@@ -98,6 +103,16 @@ def source_slopes(raw):
 
 
 if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archive', type=Path, nargs='?')
+    parser.add_argument('out', type=Path, nargs='?')
+    parser.add_argument('--candidate-sha256', help='Reviewed digest of a new export')
+    args = parser.parse_args()
+    if bool(args.archive) != bool(args.out) or (args.candidate_sha256 and not args.archive):
+        parser.error('Rendering requires both an archive and a new output directory')
+
     path = Path('artifacts/beta/pad-hand-001/pad-hand-001.glb')
     path.parent.mkdir(parents=True, exist_ok=True)
     raw = build()
@@ -105,6 +120,5 @@ if __name__ == '__main__':
         path.write_bytes(raw)
     assert path.read_bytes() == raw
     print(source_slopes(raw))
-    import sys
-    if len(sys.argv) == 3:
-        replay(Path(sys.argv[1]), Path(sys.argv[2]))
+    if args.archive:
+        replay(args.archive, args.out, args.candidate_sha256 or ARCHIVE_SHA256)
