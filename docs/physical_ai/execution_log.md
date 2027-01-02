@@ -27528,3 +27528,9 @@ A [simulated line scan](web-report-index.md#sleeve-highlight-sensitivity-to-axia
 tested the archived sleeve at 1 and 2 mm sampling intervals. The largest
 step remained at least three codes for every delivery alignment and one
 code for the source. No additional conversion or issue submission.
+
+### 2027-01-02 — Locating plate in USDZ
+
+The [WEB USDZ plate](web-report-index.md#filleted-plate-in-usdz) retained
+both bore profiles and all four fillets within the 1 µm midplane limit.
+The coarse chord control exceeded the limit. No issue filed.

@@ -6436,6 +6436,20 @@ Both profiles remained within the 1 µm screening threshold. The
 submicrometre deviations were already present in the tessellation.
 This comparison covers the central section only. No issue filed.
 
+### Filleted plate in USDZ
+
+On January 2 the WEB Converter (Greneta, Run Free) returned a 178,584-byte
+USDZ with SHA-256
+`e376641004f742f9503ed4e8adbee6d6113c721d7e993ee3b60fab6dd2d96db1`.
+The archive passed usdchecker. OpenUSD resolved one mesh with subdivision
+disabled and one metre per stage unit. After applying its world transform,
+the closed mesh had 3,044 triangles and Euler characteristic −2.
+
+Using the same fixed midplane and nominal centres as above, both bores
+had a worst radial error of 0.3149 µm and all four corners reached
+0.4708 µm. All six profiles passed the 1 µm screen. The coarse chord
+control failed at 204.45 µm. These errors are relative to CAD geometry.
+
 ## Guarded indexer in USDZ
 
 On December 31, WEB Converter (Greneta, Run Free) warned that USDZ
