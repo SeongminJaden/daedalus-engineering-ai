@@ -27282,3 +27282,9 @@ sublayers recovered all 155 bindings. The check used archived deliveries.
 A bare reference lost AprilTag 17 in the [oblique image](web-report-index.md#marker-detection-after-placement).
 A local wrapper restored all 147 bindings and reproduced the direct
 grayscale frame pixel for pixel. The original report remains New.
+
+### 2027-01-02 — Elbow weld clearance
+
+The [external gauge check](web-report-index.md#external-gauge-clearance-at-the-elbow-welds)
+found the same interference in the source and WEB USDZ. Mid-facet
+sections alone missed the weld peaks in both. No converter issue filed.

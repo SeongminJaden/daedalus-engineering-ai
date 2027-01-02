@@ -9659,3 +9659,28 @@ relationship in the wrapper. Referencing this wrapper under /Cell
 resolved 147 bindings to two distinct materials. This local workaround
 leaves the download intact and assumes one direct target per binding.
 It has not been tested on material collections or animated scenes.
+
+## External gauge clearance at the elbow welds
+
+A split ring with a 50.38 mm bore would interfere with both welds by
+about 10 µm radially. Sampling only halfway between facet vertices
+would instead predict about 3.49 µm of clearance. Both the original
+[elbow](../../scripts/web_process_elbow.py) and the [WEB USDZ](#process-elbow-usdz)
+show this sampling error.
+
+| Weld | Source maximum radius (mm) | USDZ maximum radius (mm) |
+| --- | ---: | ---: |
+| Inlet | 25.200001 | 25.200001 |
+| Outlet | 25.200003 | 25.200005 |
+
+Apply the world transforms. Measure distance to the inlet X axis and
+the outlet line parallel to Y through (75, 0, 0) mm. The maximum over
+the vertices bounds each entire triangle because distance to a line
+is convex. Both axial footprints measured 2.400 mm to three decimals.
+
+As a control, intersect the weld meshes with axial planes at azimuths
+(k + 0.5) × 360° / 96 for k = 0 through 95. Opposite directions share
+a plane. The section maxima ranged from 25.186503 to 25.186510 mm,
+consistent with the polygon apothem 25.2 cos(π / 96) mm. A 50.42 mm
+bore clears every vertex. This calculation assumes concentric placement
+around each bead in isolation. It excludes flange access and weld strength.
