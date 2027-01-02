@@ -27325,3 +27325,9 @@ of the delivered projected area. This used archived files only.
 The [archived WEB workcell](web-report-index.md#full-depth-clearance-in-the-high-detail-usdz)
 retained all seven cable gaps and 612 pin fit decisions. The greatest
 paired clearance change was 0.0656 µm. No resubmission or new issue.
+
+### 2027-01-02 — Coupon conveyor STL
+
+The [WEB STL](web-report-index.md#coupon-inspection-stroke-in-stl)
+preserved roller contact at 3 mm of travel. A centre ray alone
+overestimated clearance by 0.263 mm at both stations. No issue filed.

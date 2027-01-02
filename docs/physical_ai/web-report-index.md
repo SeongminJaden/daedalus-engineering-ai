@@ -9817,3 +9817,27 @@ The [full-length cable check](#full-cable-separation-in-the-high-detail-obj)
 gave six gaps of 2.99999863 mm and one of 3.00000235 mm. For every
 pair, 129 vertices on the upper cable reached the opposing Z-plane
 separation within 10⁻⁹ mm by nearest-neighbour distance.
+
+## Coupon inspection stroke in STL
+
+On January 2 KST, WEB Converter (Greneta, Run Free, STL) returned
+500,218 triangles for the [coupon conveyor](#gauge-travel-above-the-conveyor).
+Map STL coordinates to (x, z, −y) in millimetres. The [9.8 mm gauge
+check](../../scripts/web_coupon_sort.py) measured positive radial gaps
+of 0.093969 and 0.093962 mm through the two coupons.
+
+| Bore X/Z (mm) | Centre ray travel (mm) | Flat pin travel (mm) |
+| --- | ---: | ---: |
+| 302, −184 | 3.263318 | 3.000000 |
+| 798, −216 | 3.263321 | 3.000000 |
+
+Section the roller surfaces at the two bore Z coordinates. Interpolate
+the upper profile at each bore X and compare with the highest point
+inside the 4.9 mm radius. Independent barycentric solves on the STL
+triangles gave the same heights at the bore axes and roller crowns.
+At both stations a 3.1 mm stroke from Y = 803 mm would hit the roller
+despite clearing the bore. A 2.9 mm stroke clears both. These decisions
+match the GLB and OBJ without using part labels.
+
+- GLB SHA-256 `645cdfbab6d99e34d9d08ceaf85fd40dfae42ab99fd781d2a1bb75f044378fd8`
+- STL SHA-256 `14a6094b49c1d1cd9dab0ea9844b59d8daafdd52e8dc850e50de825e087bde43`
