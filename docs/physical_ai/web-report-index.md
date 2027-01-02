@@ -22,6 +22,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Closed weld paths](#closed-weld-paths-in-obj) | The loop is missing, the strip covers 200 mm and the indexed pairs cover 120 mm. | On a fresh OBJ require [exactly one traversal of each side](#retesting-subdivided-weld-paths) in all three encodings, allowing subdivisions and reversed segments. Check for open endpoints in the reader. |
 | [Workcell USDZ reference](#material-scope-when-referencing-a-workcell) | Direct open resolves all 147 visual bindings. A default-prim reference resolves none and loses [AprilTag 17](#marker-detection-after-placement). | Reference the untouched package under /Cell. Require 147 bound meshes and the same ordered marker corners as direct open. Confirm 8/8 bindings on the conveyor control. |
 | [Pad tangent sign](#authored-bitangent-direction-on-gripper-pads) | Two pads with opposite bitangent signs give identical shading. | Under both camera lights require Middle to match Control and Left to respond in the opposite direction. Keep the original normal maps and material bindings for the test. |
 | [Zero cutoff guard](#zero-cutoff-guard-colour) | A fully visible band turns grey when the source texel has zero alpha | On a fresh export require four orange lower bands and two blue then two orange upper bands without overrides. |
@@ -10290,6 +10291,16 @@ segments fail. This tests coverage independently of traversal direction.
 The archived OBJ still fails with zero, four and two complete sides
 respectively. The local correction passes, as does a reversed split
 side in the [regression tests](../../tests/test_web_seam_loop.py).
+
+As an independent reader check, load the archived OBJ with Three.js
+r187 OBJLoader. For each LineSegments object, pair consecutive position
+entries and count incident segments at identical XYZ coordinates.
+The strip yielded four degree-two corners. The indexed pairs yielded
+four degree-one endpoints, consistent with two disconnected 60 mm
+runs. There was no loop object with line geometry. After the local
+correction above, each path had four degree-two corners and measured
+200 mm within 0.00002 mm. This checks connectivity alongside coverage.
+It does not establish a traversal order for a robot controller.
 
 ## Scaled fixture bore in STL
 

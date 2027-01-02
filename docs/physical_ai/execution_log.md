@@ -27554,3 +27554,9 @@ The [source control](app-field-study.md#full-depth-pin-comparison)
 distinguished the section height from the pin pivot. At 0.058° the
 choice reversed 144 clearance signs without changing the mesh.
 Desktop verification remains pending. No additional WEB conversion.
+
+### 2027-01-02 — Independent weld path readback
+
+Three.js confirmed four open endpoints on the archived indexed pairs.
+The [corrected local paths](web-report-index.md#retesting-subdivided-weld-paths)
+had none. The original report remains New. No repeat submission.
