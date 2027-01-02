@@ -27509,3 +27509,9 @@ changed 2,837 pixels per board. No report was filed.
 The [WEB pallet return](web-report-index.md#stacked-carton-separation-in-stl)
 retained all 18 cartons. Local vertex welding connected the touching
 layers into six stacks. No converter defect was established.
+
+### 2027-01-02 — Heat sink inspection area
+
+An [offline Storm comparison](web-report-index.md#heat-sink-inspection-area-in-storm)
+isolated 192,000 excess positive pixels in the scaled bank. Applying the
+source colour factor restored the control mask. No repeat submission.

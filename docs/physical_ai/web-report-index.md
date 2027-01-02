@@ -10427,3 +10427,25 @@ when matched against the source. The source is required for this
 identity check because STL lacks the original scene hierarchy.
 
 STL SHA-256 `21b631beafe9e62ad4b53e83f0b0ad2bcd510082f2f2a3dc89aebef846c892cb`.
+
+### Heat sink inspection area in Storm
+
+The [archived heat sinks](#thermal-fins-001) allow a direct check of
+the proposed colour correction. In a local OpenUSD session layer, place
+an orthographic camera at (0, 0, 1) m facing −Z. Use apertures 2 and
+0.8, clipping distances 0.01 and 10 m, the default Storm camera light
+and 2000 × 800 sRGB output. Split the image at column 1000. At 10 px/mm,
+each fin projects to 80 × 600 pixels.
+
+| Pixels with red above green | Scaled bank | Baked control |
+| --- | ---: | ---: |
+| Archived export | 288,000 | 96,000 |
+| After local correction | 96,000 | 96,000 |
+
+Multiply only the scaled mesh's displayColor values by the original
+linear RGB factor (0.5, 1, 0.25) before rendering again. The projected
+positive area fell from 2,880 to 960 mm². The control frame half remained
+byte-identical. The corrected masks agreed at every corresponding pixel,
+although individual RGB channels differed by up to eight code values
+between banks. This isolates a false-colour classification effect in the
+archived export. It establishes neither a service fix nor a temperature.
