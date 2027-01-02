@@ -22,6 +22,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Fixture shim](#sparse-interleaved-fixture-positions) | Sparse positions produce a 1 m spike. | Require both strips to peak at 0.08 mm with 18 intact triangles each. |
 | [OBJ carousel](#dielectric-carousel-in-obj) | Three different refractive indices yield identical MTL properties. | Inspect Ni per binding. Track a warning separately from retained indices. |
 | [Closed weld paths](#closed-weld-paths-in-obj) | The loop is missing, the strip covers 200 mm and the indexed pairs cover 120 mm. | On a fresh OBJ require [exactly one traversal of each side](#retesting-subdivided-weld-paths) in all three encodings, allowing subdivisions and reversed segments. Check for open endpoints in the reader. |
 | [Workcell USDZ reference](#material-scope-when-referencing-a-workcell) | Direct open resolves all 147 visual bindings. A default-prim reference resolves none and loses [AprilTag 17](#marker-detection-after-placement). | Reference the untouched package under /Cell. Require 147 bound meshes and the same ordered marker corners as direct open. Confirm 8/8 bindings on the conveyor control. |
@@ -10711,3 +10712,34 @@ pin radius. Both datums gave the same signed radial margins.
 The nominal 96-sided opening has apothem 6 cos(π/96) = 5.996788 mm.
 The larger gauge already interferes in the source. These section
 measurements exclude sheet deformation and manufacturing tolerances.
+
+## Sparse interleaved fixture positions
+
+On January 2 WEB Converter (Greneta, Run Free, OBJ) processed a
+[synthetic fixture](../../scripts/web_contact_strip.py) with two
+90 × 20 mm contact strips. Both use 24-byte records with XYZ normals
+at offset zero and positions at offset 12. The sparse strip replaces
+positions 24–27 to raise one pad by 80 µm. The dense strip stores
+the same final positions directly, translated 30 mm along Y. Khronos
+validation returned zero errors and warnings.
+
+| Strip | Peak Z (mm) | Triangles with repeated corners | Ordered corners displaced over 1 µm |
+| --- | ---: | ---: | ---: |
+| Sparse | 1000 | 16/18 | 48/54 |
+| Dense | 0.08 | 0/18 | 0/54 |
+
+Run the [verifier](../../scripts/check_web_contact_strip.py) beside
+the GLB and ZIP. It reads the source stride and offsets, applies the
+four replacements and compares referenced OBJ positions. The sparse
+strip begins with (0, 0, 1), the normal vector. Its peak crosses a
+0.10 mm clearance plane that both source strips clear by 0.02 mm.
+
+Three.js r187 OBJLoader confirmed both output peaks. Standalone
+GLTFLoader r187 already returned 72 positions for the sparse input
+and 36 for the dense control. This isolates a possible import problem
+without identifying the service implementation. The earlier
+[tightly packed sparse bed](#machining-bed-high-spot) passed.
+One report appeared as New with the GLB, ZIP and verifier attached.
+
+- GLB SHA-256 `10d21d1e435261604d6d3c9d4e173f8f86a4fa598be00ca66caf6b21271db465`
+- ZIP SHA-256 `a99756ffbc24e73cf216e00fa33bc5cb534402625deaddc14dbc80737f4d6437`

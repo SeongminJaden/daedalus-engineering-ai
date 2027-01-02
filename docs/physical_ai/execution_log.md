@@ -27617,3 +27617,9 @@ The nominal polygon independently confirmed the interference. No issue filed.
 The [Desktop archive comparison](app-field-study.md#drop-energy-across-body-representations)
 recovered the full conveyor mass within 0.24 mg from both reported drop
 energies. This was an offline accounting check. No new run or report.
+
+### 2027-01-02 — Sparse fixture positions
+
+The [paired fixture](web-report-index.md#sparse-interleaved-fixture-positions)
+isolated a WEB OBJ geometry error. The sparse strip reached 1 m and
+the dense control retained the 80 µm shim. One report appeared as New.
