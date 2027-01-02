@@ -3600,3 +3600,32 @@ Verify a timed [Pod stop](https://docs.runpod.io/pods/manage-pods)
 before the session. Allow time to export results and sign out of
 AeroPyle to release the license before the temporary disk is cleared.
 Check for billable volumes after stopping. See the [completed trial](#desktop-observations-on-30-december-2026) and the [pending workcell comparison](#next-desktop-comparison).
+
+### Local texture scale on the Desktop surface
+
+The [vertex registration check](#textured-surface) measured position
+error. A separate test of the archived grid measures how rapidly the
+texture coordinates change within each triangle.
+
+For each face form two row matrices A and B from the edges in XY
+metres and (u, 1 − v) respectively, using raw glTF texture coordinates.
+Solve AJ = B. The singular values of J give the principal texture
+scales relative to 2,048 texels/m. The last column sums projected XY
+area where either scale differs from unity by more than 1%.
+
+| Stage | Minimum | Maximum | Faces above threshold | Area (m²) |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 0.999983 | 1.000023 | 0 | 0 |
+| Uncompressed master | 0.978112 | 1.011766 | 3 | 0.00000550 |
+| Draco delivery | 0.654397 | 1.656265 | 1,441 | 0.03135517 |
+
+All three meshes covered one projected square metre. No triangle
+reversed or collapsed in UV. The product of the scales agreed with
+the absolute determinant ratio of B to A within 4 × 10⁻¹⁵.
+
+The largest delivered scale occurred near X = 1 m at a triangle with
+a minimum projected altitude of just 0.241 texel at nominal density.
+Only 0.0263% of projected area exceeded 10% scale deviation. The local
+extreme therefore gives little information about the visible error
+over the full surface. These thresholds describe the distribution
+and carry no product acceptance requirement.

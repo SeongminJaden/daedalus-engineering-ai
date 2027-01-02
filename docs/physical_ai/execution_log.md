@@ -27313,3 +27313,9 @@ interference at 2° in either direction. No new upload or report.
 The [WEB OBJ](web-report-index.md#solar-reflector-direction-in-obj)
 preserved the rotated tracker normals. The largest simulated reflected
 ray deviation was below 0.1 mm after one metre. No issue filed.
+
+### 2027-01-02 — Desktop texture scale
+
+The [surface comparison](app-field-study.md#local-texture-scale-on-the-desktop-surface)
+found no folded UV triangles. Scale deviation exceeded 1% over 3.14%
+of the delivered projected area. This used archived files only.
