@@ -10168,3 +10168,27 @@ values on the GLB and OBJ. The test rules out bore substitution in this
 fixture. It does not test repeated node names.
 
 OBJ ZIP SHA-256 `32b0aa5412e6ea4688152cba802da559f1d2fede00a266f334ce13e0153506d3`.
+
+## Independent marker edits in two workcells
+
+Reference the [local wrapper](#marker-detection-after-placement) twice
+under /CellA and /CellB. Translate B by 8 m along X. OpenUSD resolved
+147 of 147 bindings per cell. Each target belonged to that cell's own
+Materials subtree. Render both with the same relative oblique camera
+pose, adding 8 m to the camera X coordinate for B.
+
+In a session layer, override only the inputs:file attribute of
+`/CellA/Materials/Material_36/Texture_36_diffuse` with a uniform
+160 × 160 RGB PNG of value 128. Repeat the two Storm renders. Compare
+each 1920 × 1080 grayscale frame to its own pre-edit frame.
+
+| Placement | Original ID | After edit | Changed pixels |
+| --- | --- | --- | ---: |
+| A | 17 | None | 4,614 |
+| B | 17 | 17 | 0 |
+
+All three successful detections matched the four ordered corners of the
+single placement exactly. The local wrapper therefore allows one cell's
+registration target to change independently in this scene. The original
+WEB package remains unchanged. This is a workaround test, with no evidence
+of a service update.

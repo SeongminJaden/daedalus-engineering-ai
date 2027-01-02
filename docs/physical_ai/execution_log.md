@@ -27426,3 +27426,9 @@ preserved the high spot in both position encodings. Both yielded
 The [WEB OBJ export](web-report-index.md#die-bore-identity-in-obj)
 used unique station labels. Both rows retained the source gauge decisions
 when identified by position alone. No issue was filed.
+
+### 2027-01-02 — Independent marker edits in two workcells
+
+The [two-cell replay](web-report-index.md#independent-marker-edits-in-two-workcells)
+resolved all 294 visual bindings. Blanking the first marker left the second
+camera frame unchanged. The original reference-scope report remains open.
