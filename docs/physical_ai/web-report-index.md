@@ -10743,3 +10743,14 @@ One report appeared as New with the GLB, ZIP and verifier attached.
 
 - GLB SHA-256 `10d21d1e435261604d6d3c9d4e173f8f86a4fa598be00ca66caf6b21271db465`
 - ZIP SHA-256 `a99756ffbc24e73cf216e00fa33bc5cb534402625deaddc14dbc80737f4d6437`
+
+### Contact strip retest controls
+
+The attached verifier printed the displacement counts. The repository
+version now exits 1 if any corresponding corner moves more than 1 µm.
+The archived ZIP fails on the sparse strip alone. In the
+[local regression](../../tests/test_web_contact_strip.py), flattening
+only the raised sparse pad preserves all indices and triangle counts
+but displaces six face corners. The intact pair passes. This comparison
+assumes unchanged triangle order. Inspect reordered geometry separately
+before attributing a mismatch to a changed surface.

@@ -27623,3 +27623,9 @@ energies. This was an offline accounting check. No new run or report.
 The [paired fixture](web-report-index.md#sparse-interleaved-fixture-positions)
 isolated a WEB OBJ geometry error. The sparse strip reached 1 m and
 the dense control retained the 80 µm shim. One report appeared as New.
+
+### 2027-01-02 — Contact strip retest controls
+
+The [updated verifier](web-report-index.md#contact-strip-retest-controls)
+rejects the archived spike and a local flattened shim. The intact
+control passes. No repeat conversion or report.
