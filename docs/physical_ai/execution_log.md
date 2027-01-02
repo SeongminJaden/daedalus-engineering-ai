@@ -27666,3 +27666,9 @@ reading without changing the histogram. No issue filed.
 The [midpoint bore area](web-report-index.md#bore-area-at-the-elbow-midpoint)
 changed by less than 0.00016 mm² in the archived WEB USDZ. Both local
 stretch controls remained passable to the gauge. No new report.
+
+### 2027-01-02 — Inspection indicator
+
+The [WEB USDZ export](web-report-index.md#inspection-strip-default-material)
+kept the default green inspection state and the fixed red reference.
+No issue filed. Revisit if the converter adds variant selection.

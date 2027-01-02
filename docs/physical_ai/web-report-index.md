@@ -10868,3 +10868,21 @@ The regular 96-sided reference gives 48 × 20² × sin(π/48) =
 including the stretched controls. The minimum centre-to-edge distance
 exceeded 19.989 mm throughout. The area measurement distinguishes
 ovalization that the single gauge misses. No flow model was used.
+
+## Inspection strip default material
+
+On January 2, Greneta WEB Converter exported the synthetic
+`variant-strip-001.glb` to USDZ via Run Free. The options showed no
+variant selector. Three 20 × 40 mm panels share one position accessor.
+Only the centre panel maps the named `KHR_materials_variants` option
+`Reject` to red. Its default is green, despite red being material 0.
+
+Three.js read green, green, red at x = −30, 0, 30 mm. In the downloaded
+stage, `GreenRef` and `Indicator` both bound Material_35 with diffuse RGB
+(0, 1, 0). The fixed `RedRef` bound Material_36 with (1, 0, 0).
+Both source validation and usdchecker passed. This checks the static
+inspection state only. Stop here unless a variant selector becomes
+available, then select Reject and check that only the centre changes.
+
+- GLB SHA-256 `4ab6fdccd27dab6b9c5759e60c62fd1b8e881aef566b3d9ec157803ce8400b92`
+- USDZ SHA-256 `ac8851c3f9d91614612f6bef3aca02de743a2688366614e4cd5b279500941b6e`
