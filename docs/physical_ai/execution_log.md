@@ -27376,3 +27376,9 @@ one crossed 28 mm and none crossed 32 mm. No issue was filed.
 and the source agreed on all 12 blade pairs at three angles. This offline
 check separates the previously reported OBJ selection ambiguity from
 geometric interference. No new conversion or report.
+
+### 2027-01-02 — Sorter routing through OBJ face indices
+
+Both [WEB OBJ labels](web-report-index.md#sorter-routing-through-obj-face-indices)
+decoded to the source word D328 using the delivered face and material
+bindings. The packed UVs agreed with the float control. No issue was filed.

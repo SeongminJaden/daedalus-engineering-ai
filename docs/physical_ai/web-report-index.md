@@ -10000,3 +10000,20 @@ The outer corner gives an independent check in millimetres,
 `0.50 − 7 sin θ − 0.40 cos θ` for these positive angles. The sign change
 comes from the assumed insertion angle. Neither export changed the fit
 decision. The socket is hypothetical and the calculation excludes compliance.
+
+## Sorter routing through OBJ face indices
+
+On January 2, GRENETA WEB Converter (Run Free, OBJ) processed the
+[validated sorter GLB](#sorter-lane-label-storage). The ZIP passed its CRC
+check. Both materials referenced the same 256 × 64 PNG.
+
+For each panel, sample X from −75 to +75 mm in 10 mm steps at its centre
+line (Y = +40 mm for packed, −40 mm for control). Find the containing
+triangle using OBJ position indices. Apply its barycentric weights to
+the face's texture indices and sample the material's map_Kd at
+`floor(256u), floor(64(1−v))`. Read red above 127 as one, MSB first.
+Each panel returned D328 across all 16 cells. Reversing the scan gave
+14CB on both panels. This rules out a horizontal reversal at the tested
+positions. The pattern is constant along V, so it cannot detect a vertical flip.
+
+OBJ ZIP SHA-256 `011e5ca45128122bd6097df27aa55106935ed3471abbcd452870eb34c3a4e0c7`.
