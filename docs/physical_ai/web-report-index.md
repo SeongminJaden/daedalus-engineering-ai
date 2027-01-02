@@ -11391,3 +11391,28 @@ support. No issue filed.
 
 - GLB SHA-256 `70668df2e955cf9a1c5e4cd115926e26bcfbb91481b91200d92f0cf2b152fc47` (zero validator errors and warnings)
 - USDZ SHA-256 `beda3a10650144e820cfba438712b1b228174be11401fbf71148d01f338d243c` (usdchecker passed)
+
+## Cable clearance above the bench
+
+For [workcell 002](complex-workcell-002.glb), all eight jackets
+retain two low points above the bench in the archived WEB STL and
+USDZ. The [generator](../../scripts/prepare_complex_workcell.py)
+sets the centre height to 758 + 9 cos(4πX/1150) mm. At each extremum
+the jacket radius subtracts 3 mm and the bench top subtracts 740 mm.
+
+| Vertical gap (mm) | GLB | WEB USDZ | WEB STL |
+| --- | ---: | ---: | ---: |
+| 16 minima at X = 287.5 and 862.5 mm | 5.999982 | 5.999982 | 6.000000 |
+| 24 crest samples at X = 0, 575 and 1150 mm | 23.999989 | 23.999989 | 24.000000 |
+
+Use world coordinates in Y-up millimetres, mapping STL to (X, Z, −Y).
+Recover the bench plane from its four upper corners. For jacket i
+from 0 to 7, select vertices within 3.01 mm of Z = 103 − 9i mm
+and 741 < Y < 780 mm. Minimise Y separately in each half span.
+Every minimum lay within 0.0001 mm of its nominal X. The crest
+samples use vertices within 0.001 mm of the three specified X values.
+
+For a future Desktop export, section the returned surface if the
+tessellation changes. A flat route at the mean height would retain
+lateral spacing but give 15 mm everywhere. The measured gaps describe
+static geometry only. No cable mechanics were simulated.

@@ -27814,3 +27814,9 @@ No new conversion or issue report.
 In the [WEB USDZ textile check](web-report-index.md#textile-sheen-in-usdz),
 red and blue sheen matched the plain sample at both viewing angles.
 The base dye control retained its blue contrast. No repeat planned.
+
+### 2027-01-03 — Cable sag before Desktop comparison
+
+The [archived WEB workcell exports](web-report-index.md#cable-clearance-above-the-bench)
+retained 6 mm clearance at both low points of each cable and 24 mm at
+the crests to within 0.00002 mm. Desktop comparison remains pending.
