@@ -27270,3 +27270,9 @@ The [WEB STL](web-report-index.md#metering-bank-stl-inspection-planes)
 preserved both instance overrides and the inherited centre position.
 Independent sections confirmed the expected two, one and zero rod
 crossings. No issue filed.
+
+### 2027-01-02 — Referenced WEB assemblies
+
+OpenUSD resolved [no visual bindings](web-report-index.md#material-scope-when-referencing-a-workcell)
+on either referenced assembly. Opening the same packages directly or as
+sublayers recovered all 155 bindings. The check used archived deliveries.

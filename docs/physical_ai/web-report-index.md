@@ -9593,3 +9593,39 @@ all instances would instead yield three, zero and zero crossings.
 This tests the exported pose only.
 
 STL SHA-256 `5ca5cd364cf9240576b3b093a6dd24e7a1b8889765aed680d91273de87640b2a`.
+
+## Material scope when referencing a workcell
+
+On January 2 KST, we placed the [WEB workcell USDZ](#high-detail-workcell-usdz)
+into an empty OpenUSD 26.11 stage with a reference to its default prim.
+Every mesh remained available, but the reference excluded both materials.
+The [eight-roller conveyor](#conveyor-web-usdz-sections) reproduced the
+same behaviour with a single material.
+
+| Resolved visual bindings | Direct open | Reference under /Cell | Whole package as sublayer |
+| --- | ---: | ---: | ---: |
+| Workcell | 147/147 | 0/147 | 147/147 |
+| Conveyor | 8/8 | 0/8 | 8/8 |
+
+Run the [reader](../../scripts/check_web_usdz_reference.py) with
+`python -m scripts.check_web_usdz_reference complex-workcell-002.usdz`.
+Alternatively, place this layer beside the download and run
+`usdcat --flatten placement.usda`. The flattened result contains 147
+mesh definitions and zero material definitions.
+
+```usda
+#usda 1.0
+def Xform "Cell" (prepend references = @./complex-workcell-002.usdz@) {}
+```
+
+The default prim is /Root. Its bindings point to sibling paths such as
+/Materials/Material_34. OpenUSD ignores these targets outside the
+reference scope. A package intended for repeated placement could put
+its materials under /Root and update the binding targets. A sublayer
+preserves the bindings in an empty stage but shares the stage namespace.
+
+In a separate Z-up centimetre host, a parent rotation of +90° about X
+and uniform scale of 100 mapped all 249,796 workcell points to the
+expected positions within 10⁻¹⁵ m. This corrected placement left the
+binding count at zero. The test concerns visual material composition,
+independent of the Desktop physics material reader.
