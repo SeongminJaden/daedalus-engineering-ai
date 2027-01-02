@@ -11083,3 +11083,28 @@ commitment to extension support was available. No report filed.
 
 - GLB SHA-256 `6db4c57b196bd9906131b5c6af43daa08c81acd78431558e3c9b6b811ae7892b`
 - USDZ SHA-256 `aa72aea9fbf7a1b27f7800ab5295e616adbd6c869a13517f57b8a8dcc95c39cc`
+
+## Foil inspection with a normal-only morph
+
+January 2 KST, macOS 27.3, Chrome 159.0.8154.113, WEB Converter →
+Greneta → USDZ → Run Free. The synthetic GLB passed validation without
+warnings or errors. The downloaded USDZ passed usdchecker.
+
+Three 40 mm squares share positions and material. The first adds
+(0.5, 0, −0.1339746) to (0, 0, 1) at default mesh weight 1. Only
+NORMAL changes. The second stores that result directly. The third
+retains the base normal. Three.js r187 read the weight and deltas.
+Applying them gave 30°, 30° and 0° from +Z toward +X.
+
+In the flattened USDZ, all six normals on each panel gave 0°, 30°
+and 0° respectively. Transforms contained only translations. A direct
+GLB buffer and USDA comparison failed only for Morph. Substituting
+the Baked geometry locally cleared the failure. The original static
+export therefore loses the distinction between Morph and Flat.
+
+One SaaS Converter receipt appeared as New with both files and a
+Python verifier. On a fix, compare the default normals before rendering.
+Baking the normals into the source is a static workaround.
+
+- GLB SHA-256 `97ad7aba8f6c42989487ba2237cee548e6480ae1932a72a08f3ed9faf6db5595`
+- USDZ SHA-256 `69db520b82dabca3afaf2bfcc560df23be7f74669aae641ac697eaaa9bc7d246`

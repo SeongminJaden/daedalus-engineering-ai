@@ -36,13 +36,14 @@ Keep the browser-local Greneta converter available independently.
 
 ### January 2 reply queue
 
-The five latest reports below appeared as New on January 2 KST. They
+The six latest reports below appeared as New on January 2 KST. They
 are separate from the five USDZ reports marked In progress. Match the
 receipt title and date before sending any follow-up. Wait for a relevant
 fix or organizer request before converting any listed input again.
 
 | Report title | First check on a fresh, unmodified delivery |
 | --- | --- |
+| USDZ loses 30-degree shading tilt on a NORMAL-only morph at default weight 1 | [Compare the six normals per foil](web-report-index.md#foil-inspection-with-a-normal-only-morph) for 30°, 30° and 0° respectively. |
 | OBJ POINTS export adds a rejected 30 mm scan return to a filtered cloud | [Compare referenced point sets](web-report-index.md#filtered-point-membership-in-obj) for four filtered and five raw returns. |
 | OBJ turns a 0.08 mm shim into a 1000 mm spike on sparse interleaved positions | [Compare face corners](web-report-index.md#sparse-interleaved-fixture-positions) on both strips and verify clearance at 0.10 mm. |
 | OBJ export omits Ni for three dielectric inspection standards with different IOR | [Resolve each MTL binding](web-report-index.md#dielectric-carousel-in-obj) and compare optical density with 1.33, 1.50 and 2.00. |

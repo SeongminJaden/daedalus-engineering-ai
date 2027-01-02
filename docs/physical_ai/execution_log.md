@@ -27729,3 +27729,9 @@ retesting.
 The [strict OBJ check](web-report-index.md#checking-optical-density-on-each-face)
 rejected the archived delivery and accepted the local Ni repair.
 Five tests passed. No repeat upload or report.
+
+### 2027-01-02 — Foil shading normals
+
+[WEB USDZ](web-report-index.md#foil-inspection-with-a-normal-only-morph)
+lost a 30° normal-only morph. Both static controls passed. Confirmed
+one New receipt with three attachments.
