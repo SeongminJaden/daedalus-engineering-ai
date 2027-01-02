@@ -1,9 +1,9 @@
 """Verify WEB 615 vertex counts from GLB accessors and decoded triangles."""
+import argparse
 import hashlib
 import io
 import json
 from pathlib import Path
-import sys
 
 import trimesh
 
@@ -41,5 +41,27 @@ def report(path):
                 scope="Manually transcribed WEB and PDF numbers. Counts verified on the archived GLB pair.")
 
 
+def mismatches(reference, web, pdf):
+    """Compare manually observed fields against the decoded job, in display units."""
+    n = reference["returned"]["vertices"]
+    pct = round(reference["reduction_pct"], 1)
+    expected = dict(chart=n, chart_pct=pct, summary=n, summary_pct=pct, qa=n)
+    return [f"{surface}.{field}" for surface, values in (("web", web), ("pdf", pdf))
+            for (field, target), value in zip(expected.items(), values, strict=True)
+            if value != target]
+
+
 if __name__ == "__main__":
-    print(json.dumps(report(Path(sys.argv[1])), indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("delivery", type=Path)
+    for surface in ("web", "pdf"):
+        parser.add_argument("--"+surface, nargs=5, type=float,
+                            metavar=("CHART", "CHART_PCT", "SUMMARY", "SUMMARY_PCT", "QA"))
+    args = parser.parse_args()
+    if (args.web is None) != (args.pdf is None):
+        parser.error("Supply both WEB and PDF readings or neither")
+    result = report(args.delivery)
+    if args.web is not None:
+        result["manual_mismatches"] = mismatches(result, args.web, args.pdf)
+    print(json.dumps(result, indent=2, allow_nan=False))
+    raise SystemExit(int(bool(result.get("manual_mismatches"))))

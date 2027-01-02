@@ -3246,6 +3246,25 @@ On December 29 the vertex-count issue moved to In progress. The live
 WEB summary still showed −1 and the QA table still showed 20,254.
 There was no written reply. The earlier PDF was not regenerated.
 
+#### Checking a partial report fix
+
+After a relevant update, reopen job 615 and export a fresh PDF from
+that job. Record both timestamps and retain the PDF hash privately.
+For each surface, transcribe the output vertex count and percentage
+from the chart, then the same two fields from the summary, followed
+by the QA vertex count. Enter percentages in percentage points without
+the percent symbol. If a field is missing, record it as unresolved.
+
+```text
+python -m scripts.check_encoder_report RETURN.glb --web CHART PCT SUMMARY PCT QA --pdf CHART PCT SUMMARY PCT QA
+```
+
+The optional paired comparison lists mismatched fields and exits 1 on
+a discrepancy. Without both readings the original artifact-only run
+cannot verify a display fix. The dated observations remain historical.
+A local control with corrected WEB readings and the original PDF values
+flagged only the PDF chart and summary counts and percentages.
+
 ### process-elbow-001
 
 Synthetic input. Generate with

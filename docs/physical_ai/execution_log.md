@@ -27579,3 +27579,10 @@ conversion or issue submission.
 The [WEB USDZ fuse bank](web-report-index.md#independent-fuse-colour-edits-in-usdz)
 retained four independently editable cap materials. A local override
 changed one cap without affecting the other three. No issue filed.
+
+### 2027-01-02 — Encoder report retest
+
+The [paired report check](web-report-index.md#checking-a-partial-report-fix)
+distinguishes a WEB-only correction from an update to both surfaces.
+The archived GLB result was unchanged. No fresh PDF or service fix was
+observed in this local test.
