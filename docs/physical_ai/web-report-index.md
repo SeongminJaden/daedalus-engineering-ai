@@ -11108,3 +11108,26 @@ Baking the normals into the source is a static workaround.
 
 - GLB SHA-256 `97ad7aba8f6c42989487ba2237cee548e6480ae1932a72a08f3ed9faf6db5595`
 - USDZ SHA-256 `69db520b82dabca3afaf2bfcc560df23be7f74669aae641ac697eaaa9bc7d246`
+
+## Bearing housing mounting pattern
+
+January 2 replay of the [bearing housing STL](#bearing-housing-in-stl).
+Four parallel 10.980 mm pins share one rigid carrier. Rotate all four
+centres (±48, ±35) mm about the housing Z axis without recentering
+individual pins. For each axis, project every surface triangle into XY
+and subtract the 5.490 mm pin radius from the minimum distance to the
+filled triangles. This checks the full axial sweep. A separate Z = 0
+section agreed with the nominal STL clearances within 0.001 µm.
+
+| Carrier condition | Minimum CAD gap (µm) | Source GLB (µm) | WEB STL (µm) |
+| --- | ---: | ---: | ---: |
+| Aligned | 10.000 | 9.843 | 9.842 |
+| Shift +20 µm in X | −10.000 | −10.154 | −10.154 |
+| Yaw +0.00955° | 0.098 | −0.057 | −0.057 |
+
+For circular holes the yaw displacement is 2√(48² + 35²) sin(θ/2)
+in mm. It consumes the 0.010 mm radial margin at 0.009645°.
+Solving each mesh gap for zero between 0° and 0.02° gave first contact
+at 0.0094954° in GLB and 0.0094949° in STL. The source tessellation
+already reversed the CAD decision at 0.00955°. No WEB issue filed.
+These rigid geometric thresholds exclude manufacturing variation.

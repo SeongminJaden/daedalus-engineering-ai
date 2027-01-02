@@ -27735,3 +27735,9 @@ Five tests passed. No repeat upload or report.
 [WEB USDZ](web-report-index.md#foil-inspection-with-a-normal-only-morph)
 lost a 30° normal-only morph. Both static controls passed. Confirmed
 one New receipt with three attachments.
+
+### 2027-01-02 — Four-pin carrier yaw
+
+The [mounting pattern replay](web-report-index.md#bearing-housing-mounting-pattern)
+found interference in both the GLB and archived STL at a yaw that
+clears the analytic holes. The difference predates conversion.
