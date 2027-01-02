@@ -27331,3 +27331,9 @@ paired clearance change was 0.0656 µm. No resubmission or new issue.
 The [WEB STL](web-report-index.md#coupon-inspection-stroke-in-stl)
 preserved roller contact at 3 mm of travel. A centre ray alone
 overestimated clearance by 0.263 mm at both stations. No issue filed.
+
+### 2027-01-02 — Wafer pickup footprint
+
+All three [archived WEB formats](web-report-index.md#vacuum-pickup-footprint-on-the-top-wafer)
+agreed with the source on full and partial lip support. No repeat
+conversion or report.

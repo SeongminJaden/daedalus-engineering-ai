@@ -9843,3 +9843,29 @@ match the GLB and OBJ without using part labels.
 
 - GLB SHA-256 `645cdfbab6d99e34d9d08ceaf85fd40dfae42ab99fd781d2a1bb75f044378fd8`
 - STL SHA-256 `14a6094b49c1d1cd9dab0ea9844b59d8daafdd52e8dc850e50de825e087bde43`
+
+## Vacuum pickup footprint on the top wafer
+
+The [wafer stack](#wafer-stack-001) supports a 20 mm diameter circular
+lip at X = 135 mm, Z = 0 on its uppermost face. Moving the centre
+10 mm outward leaves part of the lip unsupported in every export.
+
+| Geometry | Edge margin at 135 mm (mm) | Edge margin at 145 mm (mm) |
+| --- | ---: | ---: |
+| GLB | 4.998876 | −5.000371 |
+| WEB OBJ | 4.998880 | −5.000367 |
+| WEB STL | 4.998870 | −5.000377 |
+| WEB USDZ | 4.998875 | −5.000371 |
+
+In source coordinates, select only triangles with all three vertices
+within 0.00001 mm of maximum Y. This excludes the lower wafers. The
+12,032 selected triangles in each file had the same total projected
+area as their 256-sided convex hull within 0.0001 mm². Subtract the
+10 mm lip radius from the smallest inward centre distance to a hull
+edge line. The small departure from 5 mm reflects the faceted rim.
+
+Independently, test points at one-degree intervals around each lip
+against the projected triangles using barycentric coordinates. All
+360 samples had support at the inner position and 237 did at the
+outer position in all four files. This tests geometric coverage only.
+It does not establish a vacuum seal, lifting force or wafer stress.
