@@ -27786,3 +27786,9 @@ volume and uniform-density centroid matched the analytic block.
 The [WEB USDZ ring](web-report-index.md#optical-phase-ring-with-shared-vertices)
 retained all 116 colour boundaries and 120 sector readings. Storm
 emitted warnings without identifying an affected attribute.
+
+### 2027-01-03 — Phase ring renderer diagnostics
+
+[Six local Storm renders](web-report-index.md#phase-ring-renderer-warnings)
+isolated the four warnings to unused array tails. Trimming them cleared
+the warnings without changing any pixels. No new conversion.

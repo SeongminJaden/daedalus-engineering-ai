@@ -11274,9 +11274,34 @@ sector centres 376 pixels from the image centre. Dark values reached
 marks but changed 116 decisions.
 
 Storm logged Hydra prim warnings with redacted details. Each mesh had
-23,040 positions and as many vertex normals. No cause was established.
-Revisit if an affected attribute can be isolated or the rendered code
-changes. No issue filed.
+23,040 positions and as many vertex normals. The [local replay](#phase-ring-renderer-warnings)
+isolates the warning without changing the rendered code.
 
 - GLB SHA-256 `2d2ec647189345f9911ba5d27ba85c3e6320d0513c5e6542ed5ee7163f8b62c9`
 - USDZ SHA-256 `d65229675468ffea4e17ab2a05c0a7471dc478f77fcd1176d1f90b8dfd836943`
+
+### Phase ring renderer warnings
+
+The three meshes reference 6,068, 5,684 and 23,040 distinct vertices.
+All 34,792 referenced normals were finite and unit length within
+1.1 × 10⁻⁷. The 34,328 zero normals occurred only at unused entries.
+
+Repeat the 920 × 920 Storm render with a temporary session layer.
+For each selected mesh, truncate both points and normals immediately
+after the largest referenced index. Leave the face indices intact.
+The white mesh loses two trailing entries and the dark mesh loses
+958. Interior unused entries remain in both arrays.
+
+| Local session change | Invalid Hydra prim warnings |
+| --- | ---: |
+| None | 4 |
+| Replace only zero normals with +Z | 4 |
+| Trim white only | 2 |
+| Trim dark only | 2 |
+| Trim both | 0 |
+| Compact all unused vertices and remap indices | 0 |
+
+Every indexed position and normal remained identical. Each rendered
+RGBA array matched the original at every pixel. The warning follows
+the unused array tails in this reader. The diagnostic did not identify
+which attribute triggered it. No visible defect or new report.
