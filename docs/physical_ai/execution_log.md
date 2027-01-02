@@ -27861,3 +27861,9 @@ Moving only the third shim from 4096 m to 1 m restored the two
 stationary solids in the [WEB OBJ control](web-report-index.md#rail-shim-scene-span-control).
 The earlier observation at the origin applies to the extended scene.
 Keep both files for the existing report.
+
+### 2027-01-03 — Tray occlusion in the assembled workcell
+
+The [archived instanced OBJ](web-report-index.md#bushing-sight-lines-in-the-assembled-trays)
+matched the GLB at all 48 sampled sight lines. The tray rim still
+blocked three probes at 65°. No new upload or issue.

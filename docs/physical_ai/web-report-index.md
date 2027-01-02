@@ -11540,3 +11540,25 @@ would preserve local geometry. No duplicate report filed.
 
 - GLB SHA-256 `235e1a535187db6878d5330c5af8deb5bb4cb089dcd52f0eb32fe77bed32add7`
 - ZIP SHA-256 `7312c5884ea36074588965b2eb30313d8abdafa438452332e14637f4c8f54854`
+
+## Bushing sight lines in the assembled trays
+
+The [shared bushing OBJ](#shared-bushing-seams-in-obj) and the static
+GLB agreed on all 48 visibility decisions with the full assembly in
+place. At 30° elevation from +Z, none of the twelve textured sidewall
+probes had a clear ray. At 35° and 65°, nine were clear. At 70° all
+twelve were clear. The front rim limited the view of bushing-3-0,
+bushing-3-1 and bushing-3-2 to elevations above approximately 66.994°.
+
+In world millimetres, section all 147 objects at X = 533.123, 603.123,
+673.123, 803.123, 873.123 and 943.123. Each plane passes 3.123 mm
+to the right of the nominal axis. On each textured bushing take the
+largest Z at Y = 766.5 mm. Intersect the forward ray from that point
+along (0, sin θ, cos θ) with every section segment, ignoring the first
+0.00001 mm along Z to avoid self hits.
+
+As a second check, measure the maximum elevation of forward segment
+endpoints above each probe. The GLB and OBJ limits differed by less
+than 0.00005°. Adjacent bushings set the limit for the six rear probes
+and the tray rim for the other six. This tests one line of sight per
+part. It does not establish legibility across a full label.
