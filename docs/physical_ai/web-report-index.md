@@ -7388,6 +7388,28 @@ checks material bindings before lighting, without a camera capture.
 GLB SHA-256 `4173c109337b784dcfd2c4c87d301127e8e8d0f8708755d66d960a1154c5e957`.
 USDZ SHA-256 `de8e76e1aa39fa41a4fa1678d724d163406c55c62848788b3373c7b0ad6f3dd6`.
 
+### Neutral reference for checker classification
+
+On January 2 we rendered the archived RGB station with Apple Storm.
+Place an orthographic camera at (0, 0, 0.09) m facing −Z with a
+66 × 22 mm field. Use a white DistantLight at intensity 3, disable
+the camera light and record linear EXR at width 1320. In the resulting
+1320 × 439 frame, use rows 30–409 and 380 columns starting at 30, 470
+and 910. Within each crop select pixels above 90% of its peak green
+value and divide median red by median blue.
+
+| Signal | Red target | Neutral target | Blue target |
+| --- | ---: | ---: | ---: |
+| Rendered frame | 4 | 1 | 0.25 |
+| Simulated RGB gains (1, 0.5, 0.2) | 20 | 5 | 1.25 |
+| Gain-adjusted ratios divided by the neutral ratio | 4 | 1 | 0.25 |
+
+The blue target crossed a fixed R/B threshold of one under simulated
+sensor gains. Normalization restored the original ratios. Changing
+the lamp colour alone in the session layer left the neutral ratio at
+1.0008, so the gain experiment uses explicit post-render multiplication.
+It establishes neither physical lamp response nor an export defect.
+
 ### Sorter camera projection
 
 On January 1, WEB Converter (Greneta, USDZ, Run Free) preserved both

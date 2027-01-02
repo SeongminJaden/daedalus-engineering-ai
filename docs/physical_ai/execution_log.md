@@ -27566,3 +27566,10 @@ had none. The original report remains New. No repeat submission.
 The [weighted jaws and baked control](web-report-index.md#jaw-pose-001)
 both rejected the 16 mm gauge in the WEB STL. Direct binary parsing
 and connected component bounds agreed. No issue filed.
+
+### 2027-01-02 — Colour reference in the inspection station
+
+The [archived checker render](web-report-index.md#neutral-reference-for-checker-classification)
+preserved the expected channel ratios. A neutral target corrected a
+classification reversal induced by simulated channel gains. No new
+conversion or issue submission.
