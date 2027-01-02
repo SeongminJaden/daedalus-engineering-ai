@@ -27654,3 +27654,9 @@ The final pose and pin lifts agreed. No Optimizer run was started.
 The [world-space comparison](web-report-index.md#bushing-separation-in-the-usdz-workcell)
 recovered all four gap levels across 36 bushings. Ignoring placement
 transforms in a local control erased all 27 positive gaps.
+
+### 2027-01-02 — Angular fiducials in OBJ
+
+The [WEB textured bank](web-report-index.md#angular-registration-of-twelve-textured-bushings)
+retained 192 sector labels. A local one-sector shift changed every
+reading without changing the histogram. No issue filed.

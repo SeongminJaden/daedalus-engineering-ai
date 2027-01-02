@@ -10828,3 +10828,23 @@ Reading local points alone placed all 36 bushings on the tray floors,
 misclassifying 27 separated parts. The placement transforms carry the
 entire offset. This checks static registration before gravity or contact
 simulation. No issue filed.
+
+## Angular registration of twelve textured bushings
+
+On January 2 WEB Converter (Greneta, Run Free, OBJ) displayed a
+current-pose notice for the [textured bank](web-textured-bank-v1.json).
+The GLB passed validation without warnings or errors. The 4,319,223-byte
+ZIP had SHA-256 `9969f6500cbc8af30b9e403580582627f1f5390263a7283d3310fcb95675fc92`.
+
+Each selected bushing used synthetic-angular-fiducials. The shared
+256 × 128 diffuse image matched the source RGB array. At the source
+bounding-box centre height, sample 16 radial directions from +X toward
++Z starting at 11.25° in 22.5° increments. Use the outermost intersection
+per direction, interpolate its triangle UVs and invert OBJ V before
+looking up the texel in top-down image order.
+
+All 192 samples in each file followed the expected red sequence from
+40 to 190 in increments of ten. Adding 1/16 to U with repeat wrapping
+shifted every reading by one sector while preserving the histogram.
+The delivered OBJ had no sector shifts. These centre samples do not
+resolve smaller angular errors or measure camera performance.
