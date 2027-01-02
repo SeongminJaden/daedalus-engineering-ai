@@ -11444,3 +11444,26 @@ padding from the [material multiplier issue](#thermal-fins-001).
 
 - GLB SHA-256 `683d32362f0c7eeadc978d53545d4674f15fec2976c2b046368db31bc92268e7` (zero validator errors and warnings)
 - USDZ SHA-256 `6e88c03fd1d34957a1a651d2e4755c7cca9d2420763d0f75f4a976982b9fd592` (usdchecker passed)
+
+## OBJ package dependencies across 60 deliveries
+
+On January 3 KST, all 60 archived WEB OBJ ZIPs passed SHA-256 and
+ZIP CRC checks. Each OBJ named one packaged MTL file. Within each
+package, the set of usemtl names equalled the set of newmtl names
+with no duplicate definitions (136 definitions in total). No two
+member names in one ZIP collided after case folding.
+
+All 56 map references resolved by exact member name. The packages
+contained 47 PNG files, all referenced and decodable by Pillow,
+with 29 distinct SHA-256 digests. The nine extra references came from
+six diffuse maps, two opacity maps and one bump map used twice each.
+In seven affected packages, swapping the case of a shared filename
+in memory left no exact match. Use case-sensitive lookup even when
+extracting on a case-insensitive filesystem.
+
+This rules out missing packaged dependencies for these deliveries.
+It does not establish that each material samples the intended channel
+or UV set. To identify this snapshot, sort the 60 lowercase ZIP
+SHA-256 strings lexicographically and append LF to each. The SHA-256
+of the resulting ASCII sequence is
+`1f3e9967e271dfe06a78ad174110b780673babaf5ab3fa9cf5e4b12f3884426a`.

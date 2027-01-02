@@ -27833,3 +27833,10 @@ The [OBJ replay](web-report-index.md#whole-scene-scan-replay) previously
 accepted a merged cloud with no separate filtered scan. Seven tests
 now pass, including merged and exchanged rows. The archived delivery
 still fails and the local index correction passes. No new service issue.
+
+### 2027-01-03 — OBJ dependency audit
+
+All [60 archived WEB packages](web-report-index.md#obj-package-dependencies-across-60-deliveries)
+resolved their material and texture references. Nine shared images
+account for the difference between map references and packaged images.
+No new upload or report.
