@@ -10990,6 +10990,26 @@ raw points, allowing vertex renumbering. The internal cause is unknown.
 - GLB SHA-256 `500cfaeb74079f6c04ce9484f3de74fb7e163c3dc9fddfe67da03e97735975b3`
 - ZIP SHA-256 `7d145f77ce31c2662911b270daa5d687a495727b49dfc44edef1f64b7f18bbe1`
 
+### Whole-scene scan replay
+
+Use the [original synthetic GLB](range-gate-001.glb) and run the
+[point check](../../scripts/check_web_range_gate.py) on an OBJ ZIP.
+
+```sh
+python3 scripts/check_web_range_gate.py range-gate-001.zip
+```
+
+This second check counts all point references by world coordinate,
+including those outside the named scan objects. It accepts unused
+vertices and relative indices. It checks the combined cloud only.
+Retain the per-object comparison above to catch exchanged labels.
+
+The archived ZIP exits 1 with one extra point at (0, 30, 0) mm.
+The corrected local copy exits 0. Adding a separate object with
+`p 3` to that copy restores the extra point without changing either
+named row. A regression test rejects that case and a duplicated
+return that preserves the total count.
+
 ## Gear blank shaft insertion after STL conversion
 
 January 2, Greneta WEB Converter → STL → Run Free. The synthetic

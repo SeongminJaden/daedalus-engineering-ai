@@ -27741,3 +27741,9 @@ one New receipt with three attachments.
 The [mounting pattern replay](web-report-index.md#bearing-housing-mounting-pattern)
 found interference in both the GLB and archived STL at a yaw that
 clears the analytic holes. The difference predates conversion.
+
+### 2027-01-02 — Whole-scene point references
+
+Published the original scan and a [second OBJ check](web-report-index.md#whole-scene-scan-replay)
+that catches stray points outside both named rows. Five tests passed.
+The archive failed and its local correction passed. No new upload.
