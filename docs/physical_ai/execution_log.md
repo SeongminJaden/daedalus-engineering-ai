@@ -27648,3 +27648,9 @@ to both geometry and UVs.
 The [Three.js player](workcell-tag-turn.md#replaying-a-return) distinguished
 the source from a STEP control at all three intermediate samples.
 The final pose and pin lifts agreed. No Optimizer run was started.
+
+### 2027-01-02 — Tray separation in WEB USDZ
+
+The [world-space comparison](web-report-index.md#bushing-separation-in-the-usdz-workcell)
+recovered all four gap levels across 36 bushings. Ignoring placement
+transforms in a local control erased all 27 positive gaps.

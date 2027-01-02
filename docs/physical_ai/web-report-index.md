@@ -10808,3 +10808,23 @@ All 700 axial hits stayed blocked. Forcing the OBJ mask opaque closed
 all side openings. The mixed inputs isolate sensitivity to both position
 and UV precision. This is a local sampling result on one part, without
 scene occlusion or renderer filtering. No defect report was filed.
+
+## Bushing separation in the USDZ workcell
+
+On January 2 WEB Converter (Greneta, Run Free) converted the
+[167,370-triangle workcell](workcell-separation-001.json) to USDZ.
+The GLB passed validation without errors or warnings. The 12,455,059-byte
+archive passed usdchecker. SHA-256
+`27f49bb00c19011040289f41eb9f14733ab92c6d44e66d4c30790a21c123510e`.
+
+For each bushing-i-j subtract the maximum Y of bin-i from the minimum
+Y of the bushing. Apply GLB world transforms in Trimesh. For the USDZ
+match the parent names without hyphens and use OpenUSD world bounds
+at default time. Nine bushings per group retained the assigned gaps
+of 0, 0.25, 2 and 8 mm to within 0.000001 mm. Transforming individual
+USD mesh points independently reproduced all 36 gaps.
+
+Reading local points alone placed all 36 bushings on the tray floors,
+misclassifying 27 separated parts. The placement transforms carry the
+entire offset. This checks static registration before gravity or contact
+simulation. No issue filed.
