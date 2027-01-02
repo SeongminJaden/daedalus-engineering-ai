@@ -9791,3 +9791,29 @@ difference was 0.09768 mm. Trimesh 5.2.2 reproduced this result using
 each loaded geometry's vertex normals before scene concatenation.
 This compares sampled directions, without modelling a receiver plane
 or measuring a physical focus.
+
+## Full-depth clearance in the high-detail USDZ
+
+The [workcell 002 USDZ](#high-detail-workcell-usdz) retained the sign of
+the source pin clearance in all 612 distinct poses. The closest tested
+approach to contact was at 0.06°, with interference in every bushing.
+
+| Tilt | Poses | Source gap (µm) | USDZ gap (µm) | Largest absolute change (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| 0° | 36 | 19.784 to 19.790 | 19.721 to 19.750 | 0.0656 |
+| 0.05° | 144 | 2.789 to 2.795 | 2.741 to 2.796 | 0.0489 |
+| 0.06° | 144 | −0.616 to −0.608 | −0.659 to −0.607 | 0.0468 |
+| 0.07° | 144 | −4.021 to −4.012 | −4.059 to −4.011 | 0.0447 |
+| 0.10° | 144 | −14.239 to −14.227 | −14.268 to −14.224 | 0.0337 |
+
+Transform mesh points with OpenUSD at default time. Match each GLB
+bushing to its USDZ parent by removing hyphens from the source name.
+Use the [clearance function](../../scripts/check_workcell_usdz_pin.py)
+with the source bounding box centre as pivot and a 19.960 mm diameter
+pin. At nonzero tilt use azimuths 0°, 90°, 180° and 270°. This samples
+rigid poses and does not bound the contact angle between samples.
+
+The [full-length cable check](#full-cable-separation-in-the-high-detail-obj)
+gave six gaps of 2.99999863 mm and one of 3.00000235 mm. For every
+pair, 129 vertices on the upper cable reached the opposing Z-plane
+separation within 10⁻⁹ mm by nearest-neighbour distance.

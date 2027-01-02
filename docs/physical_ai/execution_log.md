@@ -27319,3 +27319,9 @@ ray deviation was below 0.1 mm after one metre. No issue filed.
 The [surface comparison](app-field-study.md#local-texture-scale-on-the-desktop-surface)
 found no folded UV triangles. Scale deviation exceeded 1% over 3.14%
 of the delivered projected area. This used archived files only.
+
+### 2027-01-02 — Workcell USDZ assembly checks
+
+The [archived WEB workcell](web-report-index.md#full-depth-clearance-in-the-high-detail-usdz)
+retained all seven cable gaps and 612 pin fit decisions. The greatest
+paired clearance change was 0.0656 µm. No resubmission or new issue.
