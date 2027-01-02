@@ -11507,7 +11507,8 @@ with coincident corners per shim. Trimesh with material grouping off
 independently returned 24 zero-area triangles and zero volume for all
 three solids. Each source volume was approximately 192 mm³.
 
-The origin control excludes a large offset as a necessary condition.
+The affected shim itself need not be far from the origin. The scene
+span matters in the [paired control](#rail-shim-scene-span-control).
 Unlike the [rail slot reader test](#rail-survey-coordinates-in-obj),
 the loss is visible in the downloaded text before any float32 cast.
 The internal cause is unknown. One Converter report appeared as New
@@ -11515,3 +11516,27 @@ with the original GLB, ZIP and standard-library verifier attached.
 
 - GLB SHA-256 `c8fdb1a1ba92092cda5511b85a2625191ca23d9818c6e4476cd3a10ca2daec58`
 - ZIP SHA-256 `cd127f25f1645247ffe76f4b1db44234a7ce4a1a09fb1ea8a812538a502a3489`
+
+### Rail shim scene span control
+
+On January 3 KST the same WEB OBJ workflow preserved all three solids
+in `shim-local-001`. Change only `nodes[2].matrix[12]` from 4096 to
+1 m in the reported GLB. Keep the node name and binary chunk intact.
+The shims at 0 and 64 m therefore have identical input geometry and
+placement across both scenes.
+
+| Third shim X | Thickness at origin | Thickness at 64 m | Zero-area faces across all shims |
+| ---: | ---: | ---: | ---: |
+| 4096 m | 0 µm | 0 µm | 24 of 36 |
+| 1 m | 80 µm | 80 µm | 0 of 36 |
+
+The control OBJ specifies X = ±0.00004 m at the origin and
+63.99996 to 64.00004 m at the second station. Trimesh recovered
+192 mm³ per solid within 0.000001 mm³. The result depends on the
+placement of another object. The experiment does not identify a
+threshold or internal rounding algorithm. For this fixture, exporting
+the compact layout and restoring the remote translation separately
+would preserve local geometry. No duplicate report filed.
+
+- GLB SHA-256 `235e1a535187db6878d5330c5af8deb5bb4cb089dcd52f0eb32fe77bed32add7`
+- ZIP SHA-256 `7312c5884ea36074588965b2eb30313d8abdafa438452332e14637f4c8f54854`

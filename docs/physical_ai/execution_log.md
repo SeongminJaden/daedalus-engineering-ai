@@ -27851,6 +27851,13 @@ the earlier render but did not correct the thickness estimate.
 ### 2027-01-03 — Rail shim thickness loss
 
 The [WEB OBJ rail shims](web-report-index.md#solid-rail-shims-in-obj)
-lost all thickness at three stations. The origin alone reproduces
-the collapse. A manual report with three attachments appeared as New.
+lost all thickness at three stations. The origin shim collapsed in the
+4,096 m scene. A manual report with three attachments appeared as New.
 Wait for a relevant fix or organizer request.
+
+### 2027-01-03 — Scene span changes the origin shim
+
+Moving only the third shim from 4096 m to 1 m restored the two
+stationary solids in the [WEB OBJ control](web-report-index.md#rail-shim-scene-span-control).
+The earlier observation at the origin applies to the extended scene.
+Keep both files for the existing report.

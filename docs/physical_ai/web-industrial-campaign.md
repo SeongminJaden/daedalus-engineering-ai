@@ -39,7 +39,9 @@ Keep the browser-local Greneta converter available independently.
 [Solid rail shims](web-report-index.md#solid-rail-shims-in-obj) appeared
 as New. On a fix or request, inspect the origin first. Require the two
 X planes to remain distinct in the OBJ text before measuring the other
-stations. Keep this case separate from the sparse accessor spike.
+stations. Include the [paired scene span control](web-report-index.md#rail-shim-scene-span-control)
+in any follow-up. Moving the remote shim to 1 m restored the other
+two solids. Keep this case separate from the sparse accessor spike.
 
 ### January 2 reply queue
 
