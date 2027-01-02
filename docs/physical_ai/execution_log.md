@@ -27301,3 +27301,9 @@ end-face calculation confirmed the fit without repair. No issue filed.
 The [WEB USDZ](web-report-index.md#brushed-metal-direction-in-usdz)
 preserved the roughness control but produced identical highlights for
 orthogonal brush directions in Storm. No separate defect claim.
+
+### 2027-01-02 — Fork pitch at full insertion
+
+The [pallet sections](web-report-index.md#fork-pitch-at-full-pallet-insertion)
+gave the same first deck contact angle in GLB and WEB OBJ. Both showed
+interference at 2° in either direction. No new upload or report.

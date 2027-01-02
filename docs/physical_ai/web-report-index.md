@@ -9749,3 +9749,23 @@ this as a material translation limitation pending a feature commitment.
 
 - GLB SHA-256 `4a6371b0642147708b16769dda0cf3a1fa0c6623230617c970677c1bc8050be4`
 - USDZ SHA-256 `7394a20847cc34ff7a7adf40b95383d1f514fc55c9c635ac7f4841fcc7b5a6e7`
+
+## Fork pitch at full pallet insertion
+
+The [wrapped pallet](#pallet-access-001) admits a level fork with 24 mm
+vertical clearance. With zero yaw, pitching either tip up or down by
+2° at full insertion produces 3.904 mm of vertical overlap with a deck.
+The GLB and WEB OBJ agree to 0.001 mm.
+
+Pivot the paired 50 mm thick tines at Y = 71 mm and Z = 400 mm.
+Section both meshes at X = −335, −215, 215 and 335 mm, the four
+longitudinal edges of the tines. At pitch magnitude θ the limiting
+corner lies at Z = 400 − 800 cos θ + 25 sin θ mm. Interpolate the
+upper deck underside for nose-up pitch and the lower deck top for
+nose-down pitch at this coordinate.
+
+The signed vertical gap at 1° was 10.042 mm in either direction.
+Solving for contact between 1° and 2° gave 1.71994° in both files.
+The independent nominal gap 49 − 800 sin θ − 25 cos θ mm agreed
+within 0.00001 mm at 0°, 1° and 2°. This rigid geometry calculation
+excludes mast flex, deck deformation and vehicle motion.
