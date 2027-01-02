@@ -9978,3 +9978,25 @@ the maximum Z coordinates agreed with the GLB within 0.001 mm.
 Trimesh plane intersections reproduced the [STL result](#metering-bank-stl-inspection-planes).
 The 32 mm plane cleared every rod. `usdchecker` passed. This verifies the
 static pose only. The check does not establish editable morph targets.
+
+## Fuse insertion under rotation
+
+For the [three fuse banks](#repeated-obj-labels-and-bank-selection), compare
+the source GLB and archived WEB OBJ and USDZ by position, avoiding object
+names. Apply world transforms, weld coincident vertices and split by face
+connectivity. Each file yielded 24 blades measuring 4 × 9 × 0.8 mm.
+Within each Y row, sort by X and pair adjacent blades.
+
+Assume centred slots 1.00 mm thick with ample lateral clearance. Rotate
+each pair about Y through its bounding-box centre and subtract the largest
+absolute local Z coordinate from 0.50 mm. All 12 pairs in all three files
+gave the same signed clearance to 0.1 µm.
+
+| Rotation | 0° | 0.5° | 1° |
+| --- | ---: | ---: | ---: |
+| Minimum clearance (µm) | +100.0 | +38.9 | −22.1 |
+
+The outer corner gives an independent check in millimetres,
+`0.50 − 7 sin θ − 0.40 cos θ` for these positive angles. The sign change
+comes from the assumed insertion angle. Neither export changed the fit
+decision. The socket is hypothetical and the calculation excludes compliance.

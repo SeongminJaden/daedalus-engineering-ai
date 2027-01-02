@@ -27369,3 +27369,10 @@ No new WEB delivery or fix was inferred.
 The [WEB USDZ delivery](web-report-index.md#metering-bank-usdz-inspection-planes)
 preserved all three plunger positions. Two rods crossed the 22 mm plane,
 one crossed 28 mm and none crossed 32 mm. No issue was filed.
+
+### 2027-01-02 — Fuse insertion under rotation
+
+[Archived WEB outputs](web-report-index.md#fuse-insertion-under-rotation)
+and the source agreed on all 12 blade pairs at three angles. This offline
+check separates the previously reported OBJ selection ambiguity from
+geometric interference. No new conversion or report.
