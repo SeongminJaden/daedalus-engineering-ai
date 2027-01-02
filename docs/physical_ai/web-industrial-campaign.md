@@ -51,7 +51,12 @@ fix or organizer request before converting any listed input again.
 | OBJ drops all four edges of an unindexed LINE_LOOP weld path | [Check coverage](web-report-index.md#retesting-subdivided-weld-paths) of all three 200 mm paths. Allow straight subdivisions. Reject gaps, overlaps and extra segments. |
 | USDZ default-prim reference drops all 147 workcell material bindings | [Reference the default prim](web-report-index.md#material-scope-when-referencing-a-workcell) without the local wrapper. Compare all 147 bindings with direct open, then check ID 17 and ordered corners. |
 
-### First Optimizer check after maintenance
+### Optimizer readiness
+
+On January 2 at 23:52 KST the maintenance notice still appeared.
+[Draft 1017 reopened](web-report-index.md#optimizer-preflight-during-maintenance)
+without a numeric price. Check for a pricing reply or changed notice
+before reopening. The review screen alone cannot verify engine availability.
 
 Resume [draft 1017](web-report-index.md#saved-tag-turn-draft-restoration--28-december-2026)
 only if it restores workcell-tag-turn-001, 499,146 triangles, with GLB

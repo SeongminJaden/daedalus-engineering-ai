@@ -11185,3 +11185,17 @@ with the GLB, USDZ, both original renders and verifier attached.
 
 - GLB SHA-256 `72b72d98f216f0d6f5cd9413c635f060e5eda368979c1daa7273fb4aa1a4fcc8`
 - USDZ SHA-256 `aa4279c0851774262fd3320ab33217a1cdc2cf0bc7918a9a000fa59c6152272e`
+
+## Optimizer preflight during maintenance
+
+January 2 at 23:52 KST. The WEB dashboard showed 23 completed jobs.
+Jobs listed 27 entries including drafts 1017, 771, 731 and 646.
+Continue in Optimizer on 1017 restored workcell-tag-turn-001 with
+499,146 triangles, automatic reduction and GLB output. The advisory
+said GLB retains animation. The [local candidate](workcell-tag-turn-v1.json)
+matched its recorded size and SHA-256. No server digest was displayed.
+
+The review screen showed Ready to run alongside a charge-on-start
+notice. Its 0:03 estimate covered reduction only. No numeric credit
+quote appeared. The scheduled maintenance notice was still visible
+on workspace entry. No job was started and no output was evaluated.

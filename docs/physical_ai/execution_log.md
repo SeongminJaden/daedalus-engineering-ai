@@ -27762,3 +27762,9 @@ resolved. The seven source hashes and seven delivery hashes matched
 the archive. Local replay reproduced the camera span, foil normal and
 filtered scan discrepancies. The [index](web-report-index.md) now links
 the original camera and foil inputs. No repeat submission.
+
+### 2027-01-02 — Optimizer preflight during maintenance
+
+[Draft 1017](web-report-index.md#optimizer-preflight-during-maintenance)
+reopened with the expected project, triangle count and output type.
+Pricing remained unresolved. No new upload or optimization.
