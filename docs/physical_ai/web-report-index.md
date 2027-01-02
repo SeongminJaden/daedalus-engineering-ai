@@ -10214,3 +10214,33 @@ the total lateral margin in millimetres is
 calculation assumes zero yaw and does not predict motion through contact.
 
 STL SHA-256 `ecb00904f36c8ffa71e51c91698f5e0bd7c5186e2abc57b862d5ef5288f0612f`.
+
+## Closed weld paths in OBJ
+
+On January 2 KST, Chrome 159.0.8154.113 on macOS 27.3, WEB Converter
+(Greneta, OBJ, Run Free) processed [seam-loop-001](../../scripts/web_seam_loop.py).
+Three equivalent synthetic weld inspection paths sit 1 mm above an
+enclosure lid. Each rectangle measures 60 × 40 mm. The GLB passed
+Khronos validation without errors or warnings. Three.js r187 GLTFLoader
+read a LineLoop, a Line and LineSegments.
+
+| Source representation | OBJ edges | Retained path length |
+| --- | ---: | ---: |
+| LINE_LOOP without indices | 0/4 | 0 mm |
+| LINE_STRIP with first vertex repeated | 4/4 | 200 mm |
+| LINES with indexed endpoint pairs | 2/4 | 120 mm |
+
+The loop has vertices 9 through 12 but no line record. Three.js OBJLoader
+returned only the lid, strip and pairs. Unlike the [indexed harness](#indexed-cable-path-crosses-a-block-in-obj),
+the missing loop has no index accessor. The strip provides a working
+alternative for a closed inspection path.
+
+Run the [verifier](../../scripts/check_web_seam_loop.py) beside the ZIP.
+It compares undirected endpoint pairs in millimetres and rejects the
+download. In a local copy, adding `l 9 10 11 12 9` restores the loop.
+Adding `l 19 20` and `l 21 18` restores both missing side edges of the
+indexed control. The corrected copy passes. One Converter report appeared
+as New with the GLB, ZIP and verifier attached. Wait for feedback or a fix.
+
+- GLB SHA-256 `27ba203979a5c4b651b120601ce06e456beef9e8ade8f1fa50ae173e68c3f17e`
+- ZIP SHA-256 `ed83e08ec62840138a131c7b85b39b5486b6dbe7d61524f97d604b85ea738b2b`

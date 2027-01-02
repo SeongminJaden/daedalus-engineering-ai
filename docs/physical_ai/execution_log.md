@@ -27438,3 +27438,10 @@ camera frame unchanged. The original reference-scope report remains open.
 The [WEB STL delivery](web-report-index.md#optical-fork-clearance-and-timing-in-stl)
 preserved both 10 mm openings. The simulated trigger order reversed with
 travel direction. The 3° interference control is local. No issue was filed.
+
+### 2027-01-02 — Closed weld paths in OBJ
+
+The [WEB OBJ delivery](web-report-index.md#closed-weld-paths-in-obj)
+lost a 200 mm loop while preserving an explicitly closed strip. One
+manual Converter report appeared as New. A local change to the line
+records restored all twelve edges without moving vertices.
