@@ -27231,3 +27231,10 @@ the two-joint pose. The gate and baked reference both closed on a
 The [WEB USDZ](web-report-index.md#solar-reflector-normals-after-joint-rotation)
 preserved all 66 authored normal directions on the rotating tracker
 within 0.000004° of the analytic pose. No issue filed.
+
+### 2027-01-02 — Inspection guard compositing
+
+A [two-background render](web-report-index.md#rendered-opacity-control-for-the-inspection-guard)
+reproduced excessive transmission on both archived OBJ strips. Clearing
+only the diffuse texture's transparency restored all 32,768 samples
+within absolute error 0.000001. No new conversion or duplicate report.

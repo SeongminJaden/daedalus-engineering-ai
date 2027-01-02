@@ -9444,3 +9444,29 @@ SHA-256 in GLB and USDZ order follows.
 300fb9b7edc052c26cc4e800899da896b7444c7b4427e400e8370b9539d4cd87
 94d8d559630c41eac12e2326588cb8450ba18f7005ac8d38e777e5be6be07707
 ```
+
+## Rendered opacity control for the inspection guard
+
+The [OBJ guard calculation](#continuous-guard-opacity-in-obj) predicts
+that a camera sees too much background through both strips. We tested
+this prediction with the archived textures. All four extracted files
+matched the WEB ZIP byte for byte. Dissolve green matched the embedded
+GLB alpha at every texel.
+
+An offscreen OpenGL 4.1 pass on Apple M1 ran the Three.js r187
+`map_fragment` and `alphamap_fragment` chunks in a minimal unlit shader.
+Each strip filled a 256 × 64 linear RGBA32F target at texel centres.
+We used nearest sampling and source-alpha blending over black and white.
+Subtracting the white-background red channel from the black-background
+red channel and adding one recovers the foreground opacity.
+
+| Material | Delivered at (96, 32) | Diffuse alpha forced to one | Samples outside absolute tolerance 0.000001, before → after |
+| --- | ---: | ---: | ---: |
+| unit | 0.393695 | 0.627451 | 8,192 → 0 |
+| scaled | 0.275586 | 0.439216 | 8,192 → 0 |
+
+Keeping diffuse RGB, dissolve green and material opacity fixed isolated
+the duplicate alpha multiplication. Maximum absolute error against GLB
+alpha times material opacity fell from 0.233756 to below 0.0000001.
+This local test covers single-layer blending only. It does not establish
+a converter fix or predict sorting of overlapping transparent parts.
