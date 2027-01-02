@@ -27716,3 +27716,10 @@ No new conversion or issue report.
 The [translation control](web-report-index.md#separating-pcb-artwork-from-solid-components)
 isolated an open artwork sheet on each source and archived WEB board.
 All 274 closed shells retained positive volume. No service issue filed.
+
+### 2027-01-02 — Thin film inspection
+
+The [WEB USDZ tray](web-report-index.md#thin-film-inspection-tray)
+lost the coating thickness distinction. Centred Storm views separated
+the matte control only. Wait for documented iridescence support before
+retesting.

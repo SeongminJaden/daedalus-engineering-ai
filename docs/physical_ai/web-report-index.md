@@ -11039,3 +11039,31 @@ volume. Trimesh integration and the tetrahedral sum agreed within
 0.000001 mm³. Both results were within 0.0003 mm³ of the corresponding
 source shell sum. Estimating actual payload mass would also require
 material densities and accounting for any overlapping solids.
+
+## Thin film inspection tray
+
+January 2 KST, Greneta WEB Converter → USDZ → Run Free.
+The synthetic `film-tray-001` GLB passed validation and the output
+passed usdchecker. Four 100 mm discs have metallic factor 0.85.
+Three.js read KHR_materials_iridescence at strength 1 and film IOR
+1.45 on the first pair, with thickness maxima of 180 and 360 nm.
+A bare reference shares their roughness of 0.18. A matte reference
+uses 0.60.
+
+USDZ materials 41 and 42 have identical Preview Surface inputs and
+no film thickness parameter. A single wide Storm render produced
+different highlights at different positions. To control for position,
+centre the orthographic camera over each disc at X = −172.5, −57.5,
+57.5 and 172.5 mm, Y = 0, Z = 1 m, looking down −Z. Set both apertures
+to 1.15, clipping to 0.01 and 10 m and width to 230 pixels. Use
+usdrecord with Storm and its camera light. Compare the central
+100 × 100 RGB pixels of each PNG with the first.
+
+Both the second coating and bare reference matched all 10,000 pixels.
+The matte control differed at all 10,000. Keep the GLB when film
+thickness is a training label. This documents an interchange limit
+under one lighting setup. No physical reflectance measurement or
+commitment to extension support was available. No report filed.
+
+- GLB SHA-256 `6db4c57b196bd9906131b5c6af43daa08c81acd78431558e3c9b6b811ae7892b`
+- USDZ SHA-256 `aa72aea9fbf7a1b27f7800ab5295e616adbd6c869a13517f57b8a8dcc95c39cc`
