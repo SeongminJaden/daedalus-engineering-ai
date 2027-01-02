@@ -10017,3 +10017,24 @@ Each panel returned D328 across all 16 cells. Reversing the scan gave
 positions. The pattern is constant along V, so it cannot detect a vertical flip.
 
 OBJ ZIP SHA-256 `011e5ca45128122bd6097df27aa55106935ed3471abbcd452870eb34c3a4e0c7`.
+
+## Whole-shell orientation across WEB STL deliveries
+
+The [facet-normal comparison](#facet-normals-after-stl-coordinate-rounding)
+cannot detect a shell whose winding and stored normals both reverse.
+On January 2 we checked 22 archived binary STLs whose SHA-256 digests
+appear in this index. The sample comprised 3,565,308 triangles.
+
+Load with Trimesh 5.2.2 and processing disabled. Merge positions at ten
+decimal places ignoring normals, then split by face adjacency with
+`only_watertight=False, repair=False`. Check that each file's component
+face counts sum to the original count. Exclude 67 components that failed
+the watertightness test. Another 46 components in the solar row had zero
+volume and cannot establish orientation. The remaining 1,113 components
+all had consistent winding and positive signed volume.
+
+As a control, reversing every triangle of the bearing housing changed
+its signed volume from +176461.34 to −176461.34 cubic file units while
+preserving watertightness and winding consistency. The sign test detects
+this reversal. It does not establish the intended orientation of nested
+cavities or whether separate parts overlap.

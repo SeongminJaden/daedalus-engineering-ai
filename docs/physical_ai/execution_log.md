@@ -27382,3 +27382,10 @@ geometric interference. No new conversion or report.
 Both [WEB OBJ labels](web-report-index.md#sorter-routing-through-obj-face-indices)
 decoded to the source word D328 using the delivered face and material
 bindings. The packed UVs agreed with the float control. No issue was filed.
+
+### 2027-01-02 — Whole-shell orientation across WEB STL deliveries
+
+The [archive review](web-report-index.md#whole-shell-orientation-across-web-stl-deliveries)
+found no negative signed volume among the closed, nonzero-volume components
+in 22 indexed deliveries. A reversed housing provided the negative control.
+No new upload or report.
