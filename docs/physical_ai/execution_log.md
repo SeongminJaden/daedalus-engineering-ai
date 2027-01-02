@@ -27541,3 +27541,9 @@ A [local roughness swap](web-report-index.md#clearcoat-width-under-a-roughness-s
 separated highlight width from panel position in the archived USDZ.
 The narrow peak moved outside the centre probe on the right panel.
 No new conversion or issue submission.
+
+### 2027-01-02 — Stereo inspection from OBJ
+
+The [WEB OBJ tag plane](web-report-index.md#stereo-depth-from-the-obj-tag-plane)
+supported ID 17 detection in both external views. All four depth errors
+were below 0.11 mm. Both mirrored controls rejected the tag. No issue filed.

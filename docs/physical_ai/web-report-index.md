@@ -10523,3 +10523,25 @@ calibration bands gave identical signals before rounding.
 A three-code edge detector could therefore flag the smooth ramp under
 these assumptions. The calculation excludes optical blur, sensor noise,
 texture filtering and tone mapping. No camera or renderer was measured.
+
+## Stereo depth from the OBJ tag plane
+
+On January 2 the WEB Converter (Greneta, Run Free, OBJ) returned
+`stereo-cell-001.zip` with SHA-256
+`a634bf58a28a9795a11908fd730090660eff469471f6a6df222ab38243e21a79`.
+The [stereo GLB](#stereo-inspection-of-the-high-detail-workcell)
+passed validation without warnings or errors. Supply its Left and
+Right poses externally. The OBJ tag17 faces pair vertices 1–4 with
+UVs 1–4. Material_2 (stored as `material_2`) binds a 160 × 160 diffuse map.
+
+Project those four vertices with focal length 1280 px and principal
+point (639.5, 479.5). Map (u, v) to (160u − 0.5, 159.5 − 160v) in
+the texture. Use OpenCV 4.11 warpPerspective with bilinear sampling
+on a white 1280 × 960 canvas. The [SUBPIX detector](#stereo-depth-from-detected-tag-corners)
+decoded ID 17 once per view and found nothing after horizontal reflection.
+
+The four corresponding corners gave disparities of 153.6123 to
+153.6332 px and vertical residuals below 0.0035 px. With a 60 mm
+baseline, the depth estimates were 499.892 to 499.960 mm against
+500 mm nominal. This isolated projection excludes occlusion and
+lighting. It does not compare full-scene renderers.
