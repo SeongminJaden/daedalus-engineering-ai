@@ -27605,3 +27605,9 @@ cleared at 2° and interfered at 3°. No new conversion or report.
 The [archived ramp comparison](web-report-index.md#wet-ramp-labels-from-diffuse-colour-alone)
 found 65 diffuse colours shared by wet and dry regions. Both USDZ
 roughness encodings preserved the same label mask. No new report.
+
+### 2027-01-02 — Stamped flange registration
+
+Both [WEB STL datums](web-report-index.md#two-locating-pins-on-the-stamped-flange)
+retained the source clearance and interference signs at 176 mm pitch.
+The nominal polygon independently confirmed the interference. No issue filed.

@@ -10689,3 +10689,25 @@ Across the full map, RGB (124, 122, 116) occurred at 1,431 wet and
 1,297 dry positions. The ambiguity exists in the source diffuse image.
 Retain the packed map for these labels. Spatial context could change
 the result. No physical friction or vehicle behaviour was measured.
+
+## Two locating pins on the stamped flange
+
+On January 2 WEB Converter (Greneta, Run Free, STL) processed the
+[compact flange](#weld-flange-001) with zero GLB validation errors
+and one tangent warning. The geometry check uses no shading data.
+Both meshes had 3,280 triangles. The 164,084-byte STL had SHA-256
+`f0d36179a6deef6badd8ec62fb9d439145f0042552e4dd988fa2818a5aa7c1a9`.
+
+Use the 256 × 128 mm outline to confirm scale and map STL coordinates
+to (x, z, −y). Section at Z = −0.75 mm. For each fixed centre (±88, 14)
+mm, minimize distance over entire section segments and subtract the
+pin radius. Both datums gave the same signed radial margins.
+
+| Pin diameter | Compact GLB | WEB STL |
+| --- | ---: | ---: |
+| 11.980 mm | +6.7851 µm | +6.7846 µm |
+| 12.000 mm | −3.2149 µm | −3.2154 µm |
+
+The nominal 96-sided opening has apothem 6 cos(π/96) = 5.996788 mm.
+The larger gauge already interferes in the source. These section
+measurements exclude sheet deformation and manufacturing tolerances.
