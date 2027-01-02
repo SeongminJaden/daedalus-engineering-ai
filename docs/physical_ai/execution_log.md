@@ -27503,3 +27503,9 @@ No new service operation or issue.
 The [paired WEB USDZ render](web-report-index.md#polarity-on-inverted-inspection-boards)
 preserved all three polarity marks under both transforms. Hiding them
 changed 2,837 pixels per board. No report was filed.
+
+### 2027-01-02 — Stacked carton separation in STL
+
+The [WEB pallet return](web-report-index.md#stacked-carton-separation-in-stl)
+retained all 18 cartons. Local vertex welding connected the touching
+layers into six stacks. No converter defect was established.

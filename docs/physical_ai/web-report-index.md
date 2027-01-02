@@ -10399,3 +10399,31 @@ original board. The hidden controls establish that the visible frames
 agree on the markings as well as the board outline.
 
 USDZ SHA-256 `dc03024edb71b95867c8ddfd4d42cf7da7d77e3852b1e4b2a355ca0969d9c9ae`.
+
+## Stacked carton separation in STL
+
+On January 2, WEB Converter (Greneta, Run Free, STL) exported the
+[wrapped pallet](#pallet-access-001). The source GLB passed validation
+without errors or warnings. Convert STL coordinates to (X, Z, −Y) in
+millimetres. Before welding, match each source triangle centroid in
+world space to the nearest STL centroid. All 396 matches were distinct.
+The largest absolute coordinate difference after cyclic corner alignment
+was below 0.0001 mm. The film is a separate closed box in the source.
+
+For the 18 cartons, compare bounds of immediate neighbours along
+each axis while holding the other two coordinates fixed.
+
+| Direction | Pairs | Gap (mm) |
+| --- | ---: | ---: |
+| Across pallet | 12 | 5.000000 |
+| Front to back | 9 | 4.000014 |
+| Between layers | 12 | 0 |
+
+Welding identical carton corners reduced 144 positions to 96. The
+undirected graph of triangle edges then had six connected components,
+one per stack. A depalletizing planner using connectivity alone would
+therefore see six loads. All 18 sets of carton surfaces were present
+when matched against the source. The source is required for this
+identity check because STL lacks the original scene hierarchy.
+
+STL SHA-256 `21b631beafe9e62ad4b53e83f0b0ad2bcd510082f2f2a3dc89aebef846c892cb`.
