@@ -10467,3 +10467,26 @@ three boundary edges in each control. This establishes surface closure
 for the bushings alone. The test did not evaluate assembly contact.
 
 STL SHA-256 `e3d5514be5fafdf7b2322cb6644c95c0a368aae337491850a1abf906b1128e4c`.
+
+## Sleeve highlight sensitivity to axial sampling
+
+We used the [archived roughness maps](#bearing-sleeve-roughness-precision)
+to simulate a line scan along one sleeve generator. View and directional
+light were symmetric at 60° from the surface normal. For unit Fresnel
+reflectance, GGX with separable Smith masking and α = r² gives a linear
+signal proportional to `(2 / (1 + sqrt(1 + 3 r⁴)))² / r⁴` at this angle.
+Here r is the normalized green sample. Exposure mapped the first source
+ramp sample to 127.5 on a linear 8-bit scale for both maps.
+
+Average groups of 16 or 32 consecutive ramp rows before rounding to
+the nearest integer. These spans correspond to 1 or 2 mm. For each
+group size, shift the first group by every integer offset below that
+size and discard incomplete groups. The largest adjacent change was
+one code for every source offset and three to six for the WEB USDZ.
+With groups aligned to the ramp start, three transitions reached at
+least three codes in the delivery and none did in the source. The four
+calibration bands gave identical signals before rounding.
+
+A three-code edge detector could therefore flag the smooth ramp under
+these assumptions. The calculation excludes optical blur, sensor noise,
+texture filtering and tone mapping. No camera or renderer was measured.

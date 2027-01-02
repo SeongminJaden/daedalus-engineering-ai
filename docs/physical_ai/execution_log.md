@@ -27521,3 +27521,10 @@ source colour factor restored the control mask. No repeat submission.
 The [WEB closure test](web-report-index.md#seating-workcell-stl-closure)
 passed for all 36 bushings. Each single-face deletion control exposed
 three boundary edges. No defect report was warranted.
+
+### 2027-01-02 — Bearing finish inspection
+
+A [simulated line scan](web-report-index.md#sleeve-highlight-sensitivity-to-axial-sampling)
+tested the archived sleeve at 1 and 2 mm sampling intervals. The largest
+step remained at least three codes for every delivery alignment and one
+code for the source. No additional conversion or issue submission.
