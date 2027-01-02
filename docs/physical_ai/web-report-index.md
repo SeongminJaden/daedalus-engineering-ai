@@ -11199,3 +11199,31 @@ The review screen showed Ready to run alongside a charge-on-start
 notice. Its 0:03 estimate covered reduction only. No numeric credit
 quote appeared. The scheduled maintenance notice was still visible
 on workspace entry. No job was started and no output was evaluated.
+
+## Numbered valve caps in OBJ
+
+January 3 KST, WEB Converter → Greneta → OBJ → Run Free. The
+synthetic `valve-bank-001` GLB passed validation without errors or
+warnings. Three valve caps at X = −65, 0 and 65 mm use red, blue and
+green to identify separate circuits. The first two material names
+contain a literal number sign. The third controls for spaces alone.
+
+| Cap centre X (mm) | OBJ usemtl and MTL newmtl | Diffuse RGB | Faces |
+| ---: | --- | --- | ---: |
+| −65 | `Zone #1` | 255, 0, 0 | 512 |
+| 0 | `Zone #2` | 0, 0, 255 | 512 |
+| 65 | `Zone 3` | 0, 255, 0 | 512 |
+
+Three.js r187 OBJLoader with MTLLoader and Trimesh 5.2.2 with
+`group_material=False` recovered all three assignments. Match by
+centroid at Z = 29 mm because the readers differ in object naming.
+
+As a local control, strip each line from the first number sign onward
+in both files before loading with Three.js. The first two names then
+collapse to `Zone`. All 512 faces of the red cap turn blue, moving the
+nearest blue choice for a picker at X = −65 mm by 65 mm. This arose
+only after editing the text in memory. No report filed. Revisit on
+a material naming change or a failure in an unmodified reader.
+
+- GLB SHA-256 `b82c9d94a8c0eca12df1f14bc6640fb3e8b0a8ceb2e51f430ea7c03f1c6bc15b`
+- ZIP SHA-256 `451334d48e85f000141feca6326abae1d958e2eba18a28eaf8bce46ade8e913a`

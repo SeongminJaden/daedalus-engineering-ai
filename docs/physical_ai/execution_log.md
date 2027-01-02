@@ -27768,3 +27768,9 @@ the original camera and foil inputs. No repeat submission.
 [Draft 1017](web-report-index.md#optimizer-preflight-during-maintenance)
 reopened with the expected project, triangle count and output type.
 Pricing remained unresolved. No new upload or optimization.
+
+### 2027-01-03 — Numbered valve bank
+
+Both readers preserved three [WEB OBJ cap assignments](web-report-index.md#numbered-valve-caps-in-obj).
+Only the local comment-stripping control changed the selected valve.
+No defect reported.
