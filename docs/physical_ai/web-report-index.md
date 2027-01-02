@@ -10084,3 +10084,22 @@ grip-finish, pad-hand and relief-uv. The three opacity reads select alpha
 on textures marked sRGB. The declaration alone cannot establish how a
 renderer processes alpha. This audit covers existing links and cannot
 detect a source map omitted during export or a reversed tangent basis.
+
+## Spiral feed track orientation in USDZ
+
+On January 2, WEB Converter (Greneta, Run Free, USDZ) processed the
+[same GLB as the STL trial](#spiral-feed-track-winding). The package
+passed usdchecker. Both OpenUSD meshes were right-handed with subdivision
+disabled. Apply the world transforms and project the oriented triangle
+area vectors onto the source +Z axis. Both the strip and list gave 2,048
+positive projections, a summed area of 28,273.625 mm² across two turns
+and 80 mm of rise.
+
+After removing the respective −120 and +120 mm X offsets, nearest
+centroid matching gave 2,048 unique source matches per track. The
+largest coordinate difference over the best cyclic corner order was
+below 0.000008 mm. Locally reversing alternate triangles produced
+1,024 negative projections per track without changing the rise. This
+control tests sensitivity to strip parity independently of the bounds.
+
+USDZ SHA-256 `48b142642775c9bfeed2ba51a49c825fa08e0fe4ec46a80ed4e73c4407a75748`.

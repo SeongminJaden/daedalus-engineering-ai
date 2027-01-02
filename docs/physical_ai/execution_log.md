@@ -27401,3 +27401,9 @@ ID 17. A vertically flipped control failed detection. No issue was filed.
 Across 74 indexed WEB packages, [82 direct texture connections](web-report-index.md#usdz-texture-channels-and-colour-spaces)
 separated RGB colour from raw normal and packed material data. No new
 channel-selection issue emerged. This was an offline review.
+
+### 2027-01-02 — Spiral feed track orientation in USDZ
+
+The [WEB USDZ result](web-report-index.md#spiral-feed-track-orientation-in-usdz)
+preserved the orientation of all 4,096 contact triangles. The strip and
+list agreed with the source and the earlier STL check. No issue was filed.
