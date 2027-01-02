@@ -27395,3 +27395,9 @@ No new upload or report.
 The [WEB OBJ return](web-report-index.md#avif-workcell-marker-in-obj)
 preserved the marker pixels and binding. A simulated 40° view recovered
 ID 17. A vertically flipped control failed detection. No issue was filed.
+
+### 2027-01-02 — USDZ texture channel audit
+
+Across 74 indexed WEB packages, [82 direct texture connections](web-report-index.md#usdz-texture-channels-and-colour-spaces)
+separated RGB colour from raw normal and packed material data. No new
+channel-selection issue emerged. This was an offline review.

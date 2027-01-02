@@ -10058,3 +10058,29 @@ Flipping the PNG vertically before projection prevented detection.
 This isolated marker test excludes workcell occlusion and lighting.
 
 OBJ ZIP SHA-256 `9674d898637686311f58f25ad81d8bbf8a14cba88d5570fe32ebb99aeda343dc`.
+
+## USDZ texture channels and colour spaces
+
+On January 2, OpenUSD traversal covered 74 distinct WEB USDZ archives
+with an indexed SHA-256 and model.usda as the first member. Of 162
+UsdPreviewSurface shaders, the direct connections to UsdUVTexture
+spanned 34 packages. Count each connected input once, regardless of
+how many meshes use the shader.
+
+| Surface input | Texture output | sourceColorSpace | Connections |
+| --- | --- | --- | ---: |
+| diffuseColor | rgb | sRGB | 45 |
+| emissiveColor | rgb | sRGB | 5 |
+| opacity | a | sRGB | 3 |
+| roughness | g | raw | 10 |
+| metallic | b | raw | 10 |
+| occlusion | r | raw | 2 |
+| normal | rgb | raw | 7 |
+
+For each input, follow GetConnectedSource and inspect the output name
+and the upstream shader's sourceColorSpace. All seven normal connections
+used RGB scale 2 and bias −1, mapping a stored 0.5 to zero. These covered
+grip-finish, pad-hand and relief-uv. The three opacity reads select alpha
+on textures marked sRGB. The declaration alone cannot establish how a
+renderer processes alpha. This audit covers existing links and cannot
+detect a source map omitted during export or a reversed tangent basis.
