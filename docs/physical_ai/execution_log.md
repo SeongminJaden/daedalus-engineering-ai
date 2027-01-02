@@ -27470,3 +27470,10 @@ delivery. This measurement adds no new Desktop session or issue.
 The [full-frame comparison](web-report-index.md#wrist-gripper-silhouette-in-stl)
 found no source-to-STL silhouette change. The 12 mm camera offset control
 changed 208,998 pixel classifications. No issue was filed.
+
+### 2027-01-02 — Optimizer restart preparation
+
+Revalidated the local tag-turn GLB against the recorded candidate hash
+with zero validator errors or warnings. The [campaign queue](web-industrial-campaign.md#first-optimizer-check-after-maintenance)
+now separates draft identification, price confirmation and motion checks.
+The maintenance notice remained visible. No optimization was started.

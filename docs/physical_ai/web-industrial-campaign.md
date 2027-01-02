@@ -34,6 +34,38 @@ Optimizer tab. Check other tools independently.
 Hold Meshy Print Analyze at the [file transfer consent step](execution_log.md#2026-12-31--mirrored-jaw-print-analysis).
 Keep the browser-local Greneta converter available independently.
 
+### January 2 reply queue
+
+The two latest reports below appeared as New on January 2 KST. They
+are separate from the five USDZ reports marked In progress. Match the
+receipt title and date before sending any follow-up. Wait for a relevant
+fix or organizer request before converting either input again.
+
+| Report title | First check on a fresh, unmodified delivery |
+| --- | --- |
+| OBJ drops all four edges of an unindexed LINE_LOOP weld path | [Check coverage](web-report-index.md#retesting-subdivided-weld-paths) of all three 200 mm paths. Allow straight subdivisions. Reject gaps, overlaps and extra segments. |
+| USDZ default-prim reference drops all 147 workcell material bindings | [Reference the default prim](web-report-index.md#material-scope-when-referencing-a-workcell) without the local wrapper. Compare all 147 bindings with direct open, then check ID 17 and ordered corners. |
+
+### First Optimizer check after maintenance
+
+Resume [draft 1017](web-report-index.md#saved-tag-turn-draft-restoration--28-december-2026)
+only if it restores workcell-tag-turn-001, 499,146 triangles, with GLB
+output. The history name `source` alone cannot establish identity. The
+[local source hash](workcell-tag-turn-v1.json) matched on January 2.
+The preflight did not expose a server digest. Avoid another upload.
+
+Require a numeric credit quote and reconcile the balance, commitments
+and spending limits before starting. The [reduction time estimate](web-report-index.md#draft-1017-pricing-follow-up-30-december-2026)
+does not establish the price. If the quote remains absent, leave the
+draft unstarted and follow the existing pricing inquiry.
+
+For a returned GLB, compare the [tag yaw and both pin lifts](workcell-tag-turn.md#independent-playback-of-the-source)
+at 0.375, 0.625, 0.875 and 1.000 s. The [interpolation control](workcell-tag-turn.md#between-key-interpolation-control)
+shows why keyframes alone miss a 10.066 px error. Keep that synthetic
+error separate from measured delivery results.
+
+### Other open checks
+
 1. The [platform labels](web-report-index.md#historical-platform-labels)
    for WEB 346, 348 and 400 now agree. Keep the existing inquiry open
    for an organizer reply. No scoring change has been confirmed.
@@ -48,7 +80,6 @@ Keep the browser-local Greneta converter available independently.
    inspect a distinct sector from the rotating matrix.
    The WEB 409 report-size question is pending. Avoid separate issues
    for similar fields on other jobs. Job 407 predates the animation update.
-   Prioritize the existing animated workcell draft once a quote is visible.
    WEB 386 preserved the cavity. Hold its QA discrepancy for stage
    clarification. The old 388 display matches the historical caveat.
    Do not file it again. Draft 771 now restores after loading. The
