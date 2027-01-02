@@ -10777,3 +10777,34 @@ its projected footprint unchanged but excluded it from seating.
 The other three axial gaps remained zero. The overlap measures
 geometric registration only. It does not estimate preload or contact
 pressure.
+
+## Masked bushing visibility in WEB OBJ
+
+On January 2 WEB Converter (Greneta, Run Free, OBJ) processed the
+[masked workcell](#masked-bushing-camera-rays) with a current-pose
+notice. The GLB passed validation with no errors or warnings. The
+4,327,404-byte ZIP had SHA-256
+`2030cbc648f580db27eb64c14fa3fc8d3a2f3e0d036f7f583d5d2484b9049918`.
+
+Apply the source node translation of approximately −70 mm along X to
+the local coordinates of bushing-3-7. The first OBJ position and UV
+indices were 26497 and 1705 respectively. Resolve the indices separately
+and replace V with 1 − V. Across 3,376 triangles the maximum ordered
+corner displacement was 0.073 µm or less. The map_d samples matched
+the embedded binary alpha exactly.
+
+Use the [ray test](../../scripts/screen_web_mask_camera.py) with the
+same 32 × 32 grid in the source world bounds for each comparison.
+Of 756 side rays hitting geometry, the following reached the rear plane.
+
+| Positions | UVs | Through mask | Changed states from source |
+| --- | --- | ---: | ---: |
+| GLB | GLB | 192 | 0 |
+| GLB | OBJ | 198 | 10 |
+| OBJ | GLB | 190 | 10 |
+| OBJ | OBJ | 190 | 6 |
+
+All 700 axial hits stayed blocked. Forcing the OBJ mask opaque closed
+all side openings. The mixed inputs isolate sensitivity to both position
+and UV precision. This is a local sampling result on one part, without
+scene occlusion or renderer filtering. No defect report was filed.

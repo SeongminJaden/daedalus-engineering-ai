@@ -27635,3 +27635,10 @@ control passes. No repeat conversion or report.
 All four [WEB OBJ head and nut pairs](web-report-index.md#fastener-seating-area-in-the-threaded-workcell)
 retained projected overlap within 0.00061 mm² of the source.
 An axial lift excluded the intended station. No repeat submission.
+
+### 2027-01-02 — Visibility through the masked bushing
+
+The [WEB OBJ ray comparison](web-report-index.md#masked-bushing-visibility-in-web-obj)
+found six changed side-view states despite an identical alpha map.
+All axial states matched. Local substitutions isolated sensitivity
+to both geometry and UVs.
