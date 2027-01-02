@@ -27295,3 +27295,9 @@ The [WEB terminal STL](web-report-index.md#battery-probe-clearance-in-stl)
 preserved the rigid probe fit at all four tested offsets. Small coordinate
 differences defeated exact vertex matching. Sections and a separate
 end-face calculation confirmed the fit without repair. No issue filed.
+
+### 2027-01-02 — Directional metal finishes
+
+The [WEB USDZ](web-report-index.md#brushed-metal-direction-in-usdz)
+preserved the roughness control but produced identical highlights for
+orthogonal brush directions in Storm. No separate defect claim.

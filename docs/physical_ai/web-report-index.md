@@ -9713,3 +9713,39 @@ the common X shift at fixed pitch. The end faces admit −0.24909659
 to −0.10090379 mm. No geometry repair was applied.
 
 STL SHA-256 `db3c7990bcfa64383796e7b9f9ef919d96a350d8c7e120756f2b95d3546441e0`.
+
+## Brushed metal direction in USDZ
+
+On January 2 KST, WEB Converter (Greneta, USDZ, Run Free) exported
+[brush-axis-001.glb](brush-axis-001.glb). The synthetic GLB passed
+validation without warnings or errors. The USDZ passed usdchecker.
+
+The four 40 mm squares face +Z. Three.js r187 GLTFLoader read
+KHR_materials_anisotropy strength 0.8 and rotations 0 and π/2 on the
+first two, with +X tangents. The last two supply isotropic controls.
+The flattened Preview Surface inputs for materials 35 and 36 were
+identical. Neither retained a brush direction.
+
+| Finish | Roughness | Storm linear blue |
+| --- | ---: | ---: |
+| Along X | 0.3 | 24.488 |
+| Along Y | 0.3 | 24.488 |
+| Smooth control | 0.3 | 24.488 |
+| Matte control | 0.7 | 0.860 |
+
+Centre an orthographic camera 1 m above each square, looking down −Z.
+Use a 30 mm square field, clipping at 0.01 and 10 m, and a distant light
+rotated 20° about Y with intensity 10,000 and angular diameter 0.53°.
+Disable the camera light and colour correction in usdrecord. Average
+the central 10 × 10 pixels of each 128 × 128 EXR.
+
+The direction matters for simulated surface inspection. With Three.js
+roughness parameters 0.6724 and 0.09 and a half-vector tilted 10° in
+the XZ plane, the anisotropic GGX normal distribution term differs by
+a factor of 20.49 between the two directions. This calculation isolates
+one shader term. It does not predict the full rendered intensity ratio.
+The exported representation preserved roughness contrast only. Treat
+this as a material translation limitation pending a feature commitment.
+
+- GLB SHA-256 `4a6371b0642147708b16769dda0cf3a1fa0c6623230617c970677c1bc8050be4`
+- USDZ SHA-256 `7394a20847cc34ff7a7adf40b95383d1f514fc55c9c635ac7f4841fcc7b5a6e7`
