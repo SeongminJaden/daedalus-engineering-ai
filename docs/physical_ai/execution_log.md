@@ -27212,3 +27212,10 @@ The [exit margin check](web-report-index.md#tilted-gauge-through-the-pipe-flange
 matched the source decisions across three archived WEB formats at all
 16 bolt holes. The input polygon explains the 1.6° interference.
 No new report or conversion was needed.
+
+### 2027-01-02 — Stereo tag localization
+
+[Rendered WEB camera views](web-report-index.md#stereo-depth-from-detected-tag-corners)
+returned tag 17 in all three frames. Subpixel refinement reduced the
+absolute stereo depth error from 1.961 to 0.263 mm in this scene.
+No conversion rerun or issue submission was needed.

@@ -9360,3 +9360,30 @@ Each hole is evaluated independently using its own worst heading.
 At 1.6° the circular design clears but every tessellated opening
 interferes under its worst heading. The sign change is present in
 the source. This rigid model excludes chamfers, deformation and force.
+
+### Stereo depth from detected tag corners
+
+On January 2 KST, render the [archived stereo workcell](#stereo-inspection-of-the-high-detail-workcell)
+using Apple Storm and each embedded camera. For example, run
+`usdrecord -r Storm --camera Left -w 1280 stereo-cell-001.usdz Left.png`
+and substitute Center and Right for the other views.
+
+OpenCV 4.11 ArucoDetector with DICT_APRILTAG_36h11 detected ID 17
+once per 1280 × 960 grayscale frame. Horizontal reflection eliminated
+all detections. Vary only DetectorParameters.cornerRefinementMethod.
+Match the four corners by decoded index. With disparity d in pixels
+(left column minus right column), depth in mm is 1280 × 60 / d.
+
+| Refinement | Disparity (px) | Estimated depth (mm) | Maximum vertical mismatch (px) |
+| --- | ---: | ---: | ---: |
+| NONE | 153.000 | 501.961 | 0 |
+| SUBPIX | 153.681 | 499.737 | 0.0182 |
+| APRILTAG | 153.998–154.005 | 498.685–498.709 | 0.0050 |
+
+OpenCV triangulatePoints with parallel cameras agreed with the disparity
+calculation to within 0.000001 mm. SUBPIX gave the closest estimate to
+the 500 mm reference in these frames. Its centre-camera corners were
+within 0.080 px per coordinate of the stereo midpoints. Integer corners
+gave zero vertical mismatch yet overestimated depth by 1.961 mm.
+The same USDZ produced all three estimates. This isolates sensitivity
+to corner localization and does not measure physical camera accuracy.
