@@ -27257,3 +27257,9 @@ No issue filed.
 [Principal moments](web-report-index.md#conveyor-mass-distribution-across-web-and-desktop)
 computed from the archived WEB and Desktop meshes agreed with the source
 within 0.36 ppm at uniform density. No new service run or issue filed.
+
+### 2027-01-02 — Oblique inspection of dielectric coupons
+
+A [symmetric camera and light sweep](web-report-index.md#angle-dependence-of-the-specular-correction)
+showed that the frontal IOR correction loses contrast at both 60° views.
+This offline result qualifies the existing report. No duplicate filed.

@@ -9542,3 +9542,32 @@ used by a physics solver.
 
 Desktop high-poly USDZ SHA-256
 `6474b2a491a185f2127bf10b6b262aa3505b73255ac18c4abced57470d5004cf`.
+
+## Angle dependence of the specular correction
+
+The [local IOR substitution](#specular-calibration-in-usdz) produced a
+reference-to-high intensity ratio of 0.257 at normal incidence. At 60°
+the ratio rose above 0.58 from either side. A correction calibrated on a
+frontal image can therefore change the apparent contrast during a wrist
+camera sweep.
+
+| Camera yaw | Archived USDZ | Local IOR substitution |
+| ---: | ---: | ---: |
+| −60° | 1.000 | 0.586 |
+| −30° | 1.000 | 0.262 |
+| 0° | 1.000 | 0.257 |
+| +30° | 1.000 | 0.262 |
+| +60° | 1.000 | 0.605 |
+
+For this separate Storm test, disable the camera light with
+`usdrecord --disableCameraLight`. Place the orthographic camera at
+(sin θ, 0, cos θ) m with Y rotation θ and a distant light at Y rotation
+−θ, intensity 10,000 and angular diameter 0.53°. Retain the 800 × 800
+linear EXR and 160 mm field from the replay. Average blue over a 10 × 10
+window centred on each projected front face at z = 2.5 mm. Divide the
+reference mean by the high mean in each frame. The unchanged high coupon
+gave identical means in both passes at every angle.
+
+These ratios include diffuse light and interpolated normals. They are
+renderer measurements, not pure Fresnel coefficients. No GLB reference
+render was used to estimate an angular error.
