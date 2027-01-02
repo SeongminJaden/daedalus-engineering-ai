@@ -27484,3 +27484,9 @@ The [workcell ray comparison](web-report-index.md#blended-bushing-visibility-in-
 showed how a binary alpha image can produce fractional values after
 filtering. Applying both OBJ maps changed 32 side-view rays by over
 0.01. The existing report covers this behaviour. No duplicate was filed.
+
+### 2027-01-02 — Cable terminals in direct USDZ conversion
+
+The [WEB converter output](web-report-index.md#cable-terminal-fit-after-direct-usdz-conversion)
+preserved positive clearance at both ends of the synthetic cable.
+The earlier Optimizer results remain separate. No issue was filed.

@@ -10334,3 +10334,25 @@ on the delivered geometry. The effect depends on the reader. The existing
 dual-alpha report covers this mechanism.
 
 OBJ ZIP SHA-256 `ac552e43fcc82cb9334c6f1b651c6491be36752d972b92598776c79d49cf7ae1`.
+
+## Cable terminal fit after direct USDZ conversion
+
+On January 2 KST, WEB Converter (Greneta, Run Free, USDZ) processed
+the [original cable](cable-sweep-001.glb). The source passed glTF
+validation without warnings or errors. The package passed usdchecker.
+OpenUSD resolved one unsubdivided mesh with 6,188 triangles.
+
+Apply its world transform and repeat the [terminal envelope check](#cable-terminal-envelopes)
+in millimetres. For the hypothetical 3.050 mm sleeve radius, the
+left margin was +25.872 µm and the right margin was +25.873 µm.
+Intersecting triangle edges with the two end planes and including
+vertices inside each slab agreed with Trimesh plane sections to
+within 0.001 µm. The maximum absolute coordinate difference between
+corresponding triangle corners was 0.477 µm.
+
+The direct USDZ conversion preserved both clearance signs. The left
+interference seen in Optimizer jobs 617 and 619 therefore did not
+recur on this separate conversion route. No optimizer rerun was made.
+
+- GLB SHA-256 `839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790`
+- USDZ SHA-256 `f91f2271760e169393cd52b97de5be08c25d06c4abc44462e84882e5f6442c36`
