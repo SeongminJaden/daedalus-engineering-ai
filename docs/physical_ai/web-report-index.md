@@ -9511,3 +9511,34 @@ agreed. The largest difference in first-hit distance was 0.468 µm at
 +30°. The two extreme views exposed probes 23–28 and 18–24 respectively.
 The STL preserves those sight lines. It carries no artwork for deciding
 which visible probes show the direction of rotation.
+
+## Conveyor mass distribution across WEB and Desktop
+
+The [WEB sections](#conveyor-web-usdz-sections) sampled three planes.
+To check the entire assembly, we integrated the eight closed roller
+meshes at the [Desktop estimate](app-field-study.md#conveyor-mass-accounting)
+of 1,000 kg/m³. Principal moments about each assembly's centre of mass
+are in kg·m², ordered from smallest to largest.
+
+| Geometry | Triangles | I₁ | I₂ | I₃ |
+| --- | ---: | ---: | ---: | ---: |
+| Source GLB | 768 | 0.052963984 | 0.053399173 | 0.105577096 |
+| WEB USDZ | 768 | 0.052963969 | 0.053399154 | 0.105577061 |
+| Desktop USDZ | 736 | 0.052963976 | 0.053399166 | 0.105577080 |
+| Desktop high-poly USDZ | 768 | 0.052963984 | 0.053399173 | 0.105577096 |
+
+Traverse instance proxies, transform each placed mesh once to world
+metres and centre the triangles on the combined mass centroid. For each
+triangle with vertex rows A and row sum vector s, accumulate the signed
+tetrahedron's second moment ρ det(A) (AᵀA + ssᵀ) / 120. For the sum Q,
+diagonalize trace(Q) I − Q. Trimesh agreed within 3 × 10⁻¹⁶ kg·m² per
+tensor entry. Merging positions at 12 decimal places gave the same
+displayed values as the default merge.
+
+The largest relative difference from source was 0.36 ppm on WEB and
+0.16 ppm or less on Desktop. These are geometric estimates for a rigid
+assembly. They do not measure individual roller dynamics or the inertia
+used by a physics solver.
+
+Desktop high-poly USDZ SHA-256
+`6474b2a491a185f2127bf10b6b262aa3505b73255ac18c4abced57470d5004cf`.

@@ -27251,3 +27251,9 @@ The [WEB STL export](web-report-index.md#label-roll-stl-visibility)
 preserved all 224 sampled visibility decisions across seven camera
 views of the label roll. The check covers static geometry only.
 No issue filed.
+
+### 2027-01-02 — Conveyor inertia cross-check
+
+[Principal moments](web-report-index.md#conveyor-mass-distribution-across-web-and-desktop)
+computed from the archived WEB and Desktop meshes agreed with the source
+within 0.36 ppm at uniform density. No new service run or issue filed.
