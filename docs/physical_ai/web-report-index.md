@@ -22,11 +22,13 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Workcell USDZ reference](#material-scope-when-referencing-a-workcell) | Direct open resolves all 147 visual bindings. A default-prim reference resolves none and loses [AprilTag 17](#marker-detection-after-placement). | Reference the untouched package under /Cell. Require 147 bound meshes and the same ordered marker corners as direct open. Confirm 8/8 bindings on the conveyor control. |
+| [Pad tangent sign](#authored-bitangent-direction-on-gripper-pads) | Two pads with opposite bitangent signs give identical shading. | Under both camera lights require Middle to match Control and Left to respond in the opposite direction. Keep the original normal maps and material bindings for the test. |
 | [Zero cutoff guard](#zero-cutoff-guard-colour) | A fully visible band turns grey when the source texel has zero alpha | On a fresh export require four orange lower bands and two blue then two orange upper bands without overrides. |
-| [Guard BLEND](#continuous-guard-opacity-in-obj) | Three.js r187 applies the same opacity through diffuse and dissolve maps | At column 96 check opacity 0.627451 and 0.439216 on the two strips without reader edits. |
+| [Guard BLEND](#continuous-guard-opacity-in-obj) | Three.js r187 applies the same opacity through diffuse and dissolve maps | Use the [two-background render](#rendered-opacity-control-for-the-inspection-guard) at (96, 32). Require opacity 0.627451 and 0.439216 without reader edits. |
 | [Cable routes in USDZ](#cable-routes-in-usdz) | Both route transforms are empty | Check for two ordered lines or a warning that lines are omitted. |
 | [Solar row](#solar-row-connectivity-in-stl) | Zero-area strip connectors link 24 panels | Check vertex connectivity against the list and the 23 gaps after filtering. |
-| [Specular standards](#specular-calibration-in-usdz) | Three dielectric strengths produce similar highlights | Compare effective shader inputs and linear blue patches against the normal-incidence control. Support inquiry pending. |
+| [Specular standards](#specular-calibration-in-usdz) | Three dielectric strengths produce similar highlights | Compare the three strengths at normal incidence. Use the [angle sweep](#angle-dependence-of-the-specular-correction) to distinguish a frontal match from preserved angular behaviour. |
 | [Meshopt bearing](#meshopt-bearing-import) | Preview and STL export stop at setMeshoptDecoder | Verify the compressed input loads in both paths and check the seat against the original STL. Record a support warning separately. |
 | [Tactile grid](#tactile-contact-grid-sampling) | Storm shows 144 active pixels on both USDZ panels | At the recorded scale, check for 1,024 pixels on the discrete panel and 144 on the linear control. Record any sampling warning separately. |
 | [Battery indicators](#battery-indicator-emission-in-obj) | Three.js r187 loads the OBJ emission map with a black multiplier | Load a fresh export without MTL edits. Verify that the emission term reads 1011 and that the second indicator remains dark. |
