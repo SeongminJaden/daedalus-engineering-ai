@@ -27678,3 +27678,10 @@ No issue filed. Revisit if the converter adds variant selection.
 All 48 [blade checks](web-report-index.md#blade-access-between-bushing-flanges)
 agreed between the source workcell and archived WEB STL for both widths.
 Added the section check to the Desktop plan. No new service run.
+
+### 2027-01-02 — Tote routing labels
+
+[WEB OBJ](web-report-index.md#tote-routing-labels-with-identical-texture-names)
+preserved the ordered routing IDs despite repeated texture names.
+A local swap changed two destinations while preserving the count.
+No issue filed. Revisit if texture packaging changes.

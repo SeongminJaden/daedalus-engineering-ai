@@ -10903,3 +10903,25 @@ The nominal gap is 70 − 54 = 16 mm. Source gaps spanned 15.999973 to
 of its source value. A centred 15.9 × 8 mm blade clears both sides at
 every site. The 16.1 × 8 mm control intersects both flanges. These
 section results exclude approach travel and manufacturing variation.
+
+## Tote routing labels with identical texture names
+
+January 2, Greneta WEB Converter, Run Free, GLB to OBJ ZIP.
+The synthetic `tote-tags-001` places three 80 mm square labels at
+X = −100, 0 and 100 mm. The first two embedded PNGs and both texture
+records use the name `Label`. Their ArUco 4×4 markers encode different
+destinations. The third uses `Control`. Materials have distinct names.
+The GLB validator returned zero errors and warnings.
+
+The OBJ assigned separate diffuse maps through three MTL bindings.
+Reopening both files with trimesh and sorting panels by X gave the
+same full-panel UV coordinates and identical RGB values across all
+three 192 × 192 images. For an image-space check, concatenate the maps
+in panel order and area-resample to 144 × 48. OpenCV 4.11
+`DICT_4X4_50` read **7, 23, 41** in both strips. Exchanging the first
+two maps locally produced **23, 7, 41**. Counting detections alone would
+miss both routing errors. This checks texture assignment at a fixed
+sampling scale. Perspective and camera noise were excluded.
+
+- GLB SHA-256 `eab518d4f57bcd7424a546d8613a04ed38f64dd8cd7528719f5b438478796f9f`
+- ZIP SHA-256 `dd5fff243a67f110c482685fea228dc9b10ad5564f15aa27f5c6c73b12b3a19e`
