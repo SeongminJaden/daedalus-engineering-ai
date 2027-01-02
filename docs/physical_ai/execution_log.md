@@ -27780,3 +27780,9 @@ No defect reported.
 The [WEB STL export](web-report-index.md#sealed-fixture-cavity-in-stl)
 kept both shell orientations and the 8 mm minimum wall. The signed
 volume and uniform-density centroid matched the analytic block.
+
+### 2027-01-03 — Optical phase ring
+
+The [WEB USDZ ring](web-report-index.md#optical-phase-ring-with-shared-vertices)
+retained all 116 colour boundaries and 120 sector readings. Storm
+emitted warnings without identifying an affected attribute.

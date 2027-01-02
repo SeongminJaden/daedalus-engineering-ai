@@ -11250,3 +11250,33 @@ sum of 216 cm³ and a positive centroid. Keep the inner winding
 when estimating a gripper payload. No converter issue observed.
 
 STL SHA-256 `e65775bb9a6405760535341b7f689a404b7082ad8cecac06f8a750d297a1a3c9`.
+
+## Optical phase ring with shared vertices
+
+January 3 KST, WEB Converter → Greneta → USDZ → Run Free. Three
+indexed primitives share 23,040 positions on a synthetic 100 mm OD,
+88 mm ID, 4 mm thick ring. Divide the top into 120 sectors starting
+at +X and increasing toward +Y. Even sectors 0 through 114 are dark.
+Omitting the last two dark marks creates a 15° white index gap.
+
+Both validators passed. OpenUSD resolved 5,952 white, 5,568 dark and
+34,560 body triangles. Each top sector had 96 triangles, all with
+the expected material at their centroid angle. Welding matching
+coordinates to ten decimal places in metres recovered a closed,
+consistently wound mesh of Euler characteristic zero with 116 shared
+edges between dark and white faces.
+
+Render with Storm at 920 × 920 using an orthographic camera at
+(0, 0, 1) m looking down −Z with both apertures 1.15. Sample red at
+sector centres 376 pixels from the image centre. Dark values reached
+38 and white values started at 251. Threshold 128 recovered all
+120 sectors. A one-sector circular shift in memory retained 58 dark
+marks but changed 116 decisions.
+
+Storm logged Hydra prim warnings with redacted details. Each mesh had
+23,040 positions and as many vertex normals. No cause was established.
+Revisit if an affected attribute can be isolated or the rendered code
+changes. No issue filed.
+
+- GLB SHA-256 `2d2ec647189345f9911ba5d27ba85c3e6320d0513c5e6542ed5ee7163f8b62c9`
+- USDZ SHA-256 `d65229675468ffea4e17ab2a05c0a7471dc478f77fcd1176d1f90b8dfd836943`
