@@ -11000,3 +11000,21 @@ covers rigid shaft insertion before teeth are cut.
 
 - GLB SHA-256 `439c1dd2e7e14cbc21f2a649101caf2f98efcaf96aef3aa76d4c00258a62ee32`
 - STL SHA-256 `72cb6ec7eb62c12b1355dae366d91ad2d4c77107475e0fe257448f8588105df2`
+
+## Threaded station marker registration
+
+January 2 reanalysis of the [threaded assembly](#threaded-assembly-camera-and-replay).
+Does detecting ID 17 also establish the marker's position on the part?
+
+Follow `tag17` to GLB material 0, OBJ `material_3` and USDZ
+`Material_36`. At the same four physical corners, the OBJ and USDZ
+coordinates were (u, 1−v) relative to glTF. The USD texture transform
+was identity. Both diffuse PNGs retained all 25,600 source RGB pixels
+at 160 × 160. This check uses the standalone files.
+
+As a local control, shift the downloaded USDZ image one column right
+with wraparound. Exactly 576 pixels changed. OpenCV 4.11 with
+`DICT_APRILTAG_36h11` still read ID 17, but the four corner X values
+moved from (16, 143, 143, 16) to (17, 144, 144, 17) pixels. At 100 mm
+per 160 texels that shift represents 0.625 mm on the plane. The shift
+was introduced only in memory. Neither delivery exhibited it.

@@ -27703,3 +27703,10 @@ The raw control matched. Confirmed one New receipt with three files.
 The [WEB STL sweep](web-report-index.md#gear-blank-shaft-insertion-after-stl-conversion)
 preserved all three shaft fit decisions. The largest absolute change
 was below 0.00066 µm. No report filed. Keep the coarse control local.
+
+### 2027-01-02 — Threaded station registration
+
+The [archived OBJ and USDZ](web-report-index.md#threaded-station-marker-registration)
+preserved marker pixels and corner mapping. A one-column local shift
+retained the ID while moving the marker by 0.625 mm on the part.
+No new conversion or issue report.
