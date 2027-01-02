@@ -27593,3 +27593,9 @@ The [carousel MTL](web-report-index.md#dielectric-carousel-in-obj)
 omitted all three optical densities. Direct parsing and Three.js found
 one set of material properties. One interoperability request appeared
 as New with three attachments.
+
+### 2027-01-02 — Tray placement angle
+
+The [archived OBJ rim check](web-report-index.md#square-insert-yaw-at-the-tray-rim)
+matched the source across all four trays. A centred 220 mm square
+cleared at 2° and interfered at 3°. No new conversion or report.

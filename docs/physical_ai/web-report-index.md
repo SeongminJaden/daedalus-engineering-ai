@@ -10647,3 +10647,21 @@ One Converter interoperability request appeared as New with the GLB,
 ZIP and a standard-library verifier. Check for explicit optical density
 or a loss warning on a future revision. A reader may ignore Ni even
 when the file records it.
+
+## Square insert yaw at the tray rim
+
+We compared the [high-detail OBJ](#high-detail-workcell-obj) with
+the original workcell GLB at Y = 820 mm. For each of four trays,
+intersect both opposing rim pairs with this plane. In the OBJ, read
+global face indices under each rim object and interpolate crossing
+edges. In the GLB, apply world transforms and section the meshes with
+Trimesh. Subtract opposing inner coordinates. All eight OBJ spans
+measured 228 mm. GLB spans ranged from 227.999985 to 228.000045 mm.
+
+Centre a virtual 220 mm square in each opening. For yaw θ between 0°
+and 45°, each side has margin W/2 − 110(cos θ + sin θ) mm along
+the corresponding axis of width W. In the OBJ the margin fell from
++0.2281 mm at 2° to −1.6062 mm at 3°, with first contact at 2.1233°.
+The GLB agreed in sign for both poses on all axes. This checks a
+single horizontal section. It does not establish a clear insertion
+path through the contents below.
