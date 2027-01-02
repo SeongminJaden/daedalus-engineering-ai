@@ -9416,3 +9416,31 @@ SHA-256 in GLB and USDZ order follows.
 4d392e137cba7489b6052cff864e894e5edac52fc8276a0b060625d05c34f395
 3173292940aafbae9981c4272b417d6194ca0ffbe8e4fbb2580e9479f4a1098e
 ```
+
+### Solar reflector normals after joint rotation
+
+On January 2 KST, WEB Converter → Greneta → USDZ (Run Free) displayed
+the current-pose notice for `reflector-001.glb`. The GLB passed glTF
+Validator with zero errors and warnings. The USDZ passed usdchecker.
+
+Model a cylindrical reflector with 33 equally spaced angles t from
+−30° to +30°. At each angle place two vertices at X = ±30 mm,
+Y = 50 sin t mm and Z = 50(cos t − 1) mm. Author the smooth normal
+(0, sin t, cos t). Connect adjacent pairs with two triangles.
+Offset the tracker by −40 mm along X and give every vertex unit
+weight on a joint rotating +60° around X with identity inverse bind.
+Bake the rotation into a second reflector at X = +40 mm.
+
+OpenUSD returned 66 points and 66 normals per reflector. After adding
+80 mm to tracker X, the largest coordinate difference was below
+0.000001 mm. For every vertex, atan2(normal Y, normal Z) matched
+t − 60° within 0.000004°. Leaving normals in their bind pose would
+produce a 60° error even with correct positions. This checks the
+static surface directions before shading.
+
+SHA-256 in GLB and USDZ order follows.
+
+```text
+300fb9b7edc052c26cc4e800899da896b7444c7b4427e400e8370b9539d4cd87
+94d8d559630c41eac12e2326588cb8450ba18f7005ac8d38e777e5be6be07707
+```

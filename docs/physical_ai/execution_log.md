@@ -27225,3 +27225,9 @@ No conversion rerun or issue submission was needed.
 The [WEB USDZ](web-report-index.md#two-joint-conveyor-lip) preserved
 the two-joint pose. The gate and baked reference both closed on a
 24 mm gauge at 25 mm of travel. No issue filed.
+
+### 2027-01-02 — Rotated reflector normals
+
+The [WEB USDZ](web-report-index.md#solar-reflector-normals-after-joint-rotation)
+preserved all 66 authored normal directions on the rotating tracker
+within 0.000004° of the analytic pose. No issue filed.
