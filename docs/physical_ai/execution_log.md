@@ -27497,3 +27497,9 @@ The [two-baseline comparison](web-report-index.md#dense-stereo-on-the-registrati
 used 38,416 pixels from the archived workcell views. Both pairs stayed
 within one pixel of reference disparity, with different depth errors.
 No new service operation or issue.
+
+### 2027-01-02 — Inverted PCB inspection
+
+The [paired WEB USDZ render](web-report-index.md#polarity-on-inverted-inspection-boards)
+preserved all three polarity marks under both transforms. Hiding them
+changed 2,837 pixels per board. No report was filed.

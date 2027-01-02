@@ -10378,3 +10378,24 @@ every sampled pixel. At a fixed focal length of 1,280 pixels, the shorter
 baseline reduced the number of estimates within the illustrative 1 mm
 depth tolerance. The comparison measures stereo matching on one rendered
 plane. It cannot attribute the depth errors to the WEB conversion.
+
+### Polarity on inverted inspection boards
+
+On January 2, WEB Converter (Greneta, Run Free, USDZ) exported both
+[inverted boards](#inverted-pcb-assembly-in-stl) in one package.
+OpenUSD found 276 meshes and usdchecker passed. The input passed
+glTF validation with zero errors and warnings.
+
+Repeat the [single-board Storm inspection](web-industrial-campaign.md#pcb-markings-in-storm)
+with the camera at (−50, −200, 0) mm for the double reflection and
+(+50, −200, 0) mm for the rotation. Rotate each camera +90° about X.
+Hide U1_pin_1, C1_negative and C2_negative under mountY/boardZ for
+the first view and the control_ equivalents under turned for the second.
+
+Each view lost 389 pixels at the pin-one dot and 1,224 pixels at each
+capacitor stripe. No pixel differed by more than one RGB code value
+between the two visible views or between the rotated view and the
+original board. The hidden controls establish that the visible frames
+agree on the markings as well as the board outline.
+
+USDZ SHA-256 `dc03024edb71b95867c8ddfd4d42cf7da7d77e3852b1e4b2a355ca0969d9c9ae`.
