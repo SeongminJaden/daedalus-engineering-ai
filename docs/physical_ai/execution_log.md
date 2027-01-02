@@ -27754,3 +27754,11 @@ The [WEB USDZ camera pair](web-report-index.md#gantry-camera-scale-in-storm)
 gave identical frustum predictions but different Storm images. Cancelling
 the inherited scale restored the reference span. Confirmed one New
 interoperability request with five files.
+
+### 2027-01-02 — January 2 evidence audit
+
+All seven [recent report links](web-industrial-campaign.md#january-2-reply-queue)
+resolved. The seven source hashes and seven delivery hashes matched
+the archive. Local replay reproduced the camera span, foil normal and
+filtered scan discrepancies. The [index](web-report-index.md) now links
+the original camera and foil inputs. No repeat submission.

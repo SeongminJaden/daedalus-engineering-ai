@@ -22,6 +22,9 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Gantry camera](#gantry-camera-scale-in-storm) | Storm projects a 300 mm target span to 150 px under a scaled camera parent. | Render both cameras without overrides. Require centres within 2 px of columns 350 and 650 in each view. Check the world positions separately. |
+| [Foil normals](#foil-inspection-with-a-normal-only-morph) | The default normal-only morph loses its 30° tilt. | Compare all six normals per panel against the baked 30° twin and the flat 0° control. |
+| [Filtered scan](#filtered-point-membership-in-obj) | OBJ restores a rejected point 30 mm above the scan line. | Check four filtered and five raw returns, then [count all referenced points](#whole-scene-scan-replay) to catch stray objects. |
 | [Fixture shim](#sparse-interleaved-fixture-positions) | Sparse positions produce a 1 m spike. | Require both strips to peak at 0.08 mm with 18 intact triangles each. |
 | [OBJ carousel](#dielectric-carousel-in-obj) | Three different refractive indices yield identical MTL properties. | Inspect Ni per binding. Track a warning separately from retained indices. |
 | [Closed weld paths](#closed-weld-paths-in-obj) | The loop is missing, the strip covers 200 mm and the indexed pairs cover 120 mm. | On a fresh OBJ require [exactly one traversal of each side](#retesting-subdivided-weld-paths) in all three encodings, allowing subdivisions and reversed segments. Check for open endpoints in the reader. |
@@ -11107,7 +11110,7 @@ commitment to extension support was available. No report filed.
 ## Foil inspection with a normal-only morph
 
 January 2 KST, macOS 27.3, Chrome 159.0.8154.113, WEB Converter →
-Greneta → USDZ → Run Free. The synthetic GLB passed validation without
+Greneta → USDZ → Run Free. The [synthetic GLB](foil-normal-001.glb) passed validation without
 warnings or errors. The downloaded USDZ passed usdchecker.
 
 Three 40 mm squares share positions and material. The first adds
@@ -11155,7 +11158,7 @@ These rigid geometric thresholds exclude manufacturing variation.
 ## Gantry camera scale in Storm
 
 January 2 KST, Chrome 159.0.8154.113 on macOS 27.3. WEB Converter →
-Greneta → USDZ → Run Free. Both the synthetic GLB and USDZ passed
+Greneta → USDZ → Run Free. Both the [synthetic GLB](gantry-view-001.glb) and USDZ passed
 validation. Two cameras look down −Z from (0.1, 0, 1) m with vertical
 field of view 2 atan(0.25) and aspect ratio 2. Scaled inherits X scale
 2 with local X = 0.05 m. Rigid has no scaled parent. Target centres
