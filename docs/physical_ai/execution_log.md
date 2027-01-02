@@ -27599,3 +27599,9 @@ as New with three attachments.
 The [archived OBJ rim check](web-report-index.md#square-insert-yaw-at-the-tray-rim)
 matched the source across all four trays. A centred 220 mm square
 cleared at 2° and interfered at 3°. No new conversion or report.
+
+### 2027-01-02 — Wet ramp classification
+
+The [archived ramp comparison](web-report-index.md#wet-ramp-labels-from-diffuse-colour-alone)
+found 65 diffuse colours shared by wet and dry regions. Both USDZ
+roughness encodings preserved the same label mask. No new report.

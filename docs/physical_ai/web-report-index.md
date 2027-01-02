@@ -10665,3 +10665,27 @@ the corresponding axis of width W. In the OBJ the margin fell from
 The GLB agreed in sign for both poses on all axes. This checks a
 single horizontal section. It does not establish a clear insertion
 path through the contents below.
+
+## Wet ramp labels from diffuse colour alone
+
+The [OBJ ramp](#wet-ramp-obj-wheel-tracks) and [USDZ ramp](#yard-ramp-001)
+have identical diffuse RGB arrays. We used the synthetic wet region
+encoded in the USDZ roughness maps as a label. Green codes 48 in
+Texture_38 and 24 in Texture_39 selected identical masks.
+
+Group texels by their exact 8-bit RGB triplet. For each triplet, count
+wet and dry occurrences and sum the smaller counts. This gives the
+minimum errors for any deterministic classifier using only the colour
+of one texel, even when calibrated on the same image.
+
+| Columns, inclusive | Wet texels | Total | Colours in both classes | Minimum errors |
+| --- | ---: | ---: | ---: | ---: |
+| 0–511 | 148,145 | 524,288 | 65 | 11,388 |
+| 112–143 | 22,226 | 32,768 | 44 | 729 |
+| 368–399 | 0 | 32,768 | 0 | 0 |
+
+The two 62.5 mm strips model wheel tracks 500 mm apart on one lane.
+Across the full map, RGB (124, 122, 116) occurred at 1,431 wet and
+1,297 dry positions. The ambiguity exists in the source diffuse image.
+Retain the packed map for these labels. Spatial context could change
+the result. No physical friction or vehicle behaviour was measured.
