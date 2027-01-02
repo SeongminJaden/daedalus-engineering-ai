@@ -27337,3 +27337,9 @@ overestimated clearance by 0.263 mm at both stations. No issue filed.
 All three [archived WEB formats](web-report-index.md#vacuum-pickup-footprint-on-the-top-wafer)
 agreed with the source on full and partial lip support. No repeat
 conversion or report.
+
+### 2027-01-02 — Offset cover in STL
+
+The [WEB hinge export](web-report-index.md#offset-cover-sweep-from-the-web-stl)
+retained the intermediate interference when the pivot and cover selection
+were supplied externally. No new optimizer job or issue filed.

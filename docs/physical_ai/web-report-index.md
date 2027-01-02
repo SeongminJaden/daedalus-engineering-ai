@@ -9869,3 +9869,22 @@ against the projected triangles using barycentric coordinates. All
 360 samples had support at the inner position and 237 did at the
 outer position in all four files. This tests geometric coverage only.
 It does not establish a vacuum seal, lifting force or wafer stress.
+
+## Offset cover sweep from the WEB STL
+
+On January 2 KST, WEB Converter (Greneta, Run Free, STL) returned 24
+triangles from the [right hinge source](#offset-hinge-obj). Map STL
+coordinates to (x, z, −y) in millimetres. The cover and base share
+four corner locations at Y = −5 mm in the STL. The source separates
+the mating planes by about 0.00000022 mm. A position weld would
+therefore complicate selection of the moving part.
+
+Select the eight distinct corners on the −5 and +5 mm planes and
+restore the [design pivot](#hinge-clearance-between-endpoint-poses)
+externally. At 0.001° increments, the GLB cover and STL corner set
+both exceeded the 200.040 mm stop from 87.709° through 89.427°.
+Both endpoint poses cleared. The largest corner radius independently
+bounded the peak height at 200.062492 mm, below the 200.100 mm
+control stop. This result requires prior knowledge of the assembly.
+
+STL SHA-256 `7c0971ac16850636a43b2d35f78a6b6352c978b0bebd2d76c3075bbeeab561ac`.
