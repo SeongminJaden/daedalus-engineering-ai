@@ -27642,3 +27642,9 @@ The [WEB OBJ ray comparison](web-report-index.md#masked-bushing-visibility-in-we
 found six changed side-view states despite an identical alpha map.
 All axial states matched. Local substitutions isolated sensitivity
 to both geometry and UVs.
+
+### 2027-01-02 — Draft 1017 playback preparation
+
+The [Three.js player](workcell-tag-turn.md#replaying-a-return) distinguished
+the source from a STEP control at all three intermediate samples.
+The final pose and pin lifts agreed. No Optimizer run was started.

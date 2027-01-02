@@ -378,3 +378,20 @@ world-space landmarks before concluding that motion was lost. If the
 landmarks cannot be matched, leave the comparison unresolved. This local
 check used an external Three.js installation and did not evaluate pixels
 or a WEB delivery.
+
+### Replaying a return
+
+With Three.js 0.187.0 available to Node, run
+`node scripts/replay_tag_turn.cjs RETURN.glb`. If Three.js is installed
+outside the checkout, set NODE_PATH to its containing node_modules
+directory. The [player](../../scripts/replay_tag_turn.cjs) substitutes
+plain materials to avoid image decoding. Retain the file hash and
+compare the four world-space samples with the table above. The script
+requires the three original node names and a single one-second clip.
+A reader error leaves playback unresolved.
+
+On January 2 the source matched the table within 0.000003° and
+0.000001 mm. A local file from `python -m scripts.tag_turn_step_control
+--output STEP.glb` gave yaw angles of 0°, 30°, 60° and 90° to the
+nearest degree. Both pin traces remained identical. The final sample
+alone would accept both files. A static GLB was rejected.
