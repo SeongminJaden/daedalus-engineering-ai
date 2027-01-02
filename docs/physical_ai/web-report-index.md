@@ -10449,3 +10449,21 @@ byte-identical. The corrected masks agreed at every corresponding pixel,
 although individual RGB channels differed by up to eight code values
 between banks. This isolates a false-colour classification effect in the
 archived export. It establishes neither a service fix nor a temperature.
+
+## Seating workcell STL closure
+
+On January 2 the Greneta WEB Converter produced a binary STL from
+`normal-hierarchy-web.glb` using Run Free. The active scene and STL
+both contained 499,146 triangles. For each of the 36 bushings, match
+transformed source triangle centroids to their nearest STL centroids
+after mapping STL coordinates to (x, z, −y) in millimetres. All 12,288
+matches per part were unique. The largest ordered corner displacement
+was 0.051 µm or less, including the nonuniformly scaled seat.
+
+Welding identical STL positions within each bushing yielded 6,144
+vertices and 18,432 edges. Every edge had two incident faces with
+consistent winding. Removing one triangle per part in memory exposed
+three boundary edges in each control. This establishes surface closure
+for the bushings alone. The test did not evaluate assembly contact.
+
+STL SHA-256 `e3d5514be5fafdf7b2322cb6644c95c0a368aae337491850a1abf906b1128e4c`.

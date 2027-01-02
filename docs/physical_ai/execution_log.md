@@ -27515,3 +27515,9 @@ layers into six stacks. No converter defect was established.
 An [offline Storm comparison](web-report-index.md#heat-sink-inspection-area-in-storm)
 isolated 192,000 excess positive pixels in the scaled bank. Applying the
 source colour factor restored the control mask. No repeat submission.
+
+### 2027-01-02 — Seating workcell STL
+
+The [WEB closure test](web-report-index.md#seating-workcell-stl-closure)
+passed for all 36 bushings. Each single-face deletion control exposed
+three boundary edges. No defect report was warranted.
