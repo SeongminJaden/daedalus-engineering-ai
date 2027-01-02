@@ -27672,3 +27672,9 @@ stretch controls remained passable to the gauge. No new report.
 The [WEB USDZ export](web-report-index.md#inspection-strip-default-material)
 kept the default green inspection state and the fixed red reference.
 No issue filed. Revisit if the converter adds variant selection.
+
+### 2027-01-02 — External bushing access
+
+All 48 [blade checks](web-report-index.md#blade-access-between-bushing-flanges)
+agreed between the source workcell and archived WEB STL for both widths.
+Added the section check to the Desktop plan. No new service run.

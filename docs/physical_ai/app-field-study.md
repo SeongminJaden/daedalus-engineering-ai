@@ -3690,3 +3690,11 @@ near the boundary. The 95th percentile changed by only 0.025° between
 the two comparisons. These statistics describe a simulated tool axis
 aligned to individual facets. They exclude smoothed shading normals,
 controller filtering and physical tracking error.
+
+### External blade access on the next workcell return
+
+Apply the [48 flange checks](web-report-index.md#blade-access-between-bushing-flanges)
+to the next Desktop workcell 002 return in source coordinates. Keep
+the blade on the original grid. If a section crosses the midpoint or
+either blade changes classification, isolate that pair before testing
+a full approach. The current baseline covers the source and WEB only.

@@ -10886,3 +10886,20 @@ available, then select Reject and check that only the centre changes.
 
 - GLB SHA-256 `4ab6fdccd27dab6b9c5759e60c62fd1b8e881aef566b3d9ec157803ce8400b92`
 - USDZ SHA-256 `ac8851c3f9d91614612f6bef3aca02de743a2688366614e4cd5b279500941b6e`
+
+## Blade access between bushing flanges
+
+On January 2 we sectioned the full `complex-workcell-002` GLB and its
+archived WEB STL (SHA-256 prefix `ea8fbc522c1d`) at source Y = 749 mm.
+Map STL coordinates to (X, Z, −Y) in mm. Each of four trays has nine
+bushings on a 70 mm square pitch. The first centre is (−10, −550) mm
+in XZ and consecutive tray origins advance 270 mm along X.
+
+For each of 48 adjacent pairs, clip the section segments to a strip
+extending 4 mm either side of the line joining the centres. Measure the
+nearest boundary on each side of the nominal midpoint along that line.
+The nominal gap is 70 − 54 = 16 mm. Source gaps spanned 15.999973 to
+16.000032 mm. Every STL half-gap measured 8 mm, within 0.000026 mm
+of its source value. A centred 15.9 × 8 mm blade clears both sides at
+every site. The 16.1 × 8 mm control intersects both flanges. These
+section results exclude approach travel and manufacturing variation.
