@@ -27611,3 +27611,9 @@ roughness encodings preserved the same label mask. No new report.
 Both [WEB STL datums](web-report-index.md#two-locating-pins-on-the-stamped-flange)
 retained the source clearance and interference signs at 176 mm pitch.
 The nominal polygon independently confirmed the interference. No issue filed.
+
+### 2027-01-02 — Conveyor drop energy
+
+The [Desktop archive comparison](app-field-study.md#drop-energy-across-body-representations)
+recovered the full conveyor mass within 0.24 mg from both reported drop
+energies. This was an offline accounting check. No new run or report.

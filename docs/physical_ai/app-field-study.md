@@ -126,6 +126,22 @@ Neither variant specifies an inertia tensor or centre of mass. The
 agreement concerns estimated mass only. Runtime inertia and physical
 roller mass remain unverified.
 
+#### Drop energy across body representations
+
+In the December 30 Desktop archive, compare `sim_physics.json` (one
+body) with `sim_rigid_groups.json` (eight bodies). Both summaries
+recorded the same drop of 0.011201785716 m, fall speed of 0.4688059681
+m/s and fall energy of 0.4368614671 J.
+
+Using the unrounded fields, v²/(2h) gives 9.81 m/s². Both E/(9.81h)
+and 2E/v² imply 3.975460768 kg. This is 0.238 mg below the single
+authored mass and 0.119 mg below the sum of the eight masses. Counting
+the prototype geometry twice would predict about 0.874 J.
+
+The summaries are consistent with one conveyor mass in both variants.
+The reported speed and energy may share the same calculation. This
+check cannot establish impact velocity or energy dissipated on contact.
+
 ### Textured surface
 
 The 63-second Real-time Render run reduced a synthetic grid from 294,912
