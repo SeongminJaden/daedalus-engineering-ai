@@ -27820,3 +27820,9 @@ The base dye control retained its blue contrast. No repeat planned.
 The [archived WEB workcell exports](web-report-index.md#cable-clearance-above-the-bench)
 retained 6 mm clearance at both low points of each cable and 24 mm at
 the crests to within 0.00002 mm. Desktop comparison remains pending.
+
+### 2027-01-03 — Inspection strip colour packing
+
+The [WEB USDZ padded RGB check](web-report-index.md#padded-rgb-inspection-strips)
+matched the opaque RGBA control at all eight marks in both test rows.
+No issue filed.

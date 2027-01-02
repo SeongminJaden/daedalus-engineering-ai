@@ -11416,3 +11416,27 @@ For a future Desktop export, section the returned surface if the
 tessellation changes. A flat route at the mean height would retain
 lateral spacing but give 15 mm everywhere. The measured gaps describe
 static geometry only. No cable mechanics were simulated.
+
+## Padded RGB inspection strips
+
+On January 3 KST, WEB Converter → Greneta → USDZ → Run Free preserved
+all 24 red and green decisions in `rgb-stride-001`. Each row has eight
+16 mm squares on 20 mm centres. Alternate (224,32,16) and (32,224,16)
+in units of 1/255. Use a white material multiplier throughout.
+
+- Top row uses normalized unsigned byte VEC3 with a zero padding byte.
+- Middle row multiplies the integers by 257 and uses normalized unsigned
+  short VEC3 with two zero padding bytes per eight-byte record.
+- Bottom row uses unsigned byte VEC4 with opaque alpha as the control.
+
+Three.js GLTFLoader recovered RGRGRGRG on all three rows. OpenUSD read
+48 display colours per row with the same two RGB triplets and no
+authored display opacity. Render a 160 × 60 mm orthographic field from
+(0,0,1) m facing −Z in Storm at 640 × 240. At X = 40 + 80i pixels
+for i = 0 through 7 and Y = 40, 120 and 200 pixels, all three rows
+gave identical RGBA at corresponding centres. Alpha was 255 and the
+absolute red–green difference was at least 136 counts. This isolates
+padding from the [material multiplier issue](#thermal-fins-001).
+
+- GLB SHA-256 `683d32362f0c7eeadc978d53545d4674f15fec2976c2b046368db31bc92268e7` (zero validator errors and warnings)
+- USDZ SHA-256 `6e88c03fd1d34957a1a651d2e4755c7cca9d2420763d0f75f4a976982b9fd592` (usdchecker passed)
