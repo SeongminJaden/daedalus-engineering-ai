@@ -234,6 +234,27 @@ source and output separately. Stop at the first sign reversal,
 merged cable pair or missing marker and isolate the affected part.
 If the export merges parts, use the [unnamed section check](web-report-index.md#unnamed-workcell-sections) on a registered GLB. Keep unresolved sections separate from measured interference. Check the [tray seam baseline](web-report-index.md#tray-seams-before-desktop-compression) before attributing four-face edges to compression. This Desktop comparison is pending.
 
+#### Full-depth pin comparison
+
+For each identified bushing, preserve the **source bounding-box centre**
+(Y ≈ 766.5 mm) as the pin pivot in the registered frame. The Y = 766 mm
+section above serves a separate measurement. Use the
+[clearance function](../../scripts/check_workcell_usdz_pin.py) on each
+world-space mesh with the same pivot. The file-level replay in that
+script is pinned to another archive. Use only the geometry function here.
+
+Compare the signs with the [WEB reference](web-report-index.md#full-depth-clearance-in-the-high-detail-usdz)
+at azimuths 0°, 90°, 180° and 270°. All 144 source poses cleared at
+0.05° and all 144 interfered at 0.06°. Record unresolved parts separately.
+On a reversal, verify the transform and pivot before attributing a
+change to the Desktop export.
+
+A local control on the original GLB illustrates the sensitivity. Moving
+only the pivot to Y = 766 mm left the upright pin gap unchanged. At
+0.058° the same shift reversed all 144 signs, from +0.0654 to +0.0726 µm
+at the bounding-box centre to −0.4407 to −0.4333 µm at the section.
+This near-contact case checks the measurement setup only.
+
 A [local Draco control](../../tests/test_merged_workcell.py) isolates
 the effect of grouping before encoding. With Trimesh 5.2.2 and DracoPy
 2.2.0, remove visual attributes and encode positions at 14 bits. Both

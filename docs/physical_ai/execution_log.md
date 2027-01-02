@@ -27547,3 +27547,10 @@ No new conversion or issue submission.
 The [WEB OBJ tag plane](web-report-index.md#stereo-depth-from-the-obj-tag-plane)
 supported ID 17 detection in both external views. All four depth errors
 were below 0.11 mm. Both mirrored controls rejected the tag. No issue filed.
+
+### 2027-01-02 — Pin pivot before Desktop comparison
+
+The [source control](app-field-study.md#full-depth-pin-comparison)
+distinguished the section height from the pin pivot. At 0.058° the
+choice reversed 144 clearance signs without changing the mesh.
+Desktop verification remains pending. No additional WEB conversion.
